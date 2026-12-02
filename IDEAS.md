@@ -1,0 +1,99 @@
+# New_Games_Java: game ideas (not a design yet)
+
+Saved 2026-12-02. Wayne said: save the ideas, don't write a design yet.
+
+## Platform note
+
+Target phones and PC. libGDX builds one Java codebase to Windows, Android and web.
+Swing (what Hearts uses) does not run on phones. Tap-friendly, turn-based games fit best.
+
+## Leading idea: Spades with grudge-holding AI characters
+
+### Market research (2026-12-02)
+
+- Lots of Spades apps exist: MobilityWare, Spades+, Blackout Lab (4.8 stars),
+  Fuzzy's Spades, NeuralPlay "Spades - Expert AI" (6 levels, shows where your play
+  differed), Spades Online, Spades Royale (video chat).
+- Only trash talk found: BooksMade Spades, and that is league chat between people.
+  One review says the computer players "talk smack", but the app doesn't list it.
+- Recurring player complaints:
+  1. Dumb partners: overbid, don't cover a partner's nil, cost the game.
+  2. Bots seem to sabotage you ("intentionally will bag & set you").
+  3. Bots seem to see your hand (developers deny it).
+- GAP: no Spades app (or any card app found) has named AI opponents with
+  personalities that remember you between games. Everyone offers difficulty levels only.
+
+### Why Spades suits grudges better than Hearts
+
+- Partnership: you can hold a grudge against your own partner, not just opponents.
+- Public bidding: everyone sees who overbid, who busted a nil, who sandbagged.
+- Clearly personal plays: setting a nil on purpose, forcing bags on a team near
+  the 10-bag penalty, trumping your partner's winner.
+- Revenge as strategy: "you set my nil last game" leads the bot to target your nil this game.
+  Turns the "bots sabotage you" complaint into the open, explained selling point.
+- No official rulebook, so house rules vary (blind nil, jokers, bag penalties).
+  Characters could each insist on their own house rules.
+
+### Reuse from Hearts_2
+
+Trick-taking engine, roster AI, stats. New work: bidding, partnerships,
+nil handling, grudge memory that lasts between games.
+
+### Open questions
+
+- Did any of the Safeway lunch-table co-workers (1984-87) play Spades? Natural first characters.
+
+### References
+
+- Rule variants: https://pagat.com/invented/spades_vars.html
+- https://en.wikipedia.org/wiki/Spades_(card_game)
+
+## Other ideas brainstormed (2026-12-02)
+
+1. Original card game with AI personalities (this became the Spades idea).
+2. Warehouse dispatch puzzle: route trucks to stores with limited trucks, capacity,
+   time windows; rush orders and breakdowns. From Wayne's Safeway logistics years.
+3. Batch job scheduling puzzle: jobs with dependencies and run times, finish before
+   the batch window closes; bad schedules cause abends/deadlocks.
+4. RV road trip roguelite: fuel, money, battery, water; daily route choice;
+   breakdowns, campground fees, weather, cell dead zones.
+5. Solitaire-style card puzzle with one new twist.
+
+## Second candidate: Bid Whist (researched 2026-12-02)
+
+### The game
+
+- Partnership trick-taking, 4 players, usually 54 cards (two jokers are the top trumps).
+- Bids are 3 to 7 "books" plus uptown (high wins), downtown (low wins) or no trump.
+  A 7 bid is a "Boston"; taking all tricks is "running a Boston".
+- Winning bidder takes the 6-card kitty and discards 6. Reneging costs 3 books.
+- Deep roots in African-American culture: family reunions, holidays, railroad
+  porters and waiters playing at night. Clubs and tournaments nationwide.
+- Table culture is LOUD: trash talk "is king" (NPR), victory dances, cards slammed
+  and thrown. Trash talk is part of the game itself, not an add-on.
+
+### Apps that exist
+
+- NeuralPlay "Bid Whist - Expert AI" (4.5-4.7 stars): most options and reviews.
+  Complaints: computer bidding feels stacked; partners outbid each other.
+- Coppercod Bid Whist (Android 4.6, iOS 4.7 on ~1,100): AI sometimes bids poorly;
+  developer admits no-trump AI is weak.
+- Anshar Labs Bid Whist: AI "needs some work".
+- Bid Whist Plus (~3,600 ratings): online play with people, glitches.
+- Fewer apps than Spades, and the AI is weaker. No personalities or trash-talking AI found.
+
+### Spades vs Bid Whist for grudges
+
+- Both: partnership, public bidding, personal plays.
+- Bid Whist adds: trash talk is already expected at the table, Boston bragging,
+  uptown/downtown/no-trump calls give characters strong habits (the one who always
+  goes downtown), kitty, and reneging accusations.
+- Spades: bigger audience, more apps to compete with.
+- Bid Whist: smaller audience, less competition, weaker AI out there.
+- Possible: one engine, both games. Both are 4-player partnership bid-and-trick games.
+
+### References
+
+- https://www.pagat.com/auctionwhist/bidwhist.html
+- https://en.wikipedia.org/wiki/Bid_whist
+- https://www.npr.org/transcripts/90828084
