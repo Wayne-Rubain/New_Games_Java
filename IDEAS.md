@@ -109,6 +109,24 @@ Fleshed out in discussion:
 - Shares a core with the batch puzzle (limited resources, deadlines, live
   problems); one puzzle engine could run both, batch first.
 
+### Wayne's revision: display boards, no map (2026-12-02)
+
+No map needed. The game is a set of dispatch-office display boards:
+- Planning board (start of shift): trucks, warehouse loads, store stops.
+- In-route board: each truck with distance, ETA, next planned stop, etc.
+- Truck detail: pull up an individual truck; shows service issues.
+- Service board(s): limited service vehicles (tow trucks, tire service, etc.)
+  to send to trucks with problems. Different boards for different info.
+- Routes are known/fixed, based on where the stores sit relative to each other.
+- Progression: new stores open, new warehouses, new types of delivery as levels go up.
+
+Discussion notes:
+- Much easier to build than a map: boards are tables and text, close to the
+  batch scheduler's screens. Same engine for both is now very realistic.
+- Fits the 1980s dispatch office look (split-flap / chalkboard / green-screen boards).
+- Possible additions: drivers as characters (fast/reliable, takes the long way,
+  coffee stops), like the on-call people; driver hours limits.
+
 ## Second candidate: Bid Whist (researched 2026-12-02)
 
 ### The game
