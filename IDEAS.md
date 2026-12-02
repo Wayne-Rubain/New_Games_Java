@@ -92,6 +92,13 @@ nil handling, grudge memory that lasts between games.
 - Bid Whist: smaller audience, less competition, weaker AI out there.
 - Possible: one engine, both games. Both are 4-player partnership bid-and-trick games.
 
+### Character source: Wayne's family (2026-12-02)
+
+The Safeway lunch-table co-workers did not play Spades or Bid Whist. Wayne's family did:
+his mother, her siblings and other relatives were big Whist players. Model the
+characters on them, the way the Hearts roster is modeled on Safeway co-workers.
+Collect one family member at a time: play style, table talk, habits, grudges.
+
 ### References
 
 - https://www.pagat.com/auctionwhist/bidwhist.html
