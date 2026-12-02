@@ -76,6 +76,38 @@ Fleshed out in discussion:
 - Characters and grudges can carry over between nights, like the card game AIs.
 - Natural progression: early levels with a good team, later levels with a
   holiday weekend roster of "just OK" people.
+- Between nights: trade shifts, or train a weaker person (e.g. on JCL) so they improve.
+- Character source: on-call people Wayne worked with (CBP, Ameritas, M&T),
+  names changed. Wayne liked all of these ideas (2026-12-02).
+
+### Base batch puzzle (from first pass)
+
+- Night batch window 6 PM to 6 AM, online regions up at 6 AM.
+- Jobs show run time and needs (initiator, tape drive, DB2 table); dependencies
+  (EXTRACT before PAYROLL before REPORTS); limited initiators and tape drives.
+- Drag jobs into a timeline (sideways Tetris feel).
+- Conflicts: two jobs updating the same DB2 table deadlock.
+- Live problems: S0C7 from bad data, tape mount waits, a job running double time.
+- Three-star scoring: finish early, fewer resources, no abends.
+- Flavor: JCL names, return codes, abend codes, the 3 AM phone call.
+- Competition: no game like it found. Easiest to build (grid/timeline, tap-friendly).
+
+## Truck route dispatch puzzle (discussed 2026-12-02)
+
+- You run dispatch at a grocery warehouse; stores send orders; you choose which
+  truck goes where, in what order, how full.
+- Sample level: map with warehouse + 8 stores, 3 trucks with capacity limits,
+  delivery windows (dairy before 7 AM), refrigerated truck for some loads.
+  Draw routes with your finger, load each truck.
+- Trade-offs: full truck saves trips but risks late deliveries.
+- Live problems: rush order, breakdown mid-route, snow closes a road, store
+  refuses a short load.
+- Flavor: Wayne's Safeway years, set in the 1980s: paper manifests, CB radio, no GPS.
+- Competition: Route! (minimalist route puzzles with time windows), Parcel
+  Delivery Simulator (mobile Jan 2026), Cargo Flow 3D. The 1980s grocery angle is open.
+- Harder build than the batch puzzle: map, route drawing, animated trucks.
+- Shares a core with the batch puzzle (limited resources, deadlines, live
+  problems); one puzzle engine could run both, batch first.
 
 ## Second candidate: Bid Whist (researched 2026-12-02)
 
