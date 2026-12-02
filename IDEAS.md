@@ -120,6 +120,15 @@ No map needed. The game is a set of dispatch-office display boards:
 - Store status board: all stores at once, plus an individual store view.
 - Rule: a store can only take one truck at a time. If two arrive together, the
   second one stacks up (waits), which costs time and throws off later ETAs.
+  Same principle as two batch jobs on one DB2 table. Delays ripple: one late
+  truck makes the next one wait, which misses its window, and so on.
+- Individual store view: dock status (free / unloading / trucks waiting),
+  next truck due + ETA, delivery window, what the store is short on.
+- Stores can differ: small store with one dock; bigger stores opened at later
+  levels may have two docks. (Wayne confirmed this is the idea, 2026-12-02.)
+
+Status 2026-12-02: Wayne thinks the list is good and will decide which game
+to build first.
 - Routes are known/fixed, based on where the stores sit relative to each other.
 - Progression: new stores open, new warehouses, new types of delivery as levels go up.
 
