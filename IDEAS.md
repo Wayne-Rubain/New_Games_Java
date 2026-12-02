@@ -59,6 +59,24 @@ nil handling, grudge memory that lasts between games.
    breakdowns, campground fees, weather, cell dead zones.
 5. Solitaire-style card puzzle with one new twist.
 
+## Batch scheduler puzzle: on-call team mechanic (Wayne's idea, 2026-12-02)
+
+When a job abends or has a JCL error, you page the on-call person to fix it.
+You know the on-call schedule ahead of time, and the people range from really
+good down to just OK. You schedule the nightly run around who is on call.
+
+Fleshed out in discussion:
+- Each on-call person: skill (fix right the first time, or a bad restart),
+  response time (answers in 2 min or 20), specialties (DB2, JCL, CICS, tape),
+  and personality.
+- On-call shifts change during the night (e.g. strong person until midnight,
+  weaker one after). Put risky jobs where the strong person covers them.
+- Paging is a cost: page someone too often and their mood and speed drop.
+- Fixes take game time; a bad fix can cause a second abend or a wrong restart.
+- Characters and grudges can carry over between nights, like the card game AIs.
+- Natural progression: early levels with a good team, later levels with a
+  holiday weekend roster of "just OK" people.
+
 ## Second candidate: Bid Whist (researched 2026-12-02)
 
 ### The game
