@@ -99,6 +99,12 @@ his mother, her siblings and other relatives were big Whist players. Model the
 characters on them, the way the Hearts roster is modeled on Safeway co-workers.
 Collect one family member at a time: play style, table talk, habits, grudges.
 
+Confirmed 2026-12-02: the family played BID WHIST (uptown, downtown, jokers),
+with lots of trash talking and "some slams" (Wayne's words).
+Wayne only watched, never played. He is asking family for input on the
+different player styles, and he needs to refresh his memory on the rules.
+Bid Whist is the game to build first.
+
 ### References
 
 - https://www.pagat.com/auctionwhist/bidwhist.html
