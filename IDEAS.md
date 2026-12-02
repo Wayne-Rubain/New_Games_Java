@@ -117,6 +117,9 @@ No map needed. The game is a set of dispatch-office display boards:
 - Truck detail: pull up an individual truck; shows service issues.
 - Service board(s): limited service vehicles (tow trucks, tire service, etc.)
   to send to trucks with problems. Different boards for different info.
+- Store status board: all stores at once, plus an individual store view.
+- Rule: a store can only take one truck at a time. If two arrive together, the
+  second one stacks up (waits), which costs time and throws off later ETAs.
 - Routes are known/fixed, based on where the stores sit relative to each other.
 - Progression: new stores open, new warehouses, new types of delivery as levels go up.
 
