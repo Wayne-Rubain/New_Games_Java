@@ -43,3 +43,12 @@
   unit is in the cradle.
 - [maybe] (Claude) Shift order becomes: pre-order period -> orders pulled -> plan (clock
   stopped) -> run -> after-shift report.
+- [decided] Pre-order tasks (Claude suggestions, Wayne approved 2026-12-03):
+  - Call problem stores (remind them to cradle the order unit)
+  - Read the trainer's memo (tonight's warnings)
+  - Check call-ins (line up replacement drivers before planning)
+  - Check the shop report (tractors/trailers down tonight)
+  - Check the weather (snow/rain = slower runs)
+  - Clear the In box (answer requests before they become problems)
+- [decided] The pre-order period has a time limit; you can't do everything, so you choose.
+  How the time works (real time vs time per task) is being decided.
