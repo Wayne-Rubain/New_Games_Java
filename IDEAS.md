@@ -92,52 +92,10 @@ Fleshed out in discussion:
 - Flavor: JCL names, return codes, abend codes, the 3 AM phone call.
 - Competition: no game like it found. Easiest to build (grid/timeline, tap-friendly).
 
-## Truck route dispatch puzzle (discussed 2026-12-02)
+## Truck dispatch game (moved 2026-12-02)
 
-- You run dispatch at a grocery warehouse; stores send orders; you choose which
-  truck goes where, in what order, how full.
-- Sample level: map with warehouse + 8 stores, 3 trucks with capacity limits,
-  delivery windows (dairy before 7 AM), refrigerated truck for some loads.
-  Draw routes with your finger, load each truck.
-- Trade-offs: full truck saves trips but risks late deliveries.
-- Live problems: rush order, breakdown mid-route, snow closes a road, store
-  refuses a short load.
-- Flavor: Wayne's Safeway years, set in the 1980s: paper manifests, CB radio, no GPS.
-- Competition: Route! (minimalist route puzzles with time windows), Parcel
-  Delivery Simulator (mobile Jan 2026), Cargo Flow 3D. The 1980s grocery angle is open.
-- Harder build than the batch puzzle: map, route drawing, animated trucks.
-- Shares a core with the batch puzzle (limited resources, deadlines, live
-  problems); one puzzle engine could run both, batch first.
-
-### Wayne's revision: display boards, no map (2026-12-02)
-
-No map needed. The game is a set of dispatch-office display boards:
-- Planning board (start of shift): trucks, warehouse loads, store stops.
-- In-route board: each truck with distance, ETA, next planned stop, etc.
-- Truck detail: pull up an individual truck; shows service issues.
-- Service board(s): limited service vehicles (tow trucks, tire service, etc.)
-  to send to trucks with problems. Different boards for different info.
-- Store status board: all stores at once, plus an individual store view.
-- Rule: a store can only take one truck at a time. If two arrive together, the
-  second one stacks up (waits), which costs time and throws off later ETAs.
-  Same principle as two batch jobs on one DB2 table. Delays ripple: one late
-  truck makes the next one wait, which misses its window, and so on.
-- Individual store view: dock status (free / unloading / trucks waiting),
-  next truck due + ETA, delivery window, what the store is short on.
-- Stores can differ: small store with one dock; bigger stores opened at later
-  levels may have two docks. (Wayne confirmed this is the idea, 2026-12-02.)
-
-Status 2026-12-02: Wayne thinks the list is good and will decide which game
-to build first.
-- Routes are known/fixed, based on where the stores sit relative to each other.
-- Progression: new stores open, new warehouses, new types of delivery as levels go up.
-
-Discussion notes:
-- Much easier to build than a map: boards are tables and text, close to the
-  batch scheduler's screens. Same engine for both is now very realistic.
-- Fits the 1980s dispatch office look (split-flap / chalkboard / green-screen boards).
-- Possible additions: drivers as characters (fast/reliable, takes the long way,
-  coffee stops), like the on-call people; driver hours limits.
+All truck dispatch / stores / warehouses notes now live in `ideas/truck_dispatch/`
+(one game; start with its README.md). Wayne is working on this one now.
 
 ## Second candidate: Bid Whist (researched 2026-12-02)
 

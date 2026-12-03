@@ -1,0 +1,42 @@
+# Truck Dispatch (working title): idea notes
+
+One game: warehouses, trucks, stores, service vehicles. NOT a design yet; these are Wayne's
+ideas, collected as he thinks of them. Design comes later, when Wayne asks for it.
+
+## Tags
+
+Put one tag at the start of each idea:
+- `[idea]` new, not settled
+- `[maybe]` interesting, unsure
+- `[decided]` Wayne has settled it
+- `[dropped]` decided against (keep it, with the reason)
+
+"(Claude)" marks a suggestion from Claude that Wayne has not confirmed.
+
+## Files
+
+| File | What goes there |
+|---|---|
+| 00_inbox.md | Quick thoughts; sort into the other files later |
+| boards.md | The display boards (planning, in-route, truck detail, service, store status) |
+| stores_and_warehouses.md | Stores, docks, warehouses, loads, orders |
+| trucks_and_drivers.md | Truck types, capacity, drivers |
+| service_vehicles.md | Tow trucks, tire service, repairs |
+| events_and_problems.md | Breakdowns, rush orders, weather, delays |
+| procedures.md | Procedures the player can set as they move up |
+| goals_and_scoring.md | How you win, how you're scored |
+| strategy.md | What a good player learns to do |
+| levels.md | Career ladder and progression |
+| data/*.csv | Number tables (trucks, stores); open in Excel, save as CSV |
+
+## Background
+
+- Concept: you run dispatch for a grocery warehouse operation. Stores send orders; you decide
+  which truck goes where, in what order, how full.
+- Setting: Wayne's Safeway warehouse/logistics years, 1980s: paper manifests, CB radio, no GPS.
+- [decided] No map. The game is a set of dispatch-office display boards (2026-12-02).
+- [decided] One game, not separate truck and warehouse games (2026-12-02).
+- Competition found: Route!, Parcel Delivery Simulator, Cargo Flow 3D. The 1980s grocery
+  dispatch angle is open.
+- (Claude) Same puzzle core as the batch scheduler idea (limited resources, deadlines, live
+  problems); one engine could run both.
