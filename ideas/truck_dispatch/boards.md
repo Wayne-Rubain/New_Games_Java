@@ -1,13 +1,25 @@
 # Display boards
 
-- [decided] No map. Everything is shown on dispatch-office display boards. Different boards for
-  different info. (2026-12-02)
+- [dropped] No map. (2026-12-02; replaced by the layout map below, Wayne 2026-12-03)
+- [decided] Live info is on dispatch-office display boards. Different boards for different info.
+
+## Layout map (Wayne, 2026-12-03)
+- [decided] There is a map, so the player can see where the fleet center and the warehouse(s)
+  are in relation to the stores, and how the stores sit relative to one another.
+- [decided] The map does NOT show truck locations. It is a static layout only.
+- [decided] Truck locations come only from the boards: the warehouse board shows where each
+  truck is, and the store boards show which trucks are due.
 
 ## Planning board (start of shift)
 - [idea] Shows the trucks, warehouse loads, and store stops.
 
 ## In-route board
 - [idea] Each truck on the road: distance, ETA, next planned stop, etc.
+
+## Warehouse board (Wayne, 2026-12-03)
+- [decided] Shows every truck's current location, its estimate (ETA), and its delivery schedule.
+  This is where the player tracks trucks, since the map doesn't show them.
+- [maybe] (Claude) The in-route board above may just be this board.
 
 ## Truck detail
 - [idea] Pull up one truck. Shows its info, including service issues.
@@ -18,6 +30,7 @@
 
 ## Store status board
 - [idea] All stores at once, plus an individual store view.
+- [decided] Each store's board lists the trucks scheduled to arrive there. (Wayne, 2026-12-03)
 - [idea] Individual store view: dock status (free / unloading / trucks waiting), next truck due
   and ETA, delivery window, what the store is short on.
 - [idea] Store board also shows pickup volume waiting at each store and how much room the

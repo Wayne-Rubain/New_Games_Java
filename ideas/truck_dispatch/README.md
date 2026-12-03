@@ -36,7 +36,8 @@ Put one tag at the start of each idea:
 - Concept: you run dispatch for a grocery warehouse operation. Stores send orders; you decide
   which truck goes where, in what order, how full.
 - Setting: Wayne's Safeway warehouse/logistics years, 1980s: paper manifests, CB radio, no GPS.
-- [decided] No map. The game is a set of dispatch-office display boards (2026-12-02).
+- [decided] Live info is on dispatch-office display boards. A static layout map shows the fleet
+  center, warehouse(s) and stores, but never truck locations (2026-12-03; replaced "no map" from 12-02).
 - [decided] One game, not separate truck and warehouse games (2026-12-02).
 - Competition found: Route!, Parcel Delivery Simulator, Cargo Flow 3D. The 1980s grocery
   dispatch angle is open.

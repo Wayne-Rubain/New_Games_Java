@@ -8,6 +8,9 @@
 - [idea] Moving up lets you decide procedures (procedures.md).
 
 ## What changes as you progress
+- [decided] Low-level players have fewer things to handle (for example, not all the maintenance
+  work). Jobs get added as they gain experience and move up. (Wayne, 2026-12-03)
+  Which jobs unlock at which level is to be worked out.
 - [idea] Routes are known/fixed, based on where the stores sit relative to each other.
 - [idea] New stores open, new warehouses, new types of delivery.
 - [idea] Bigger stores with two docks appear at later levels.
