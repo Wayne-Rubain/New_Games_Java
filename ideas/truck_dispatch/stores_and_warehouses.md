@@ -114,8 +114,9 @@
   seated. That store's order comes in later than normal.
 - [decided] The player must notice which stores have no order in yet and call the store as soon
   as possible.
-- [maybe] (Claude) A late order means a late pick at the warehouse, so a late truck. The call
-  takes a few game minutes; some managers don't answer right away.
+- [decided] A store whose order was late gets its order dispatched LAST, after all the other
+  stores. (Wayne, 2026-12-03)
+- [maybe] (Claude) The call takes a few game minutes; some managers don't answer right away.
 - [decided] If the order never comes, the player (the manager) decides what to send: last
   week's order as an estimate, or the store's default minimum order (essentials only, so the
   store still gets the basics). Risk: wrong pallets, complaints. (Wayne, 2026-12-03)
