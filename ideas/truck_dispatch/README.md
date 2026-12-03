@@ -35,6 +35,11 @@ Put one tag at the start of each idea:
 | rules_for_players.md | Things the game's rules/directions must explain to players |
 | data/*.csv | Number tables (trucks = tractors + trailers, stores, warehouses, travel_times, drivers); open in Excel, save as CSV |
 
+## Character names (Wayne, 2026-12-03)
+- [decided] All characters use normal American first names with a last INITIAL only (e.g.
+  "Marge K."). Safer, and avoids stereotype issues. Applies to trainers, drivers, store and
+  warehouse managers, and everyone else.
+
 ## Background
 
 - Concept: you run dispatch for a grocery warehouse operation. Stores send orders; you decide

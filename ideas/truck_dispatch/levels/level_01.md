@@ -18,8 +18,8 @@ goals_and_scoring.md, etc.); this file points to them.
 
 ## Shift opening (Claude suggestion, Wayne approved 2026-12-03)
 What a level 1 player sees at the start of the night, in order:
-1. Trainer's note (~6 PM): a short memo in the trainer's voice, e.g. "Store 7 has a big produce
-   order tonight. Store 3's dock crew is slow, give them extra time."
+1. Trainer's note (~6 PM): a short memo in the trainer's voice (Pops, Marge, or Dale by
+   difficulty; levels.md), e.g. "Store 107 has a big produce order tonight. Store 3's dock crew is slow, give them extra time."
 2. Tonight's orders: each store's order by zone (dry, cooler, frozen) in pallets, with its
    delivery window and receiving capacity.
 3. Fleet board: tonight's tractors, trailers, and drivers (name, number, five ratings).
@@ -55,6 +55,9 @@ Numbers live in data/*.csv (open in Excel). Normal difficulty:
 - Loading doors: grocery 4, perishables 3. Crew panel on the warehouse board (view only at L1).
 - Difficulty changes the numbers too: novice 8 drivers and fewer surprises; expert 6 drivers
   and more varied drive times.
+
+## Trainers
+- [decided] Pops C. (novice), Marge K. (normal), Dale P. (expert); see levels.md.
 
 ## Next steps (Wayne, 2026-12-03)
 - [decided] Once all level 1 items are done (last one: the three trainer characters), work on
