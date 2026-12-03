@@ -13,3 +13,7 @@
 ## Fleet capacity and overtime (Wayne, 2026-12-03)
 - [idea] Orders from the warehouses can be more than the fleet can carry in a normal shift.
   When that happens, extra runs (overtime) are used.
+- [idea] Overtime has a real cost (Claude suggestion, Wayne approved 2026-12-03):
+  - Time-and-a-half pay.
+  - Drivers have hour limits.
+  - Last resort: hire an outside carrier at a higher price.

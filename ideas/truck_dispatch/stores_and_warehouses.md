@@ -28,3 +28,13 @@
 
 ## Priority loads (Wayne, 2026-12-03)
 - [idea] One or two priority loads that have to go first or arrive by a set time.
+
+## Loading doors at the distro (Claude suggestion, Wayne approved 2026-12-03)
+- [idea] The distro has a limited number of loading doors. One truck per door, same rule as
+  the store docks; extra trucks wait (stack up) to be loaded.
+- [idea] The player decides the loading order, e.g. load the far-store trucks first so they
+  leave early.
+
+## Warehouse managers (Wayne, 2026-12-03)
+- [idea] Two warehouse managers, each covering half the day for the warehouse staff.
+- [idea] One is better than the other. (What "better" changes is to be worked out.)
