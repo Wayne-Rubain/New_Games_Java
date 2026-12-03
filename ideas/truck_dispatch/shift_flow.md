@@ -51,4 +51,13 @@
   - Check the weather (snow/rain = slower runs)
   - Clear the In box (answer requests before they become problems)
 - [decided] The pre-order period has a time limit; you can't do everything, so you choose.
-  How the time works (real time vs time per task) is being decided.
+- [decided] Game time per task, not real time: the clock only moves when you do something.
+  (Claude suggestion, Wayne approved 2026-12-03; "this game is more like a turn type game in a
+  way at certain periods")
+  - Pre-order period: 30 game minutes (e.g. 5:30-6:00 PM, when the orders are pulled).
+  - Costs: call a store 5 min (+2 if no answer right away); trainer's memo 2; call-ins 3;
+    shop report 3; weather 2; each In box memo 2-5.
+  - A "Time left" bar shows the budget.
+  - Difficulty: novice 45 min, normal 30, expert 20.
+- [decided] The game is turn-like in certain periods (pre-order, planning) and real-time-ish in
+  the run phase (pause/1x/2x/4x). (Wayne, 2026-12-03)
