@@ -67,3 +67,10 @@
   5. Hooks up the trailer it pulled out and leaves with it.
 - [decided] The trailer picked up isn't always empty: it may have a partial load for another
   store, or returns going back to the warehouse.
+
+## Store pickups (Wayne, 2026-12-03)
+- [idea] Stores build up pickup volume (returns, empties, etc.) that has to be hauled back.
+- [idea] A truck that picks up an empty trailer at a store can be used to do pickups from
+  stores.
+- [idea] The store board shows each store's pickup volume and its capacity before it's full.
+  This has to be managed: let a store fill up and it becomes a problem.

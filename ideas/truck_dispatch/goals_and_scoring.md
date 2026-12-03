@@ -32,4 +32,22 @@ Open questions:
 ## Reward thinking ahead (Wayne, 2026-12-03)
 - [decided] The game should reward players who think ahead. Example: keeping a truck that's
   due for maintenance on short routes so service times stay short if it breaks down.
-- [idea] More "thinking ahead" situations to be worked out.
+- [idea] More thinking-ahead situations (Claude suggestions, Wayne approved 2026-12-03):
+  1. Pre-position a spare trailer at a one-dock store before a busy day, so the first truck
+     swaps instead of waiting.
+  2. Give the weaker warehouse manager the stop-order reminder before his shift, not after
+     the first bad load goes out.
+  3. Do tire changes and maintenance the week before a holiday rush, so nothing is due
+     during it.
+  4. Snow in the forecast: send the far stores' loads out early, before the roads go bad.
+  5. Save driver hours: don't burn a driver's 10 hours on a long morning run when you'll need
+     them for a late priority load.
+  6. Park the tow truck centrally, so it reaches any breakdown faster.
+  7. Put cold loads on the best-maintained reefer trailers and most reliable drivers.
+  8. Plan which truck picks up a trailer with returns, so it lines up with a trip already
+     going back to the warehouse.
+  9. Plan for a truck that picks up an empty trailer to go do pickups (returns, empties)
+     from stores. (Wayne, 2026-12-03)
+- [idea] The after-shift report card calls out good thinking-ahead moves by name, e.g. "Good
+  call: Truck 7 broke down 2 miles from the distro, service there in 10 minutes." (Claude
+  suggestion, Wayne approved 2026-12-03)
