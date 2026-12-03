@@ -11,6 +11,25 @@ Open questions:
 - [idea] Winning path: get promoted to the manager level above your current position
   (see levels.md, upper management).
 
+Win and fail options (Claude suggestions, Wayne approved all for now, 2026-12-03):
+
+Winning
+- [decided] Reach the top job (for example, Director of Distribution for the division) and pass
+  one full year of reviews in it. That ends the career with a final career report.
+- [decided] Career report / retirement score: a 1980s-style farewell scoring the whole run
+  (best shift, worst disaster, how many stores trusted you), so players replay to beat it.
+- [decided] Endless mode after the win: the region keeps growing for players who want more.
+
+Failing
+- [decided] Warning, probation, fired: one bad review = written warning; a second = probation;
+  still under the bar at the next review = fired, game over, career report shows how far you got.
+- [decided] Demotion first at upper levels: a bad run there drops you one level instead of ending
+  the game; fired only if you also fail at the lower level.
+- [decided] Rare instant firing for big blowups (losing a store account, a spoiled reefer load
+  that makes the news). Only for things the player saw coming and ignored, never pure bad luck.
+- [decided] At the top level, your managers' failures count against you: hire a weak warehouse
+  manager and leave them in place, and their misses show up in your review.
+
 ## Graded against the optimal plan (Wayne, 2026-12-03)
 - [idea] The game (AI) works out the optimal time and material for the day's orders: trucks,
   runs, overtime.
