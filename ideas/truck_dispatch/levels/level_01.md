@@ -1,0 +1,18 @@
+# Level 1: Assistant Transportation Supervisor
+
+Details that belong only to level 1. Game-wide rules go in the topic files (boards.md,
+goals_and_scoring.md, etc.); this file points to them.
+
+## Scope (from levels.md ladder, placeholders)
+- 2 warehouses, ~10 stores.
+- Trainer: full guidance, free.
+
+## Player's jobs (jobs_by_level.md)
+- [decided] Loading, routing, delivery windows.
+- Everything else is handled by the trainer in the background and is not graded.
+
+## Open questions
+- Shift length and start time (being worked on 2026-12-03; see shift_flow.md).
+- What the player sees when the shift starts.
+- Shifts between reviews; reviews until promotion.
+- What a good level 1 shift looks like.
