@@ -32,3 +32,7 @@
   goals_and_scoring.md, review schedule and time compression). (Wayne approved 2026-12-03)
 - [decided] Level 1 shift opening: trainer's note, tonight's orders, fleet board with drivers,
   map, trainer's suggested plan (levels/level_01.md). (Wayne approved 2026-12-03)
+- [decided] Start night is allowed with an unfinished plan, after a trainer warning; the rest
+  can be planned during the run phase. (Claude suggestion, Wayne approved 2026-12-03)
+- [idea] Wayne wants more detail on how the player gets the info on store needs, available
+  drivers, trailers, warehouse doors, etc.: the resources available at a given time. (2026-12-03)

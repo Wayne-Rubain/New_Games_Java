@@ -87,7 +87,9 @@ conflicts at a glance.
    driver's hours used.
 7. Checks update live: windows missed, store over receiving capacity, driver over hours,
    door conflicts, loads still unassigned, wrong trailer for the zone (frozen on a dry van).
-8. "Start night" is allowed with warnings; the trainer may comment.
+8. "Start night" is allowed even if the plan isn't finished (stores with no truck). The
+   trainer warns first (Pops: "You've got stores with no truck, kid. You sure?"). Later runs
+   can be planned while the night is running. (Wayne, 2026-12-03)
 
 ## Notes
 - Trainer line at the bottom: the trainer's plan summary as par (level 1 only). "Ask" is free
