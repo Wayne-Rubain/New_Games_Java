@@ -24,6 +24,7 @@
 - [maybe] (Claude) The in-route board above may just be this board.
 
 ## Truck detail
+- [decided] Truck boards show the driver's name and driver number. (Wayne, 2026-12-03)
 - [idea] Pull up one truck. Shows its info, including service issues.
 
 ## Service board(s)

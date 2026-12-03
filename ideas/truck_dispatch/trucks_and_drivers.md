@@ -6,8 +6,22 @@
 - [idea] Trade-off: a full truck saves trips but risks late deliveries.
 
 ## Drivers
-- [maybe] (Claude) Drivers as characters: fast/reliable, takes the long way, coffee stops. Like
-  the on-call people in the batch scheduler idea.
+- [decided] Drivers are named characters, each with a driver number. (Wayne, 2026-12-03)
+- [decided] Boards track drivers by number for status; truck boards show the driver's name and
+  number. (Wayne, 2026-12-03)
+- [decided] Five driver ratings (Claude suggestion, Wayne approved 2026-12-03):
+
+| Rating | What it affects |
+|---|---|
+| Driving speed | Travel time (fast, average, slow) |
+| Unload speed | Time at the store; matters at every live unload (drivers unload their own trucks) |
+| Reliability | Call-ins, lateness, coffee-stop habits |
+| Equipment care | Hard on trucks = more flats and breakdowns |
+| Route knowledge | Gets faster on routes he runs often |
+
+- [idea] (Claude) At level 1 ratings show as plain words ("Fast", "Slow unloader", "Hard on
+  equipment") and the trainer adds color ("Earl's slow, but he's never broken a truck in 20
+  years").
 - [maybe] (Claude) Driver hours limits.
 
 ## Fleet capacity and overtime (Wayne, 2026-12-03)
