@@ -151,3 +151,11 @@
   to build a new warehouse out there, to cut the time and expense of supplying those stores, and
   to add more stores in that area. (Ties to the upper management job of siting warehouses,
   levels.md.)
+- [decided] Sector A is the growth direction (it already has the farthest store, A109 Valley Jct).
+  As stores open past it, the long runs pile up until a second warehouse there makes sense.
+  (Claude suggestion, Wayne approved 2026-12-03)
+- [decided] Growth can also come from store VOLUME, not just distance: a sector can end up with
+  so many stores (or so much volume) that another warehouse makes sense to handle it.
+  (Wayne, 2026-12-03)
+- [idea] Volume growth can include a super store (one very large store with big orders).
+  (Wayne, 2026-12-03)
