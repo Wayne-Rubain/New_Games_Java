@@ -57,3 +57,28 @@ Open questions:
   along with a long list of other things.
 - [idea] The review uses weighted performance metrics. Which metrics, and their weights, to be
   worked out.
+- [decided] The weights change as the player moves up. (Wayne, 2026-12-03) Example (Claude):
+  a new manager is judged mostly on getting loads there on time; a senior manager more on cost.
+
+### Draft review metrics (Claude draft, 2026-12-03; Wayne: save it, needs more discussion)
+Weights are a starting point only.
+
+| Metric | What it measures | Draft weight |
+|---|---|---|
+| On-time deliveries | % of deliveries inside the store's window | 20 |
+| Cost vs best plan | Total cost vs the game's best plan for the same days | 15 |
+| Overtime and outside carriers | Hours and money beyond the normal shift | 10 |
+| Store complaints and trust | Complaints filed, full stores, average store trust | 15 |
+| Equipment care | Tires and maintenance on schedule; reefer lates count double | 10 |
+| Breakdowns and flats | How many, and how long trucks were out of service | 5 |
+| Priority loads | Priority loads delivered on time | 10 |
+| Dock waits | Time trucks spent stacked up at stores or the distro | 5 |
+| Empty miles | Miles driven with nothing on board (pickups/backhauls help) | 5 |
+| Driver limits | Times a driver went over their driving hours | 5 |
+
+Open questions:
+1. How exactly do the weights shift at each level?
+2. Are some things automatic write-ups no matter what (e.g. a late reefer tire change, a
+   driver over hours)?
+3. How does the boss present the review: letter grade, score out of 100, or a written review
+   in the boss's voice naming the best and worst moves?
