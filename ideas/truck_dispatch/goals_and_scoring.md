@@ -6,6 +6,11 @@ Open questions:
 - What counts as winning a shift / a level?
 - What gets you promoted (see levels.md)?
 
+## Winning and losing the game (Wayne, 2026-12-03)
+- [decided] The game needs a clear way to win and a clear way to fail. (Details to be worked out.)
+- [idea] Winning path: get promoted to the manager level above your current position
+  (see levels.md, upper management).
+
 ## Graded against the optimal plan (Wayne, 2026-12-03)
 - [idea] The game (AI) works out the optimal time and material for the day's orders: trucks,
   runs, overtime.

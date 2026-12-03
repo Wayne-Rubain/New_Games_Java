@@ -7,6 +7,12 @@
 - [idea] Moving up also gives more control over repairs and service vehicles (service_vehicles.md).
 - [idea] Moving up lets you decide procedures (procedures.md).
 
+## Upper management level (Wayne, 2026-12-03)
+- [idea] At this level the player decides where new warehouses and service centers go as new
+  stores open.
+- [idea] The player manages the warehouse managers and gives them direction.
+- [idea] The player may have to replace a manager who doesn't work out and find a replacement.
+
 ## What changes as you progress
 - [decided] Low-level players have fewer things to handle (for example, not all the maintenance
   work). Jobs get added as they gain experience and move up. (Wayne, 2026-12-03)
