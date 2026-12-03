@@ -37,4 +37,5 @@
 
 ## Warehouse managers (Wayne, 2026-12-03)
 - [idea] Two warehouse managers, each covering half the day for the warehouse staff.
-- [idea] One is better than the other. (What "better" changes is to be worked out.)
+- [idea] One is better than the other: the better one loads faster with fewer mistakes.
+  (First pass, 2026-12-03; Wayne will come back to refine it.)
