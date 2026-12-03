@@ -14,5 +14,5 @@ goals_and_scoring.md, etc.); this file points to them.
 ## Open questions
 - [decided] Shift: mostly nights, ~12-14 game hours, about 20-30 real minutes at 1x (shift_flow.md).
 - What the player sees when the shift starts.
-- Shifts between reviews; reviews until promotion.
+- [decided] Weekly review (6 nights, Mon-Sat); 2 good reviews to promote (goals_and_scoring.md).
 - What a good level 1 shift looks like.

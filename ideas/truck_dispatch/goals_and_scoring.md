@@ -114,3 +114,20 @@ Open questions:
    driver over hours)?
 3. How does the boss present the review: letter grade, score out of 100, or a written review
    in the boss's voice naming the best and worst moves?
+
+## Review schedule and time compression (Claude suggestion, Wayne approved 2026-12-03; starting point, adjust as needed)
+- [decided] A game week is Monday-Saturday, 6 nights (matches Safeway's 1984 Mon-Sat cycle).
+- [decided] A performance review at the end of each week (~2.5 hours of play at 1x).
+- [decided] Good reviews needed to promote grow with level:
+
+| Levels | Good reviews to promote | Rough play time per level |
+|---|---|---|
+| 1-3 | 2 | ~5 hours |
+| 4-7 | 3 | ~7-8 hours |
+| 8-10 | 4 | longer (see time compression) |
+
+- [decided] Time compresses as you move up: through level 7 a turn is one night of dispatching;
+  at director levels 8-10 a turn is one week (plans, budgets, sites, not routing trucks).
+- [decided] A year at level 10 = 52 weekly turns with quarterly reviews (4 reviews). Passing that
+  year wins the game.
+- [decided] Whole game roughly 50-60 hours.

@@ -28,3 +28,5 @@
   there. If 8 PM works better we can keep it. (Wayne, 2026-12-03; see stores_and_warehouses.md)
 - [decided] A full night (~12-14 game hours) takes about 20-30 real minutes at 1x; 2x and 4x for
   quiet stretches. Starting point, adjust later. (Claude suggestion, Wayne approved 2026-12-03)
+- [decided] Through level 7 a turn is one night; at levels 8-10 a turn is one week (see
+  goals_and_scoring.md, review schedule and time compression). (Wayne approved 2026-12-03)
