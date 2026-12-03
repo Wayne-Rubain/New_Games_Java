@@ -56,6 +56,15 @@
 - [idea] When the player first starts out, the person training them gives suggestions about
   warehouse loading, route planning, and how to handle service issues. (Wayne, 2026-12-03)
 
+## Difficulty settings (Wayne, 2026-12-03)
+- [decided] The game has difficulty settings, e.g. novice, normal, expert (names and count to be
+  worked out). Separate from the career levels.
+- [decided] Each difficulty has a different trainer:
+  - Novice: very easy-going and knowledgeable.
+  - Normal: well balanced.
+  - Expert: difficult, not helpful.
+  (More difficulties/trainers possible.)
+
 ## The trainer (Wayne, 2026-12-03)
 - [decided] The trainer fades out gradually, not all at once.
 - [decided] The trainer is a character (name and personality to be worked out).
