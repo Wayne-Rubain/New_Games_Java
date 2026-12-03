@@ -30,3 +30,5 @@
   quiet stretches. Starting point, adjust later. (Claude suggestion, Wayne approved 2026-12-03)
 - [decided] Through level 7 a turn is one night; at levels 8-10 a turn is one week (see
   goals_and_scoring.md, review schedule and time compression). (Wayne approved 2026-12-03)
+- [decided] Level 1 shift opening: trainer's note, tonight's orders, fleet board with drivers,
+  map, trainer's suggested plan (levels/level_01.md). (Wayne approved 2026-12-03)
