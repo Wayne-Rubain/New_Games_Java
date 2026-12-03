@@ -52,6 +52,12 @@ Open questions:
   call: Truck 7 broke down 2 miles from the distro, service there in 10 minutes." (Claude
   suggestion, Wayne approved 2026-12-03)
 
+## Trainer jobs and new jobs (Wayne, 2026-12-03)
+- [decided] Jobs the trainer is still handling do NOT count in the player's grade.
+- [decided] When a job becomes the player's, it is phased into the scoring gradually: a lighter
+  weight for the first shift or two, then the full weight. (Claude suggestion, Wayne approved)
+  How many shifts and how light, to be worked out.
+
 ## Performance reviews (Wayne, 2026-12-03)
 - [decided] There is a performance review (from research #2). Store complaints are part of it,
   along with a long list of other things.
