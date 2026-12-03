@@ -16,3 +16,5 @@
 - [idea] At the lower levels the player gets a rough estimate of the optimal resources, almost
   like being trained by the person they are replacing.
 - [idea] As they progress, the estimate goes away and they have to figure it out on their own.
+- [idea] When the player first starts out, the person training them gives suggestions about
+  warehouse loading, route planning, and how to handle service issues. (Wayne, 2026-12-03)
