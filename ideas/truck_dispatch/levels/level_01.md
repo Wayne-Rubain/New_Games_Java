@@ -55,3 +55,7 @@ Numbers live in data/*.csv (open in Excel). Normal difficulty:
 - Loading doors: grocery 4, perishables 3. Crew panel on the warehouse board (view only at L1).
 - Difficulty changes the numbers too: novice 8 drivers and fewer surprises; expert 6 drivers
   and more varied drive times.
+
+## Next steps (Wayne, 2026-12-03)
+- [decided] Once all level 1 items are done (last one: the three trainer characters), work on
+  the screens the players see during game play.
