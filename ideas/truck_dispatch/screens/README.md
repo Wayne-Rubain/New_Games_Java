@@ -10,7 +10,7 @@ draft to change.
 | 2 | Tonight's orders | 02_orders.md | draft |
 | 3 | Fleet board (tractors, trailers, drivers) | 03_fleet_board.md | draft |
 | 4 | Map | 04_map.md | to do |
-| 5 | Planning screen (build loads and routes) | 05_planning.md | to do |
+| 5 | Planning screen (build loads and routes) | 05_planning.md | draft |
 | 6 | Warehouse board + crew panel | 06_warehouse_board.md | to do |
 | 7 | Store board | 07_store_board.md | to do |
 | 8 | Run phase (1x / 2x / 4x) | 08_run_phase.md | to do |
