@@ -135,3 +135,7 @@ Open questions:
 ## Level scorecards
 - [decided] Level 1 scorecard: levels/level_01.md. Each level gets its own short scorecard
   covering only the jobs that are the player's at that level. (Wayne approved 2026-12-03)
+
+## Late store orders and grading (Wayne, 2026-12-03)
+- [decided] Called the store + dispatched it last: a missed window is not the player's fault.
+- [decided] Never called: the miss counts against the player.

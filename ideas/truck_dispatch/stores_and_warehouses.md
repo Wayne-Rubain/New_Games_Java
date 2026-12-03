@@ -116,6 +116,12 @@
   as possible.
 - [decided] A store whose order was late gets its order dispatched LAST, after all the other
   stores. (Wayne, 2026-12-03)
+- [decided] Grading: if the player called the store and dispatched it last, a missed window
+  does NOT count against the player; it goes on the store manager's record (store trust
+  history: "their own fault"). If the player never noticed and never called, it counts against
+  the player. (Claude suggestion + Wayne, 2026-12-03)
+- [decided] Stores with a pattern of problems: the player can call them before the orders are
+  pulled, during the pre-order period (shift_flow.md). (Wayne, 2026-12-03)
 - [maybe] (Claude) The call takes a few game minutes; some managers don't answer right away.
 - [decided] If the order never comes, the player (the manager) decides what to send: last
   week's order as an estimate, or the store's default minimum order (essentials only, so the

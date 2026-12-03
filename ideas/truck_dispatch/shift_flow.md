@@ -36,3 +36,10 @@
   can be planned during the run phase. (Claude suggestion, Wayne approved 2026-12-03)
 - [idea] Wayne wants more detail on how the player gets the info on store needs, available
   drivers, trailers, warehouse doors, etc.: the resources available at a given time. (2026-12-03)
+
+## Pre-order period (Wayne, 2026-12-03)
+- [decided] A period right before the store orders are pulled, where the player does some
+  preliminary work, e.g. calling stores with a pattern of late orders to make sure the order
+  unit is in the cradle.
+- [maybe] (Claude) Shift order becomes: pre-order period -> orders pulled -> plan (clock
+  stopped) -> run -> after-shift report.
