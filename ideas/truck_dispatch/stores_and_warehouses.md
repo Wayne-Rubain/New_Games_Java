@@ -77,3 +77,11 @@
 - [decided] When a store fills up with pickup volume: it hurts that store's trust in you,
   it blocks the store's dock, and it counts as a complaint on your review. (Wayne, 2026-12-03)
 - [decided] Stores have a trust level (from research E, Wayne approved 2026-12-03 by using it).
+
+## Mixed loads and store cooler/freezer room (Wayne, 2026-12-03)
+- [decided] Dry goods can be mixed with produce on one truck. Stores normally have room for a
+  pallet or two in their cooler (and the same in their freezer), so perishables can arrive early
+  with the dry load.
+- [decided] Each store's cooler and freezer pallet room is shown on the store info screen.
+- [decided] At big stores where a trailer can be left (dry or reefer), dropping one helps with
+  this.

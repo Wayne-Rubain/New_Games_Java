@@ -11,3 +11,14 @@
   produce is fresh when the store opens? Shift start time and length to be decided from this.
 - [decided] Work through the game level by level, starting with level 1 (levels/level_01.md).
   Game-wide items found along the way go into the topic files.
+- [decided] Mostly night deliveries: everything on the shelf before the doors open.
+- [maybe] (Claude) Night shape, not yet confirmed: ~6-8 PM plan phase; ~8 PM-midnight first wave
+  (dry for night stockers); midnight-4 AM second wave + near-distro repeat runs; ~3-6 AM
+  perishables wave; ~7 AM stores open (late = lost trust and sales); ~8 AM trucks back, report.
+  About a 12-14 hour game shift; no one driver covers the whole night (15 hours on duty).
+- [decided] Dry and perishable timing: dry should reach the night stockers early; perishables
+  shouldn't sit on a warm dock. Mixed loads soften this (stores_and_warehouses.md). (Wayne)
+- [decided] Some stores have day-delivery windows (no night trucks: noise rules, no night crew).
+  These are the special-hours stores. (Claude suggestion, Wayne approved 2026-12-03)
+- [decided] A small day shift for backhauls and store pickups, starting around level 3.
+  (Claude suggestion, Wayne approved 2026-12-03)

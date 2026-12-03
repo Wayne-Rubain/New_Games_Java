@@ -12,7 +12,7 @@ goals_and_scoring.md, etc.); this file points to them.
 - Everything else is handled by the trainer in the background and is not graded.
 
 ## Open questions
-- Shift length and start time (being worked on 2026-12-03; see shift_flow.md).
+- Shift length and start time: mostly nights, ~12-14 hours (see shift_flow.md; exact hours open).
 - What the player sees when the shift starts.
 - Shifts between reviews; reviews until promotion.
 - What a good level 1 shift looks like.
