@@ -18,3 +18,10 @@ Open questions:
 - [idea] Trainer help: free when the trainer offers it at beginner level. When the player asks
   for help, it costs a small penalty at lower levels, growing at higher levels (see levels.md).
   (Wayne, 2026-12-03)
+
+## Par and the after-shift report (Claude suggestion, Wayne approved 2026-12-03)
+- [idea] Score against a target, like par in golf, not against perfect. Landing within a few
+  percent of the optimal plan earns full marks.
+- [idea] After each shift, show where the gap from the optimal plan came from: overtime hours,
+  trucks running empty, late deliveries, trucks waiting at docks or doors. Keeps the player
+  learning after the trainer's help fades.

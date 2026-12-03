@@ -46,3 +46,8 @@
 - [idea] Unload times vary by store, e.g. a store with a slow dock crew.
 - [idea] Learning which stores and times of day run slow is part of what the player figures
   out once the trainer's estimates stop (see levels.md).
+
+## Store managers as characters (Claude suggestion, Wayne approved 2026-12-03)
+- [idea] Each store has a manager character who complains, calls the dispatch office, or
+  holds a grudge when deliveries are late (e.g. late twice in a row). Same grudge-memory idea
+  as the card games.

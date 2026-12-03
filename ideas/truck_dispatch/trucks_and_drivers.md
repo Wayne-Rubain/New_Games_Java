@@ -17,3 +17,11 @@
   - Time-and-a-half pay.
   - Drivers have hour limits.
   - Last resort: hire an outside carrier at a higher price.
+
+## Load types (Claude suggestion, Wayne approved 2026-12-03)
+- [idea] Dry, refrigerated (dairy, produce), and frozen loads.
+- [idea] Only some trucks can carry cold loads, which gives the refrigerated trucks a purpose.
+
+## Backhauls (Claude suggestion, Wayne approved 2026-12-03)
+- [idea] Trucks coming back pick up empty pallets, returns, or a vendor pickup, so a return
+  trip is worth something.

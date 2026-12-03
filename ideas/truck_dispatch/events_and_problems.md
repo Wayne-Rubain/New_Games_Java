@@ -14,3 +14,7 @@
 - [idea] They are known ahead of time, so they test planning rather than reacting.
 - [idea] Ties in with priority loads, e.g. the sale-item load that has to reach the stores
   before the sale starts.
+
+## Two kinds of hours changes (Claude suggestion, Wayne approved 2026-12-03)
+- [idea] With notice: e.g. construction next week. The player plans for it.
+- [idea] Same day: the player has to react. Wayne's "pipe in the gears" can be either kind.
