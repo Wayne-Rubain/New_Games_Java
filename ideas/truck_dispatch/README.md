@@ -40,8 +40,10 @@ Put one tag at the start of each idea:
 - [decided] All characters use normal American first names with a last INITIAL only (e.g.
   "Marge K."). Safer, and avoids stereotype issues. Applies to trainers, drivers, store and
   warehouse managers, and everyone else.
-- [decided] Nicknames are positive only (e.g. Pops, Ace), for the good or expert workers. None
+- [decided] Nicknames are positive only (e.g. Pops), for the good or expert workers. None
   for bad or slow workers. (Wayne, 2026-12-03)
+- [decided] For now only Pops has a nickname. Driver nickname list saved for later in
+  trucks_and_drivers.md.
 
 ## Background
 

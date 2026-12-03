@@ -80,3 +80,18 @@
   control).
 - [decided] Load order matters: the rear zone comes off first, so the last stop's frozen sits in
   the nose.
+
+## Driver nicknames: list saved for later (Claude, 2026-12-03; Wayne will come back to it)
+- [maybe] For now no driver has a nickname (only the trainer Pops). Positive nicknames only.
+- Fast drivers: Hotshot, Lightning, Road Runner, Jet, Wheels
+- Fast unloaders: Hustle, Quick Draw, Forklift, Turbo
+- Reliable / always on time: Clockwork, Steady Eddie (if named Eddie), Old Faithful, Rock,
+  Iron Man (never misses a shift)
+- Easy on equipment: Gentle Ben, Mr. Clean, Showroom
+- Knows every route: Compass, Road Map, Navigator, Shortcut
+- Veteran / all-around best: Captain, Big Dog, Legend
+- Avoid: Boss Hog (too close to a TV character), Smokey (CB slang for police)
+- Claude's top picks: Hotshot (fastest), Clockwork (most reliable), Compass (knows routes);
+  the nickname doubles as a hint on the fleet board.
+- Dottie S. (D16) was upgraded to the best all-around driver (fast/fast) when "Ace" was tried;
+  stats kept, nickname removed.

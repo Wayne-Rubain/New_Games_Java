@@ -15,7 +15,7 @@ so the miles/trips-left columns are shown greyed out (view only).
 | D13  Vernon P.        avg    slow   solid   good    all      15:00   |
 | D14  Lonnie B.        -- CALLED IN --                                |
 | D15  Gus N.           avg    FAST   solid   good    NEW      15:00   |
-| D16  Dottie "Ace" S.  FAST   FAST   solid   excel   south    15:00   |
+| D16  Dottie S.         FAST   FAST   solid   excel   south    15:00   |
 | D17  Walt B.          slow   slow   solid   good    all      15:00   |
 | D18  Hank R.          avg    avg    avg     avg     avg      15:00   |
 |----------------------------------------------------------------------|
