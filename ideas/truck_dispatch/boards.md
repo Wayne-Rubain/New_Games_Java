@@ -20,6 +20,8 @@
 - [idea] All stores at once, plus an individual store view.
 - [idea] Individual store view: dock status (free / unloading / trucks waiting), next truck due
   and ETA, delivery window, what the store is short on.
+- [idea] Store board also shows pickup volume waiting at each store and how much room the
+  store has before it's full (see stores_and_warehouses.md). (Wayne, 2026-12-03)
 
 ## Look
 - [maybe] (Claude) 1980s dispatch office look: split-flap, chalkboard, or green-screen boards.
