@@ -24,6 +24,7 @@ Put one tag at the start of each idea:
 | service_vehicles.md | Tow trucks, tire service, repairs |
 | events_and_problems.md | Breakdowns, rush orders, weather, delays |
 | procedures.md | Procedures the player can set as they move up |
+| shift_flow.md | How a shift plays: plan phase, run phase, replay |
 | goals_and_scoring.md | How you win, how you're scored |
 | strategy.md | What a good player learns to do |
 | levels.md | Career ladder and progression |

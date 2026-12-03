@@ -7,3 +7,5 @@
 - [idea] Plan around known slow spots: rush-hour routes, slow-unloading stores. (2026-12-03)
 - [idea] Plan ahead for holiday and sale weeks: extra runs, overtime, getting sale loads out
   first. (2026-12-03)
+- [idea] Remind the weaker warehouse manager to load in stop order before his shift; a
+  mis-sequenced load costs time at every stop. (2026-12-03)

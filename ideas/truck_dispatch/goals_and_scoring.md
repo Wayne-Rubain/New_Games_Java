@@ -25,3 +25,6 @@ Open questions:
 - [idea] After each shift, show where the gap from the optimal plan came from: overtime hours,
   trucks running empty, late deliveries, trucks waiting at docks or doors. Keeps the player
   learning after the trainer's help fades.
+- [decided] Shift replay on a timeline after each shift, alongside the report card, so the
+  player can see where trucks stacked up and where time was lost. (from research #9, Wayne
+  decided 2026-12-03; like Hearts_2's replay)

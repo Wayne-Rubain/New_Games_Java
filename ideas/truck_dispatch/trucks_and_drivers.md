@@ -25,3 +25,8 @@
 ## Backhauls (Claude suggestion, Wayne approved 2026-12-03)
 - [idea] Trucks coming back pick up empty pallets, returns, or a vendor pickup, so a return
   trip is worth something.
+
+## Driving limits (from research #7, Wayne decided 2026-12-03)
+- [decided] Drivers have driving limits: 10 hours of driving within a 15-hour on-duty day
+  (the 1980s rule). The best plan the game grades against has to respect them too.
+- [decided] Off-duty time is not tracked; no need to worry about it.

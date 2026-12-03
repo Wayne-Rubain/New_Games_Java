@@ -39,6 +39,9 @@
 - [idea] Two warehouse managers, each covering half the day for the warehouse staff.
 - [idea] One is better than the other: the better one loads faster with fewer mistakes.
   (First pass, 2026-12-03; Wayne will come back to refine it.)
+- [decided] Load in reverse stop order (last stop loaded first) (from research #4, Wayne
+  2026-12-03). The weaker manager doesn't always plan loads by delivery stop order. The player
+  has to give him reminder instructions; forgetting costs delivery time at the stores.
 
 ## Times vary (Claude suggestion, Wayne approved 2026-12-03)
 - [idea] The times the player is given are averages; actual times vary.
@@ -51,3 +54,16 @@
 - [idea] Each store has a manager character who complains, calls the dispatch office, or
   holds a grudge when deliveries are late (e.g. late twice in a row). Same grudge-memory idea
   as the card games.
+
+## Drop trailers (tractor/trailer swap) (from research #3, Wayne decided 2026-12-03)
+- [decided] Bigger stores with multiple docks: trucks can drop trailers there.
+- [decided] One-dock stores: a trailer can be dropped at the dock, but it has to be picked up
+  by the next truck coming to that store, which is also dropping off.
+- [decided] The swap takes time, step by step:
+  1. Truck arrives and unhooks (drops) the trailer it brought.
+  2. Tractor pulls the trailer that's in the dock out.
+  3. Parks that trailer.
+  4. Re-hooks the trailer it brought and drops it at the dock.
+  5. Hooks up the trailer it pulled out and leaves with it.
+- [decided] The trailer picked up isn't always empty: it may have a partial load for another
+  store, or returns going back to the warehouse.
