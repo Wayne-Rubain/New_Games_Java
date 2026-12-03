@@ -105,3 +105,18 @@
 - [decided] If the store's night stocking crew is working, a delivery can exceed that capacity;
   it just takes a little longer to unload.
 - [decided] This is documented for the players (rules_for_players.md).
+
+## How store orders come in (Wayne, 2026-12-03)
+- [decided] Each store's assistant manager keeps the nightly order on a handheld order device
+  (pre-tablet). He puts it in a cradle in the store office, and the warehouse pulls the orders
+  from all the cradles at a set time. The device must be in the cradle by then.
+- [decided] Bad stores/managers sometimes miss it: device not in the cradle in time, or not fully
+  seated. That store's order comes in later than normal.
+- [decided] The player must notice which stores have no order in yet and call the store as soon
+  as possible.
+- [maybe] (Claude) A late order means a late pick at the warehouse, so a late truck. The call
+  takes a few game minutes; some managers don't answer right away. If the order never comes,
+  the player could send last week's order as an estimate (risk: wrong pallets, complaints).
+- [maybe] (Claude) Store manager trait: "misses the cradle" (shows on the store board history).
+- [maybe] (Claude) Real 1980s grocers used handheld order terminals that sat in a cradle and were
+  polled over the phone line. In the game, use a generic name ("order unit"), no brand names.

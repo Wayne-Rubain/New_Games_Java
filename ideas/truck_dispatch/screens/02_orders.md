@@ -15,14 +15,14 @@ Sorted by distance group so the near stores are on top.
 | 104 Oak Hill     20m   6A-2P  *    14     5   3    22    24  DAYS   |
 |----------------------------------------------------------------------|
 | 105 Riverside    40m   8P-6A       27    10   5    42    30         |
-| 106 Pine Crossing40m   8P-6A       15     5   2    22    28         |
+| 106 Pine Crossing40m   8P-6A      -- NO ORDER YET --     [CALL]     |
 | 107 Lakeview     40m   8P-6A       22    16   6    44    34  PRODUCE|
 | 108 Cedar Park   40m   8P-6A       15     5   2    22    26         |
 |----------------------------------------------------------------------|
 | 109 Valley Jct   75m   8P-6A       16     4   2    22    30  LONG   |
 | 110 Summit       80m   10P-6A *    15     5   2    22    26  10P+   |
 |----------------------------------------------------------------------|
-| TOTAL                             194    76  35   305 pallets        |
+| TOTAL (9 of 10 stores in)        179    71  33   283 pallets         |
 |                                   about 14 trailer loads             |
 +----------------------------------------------------------------------+
 | [<< Memo]                  [Fleet board >>]             [Map]        |
@@ -30,6 +30,8 @@ Sorted by distance group so the near stores are on top.
 ```
 
 Notes
+- 106 shows NO ORDER YET: its order unit wasn't in the cradle (or not seated) when the warehouse
+  pulled orders. [CALL] phones the store; the order comes in late. (Wayne, 2026-12-03)
 - * = special-hours store.
 - Recv = receiving capacity in pallets (board capacity). Over it is OK when the night crew is
   working, but the unload is slower (rules_for_players.md).

@@ -71,6 +71,11 @@ conflicts at a glance.
 | PW door 1   ##     ##  !!  <- two trucks want this door at 11 PM     |
 |----------------------------------------------------------------------|
 | Store windows:  104 Oak Hill  6A-2P   110 Summit 10P-6A              |
+|----------------------------------------------------------------------|
+| WHAT'S FREE AT  [<]  10:00 PM  [>]     (drag the marker)            |
+|   Drivers: D16 Dottie (11:00 left)   D11 Earl (12:40 left)           |
+|   Trailers empty in yard: TR10 (GW), TR02 (GW)                       |
+|   Doors open: GW 2, GW 4, PW 3                                       |
 +----------------------------------------------------------------------+
 | [<< Driver plan]                  [Ask Pops]      [Start night >>]   |
 +----------------------------------------------------------------------+

@@ -16,5 +16,6 @@ draft to change.
 | 8 | Run phase (1x / 2x / 4x) | 08_run_phase.md | to do |
 | 9 | After-shift report + scorecard | 09_after_shift.md | to do |
 | 10 | In box | 10_in_box.md | to do |
+| 11 | Yard list (every trailer, where it is) | 11_yard_list.md | draft |
 
 Sketch width is kept to about 72 characters so it also works on a phone held sideways.

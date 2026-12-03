@@ -30,6 +30,25 @@
 - [decided] Around level 5: the player can act on the crew (approve warehouse overtime, extra
   hands for holiday weeks, answer the weak manager's In box requests).
 
+## Yard list (Wayne approved 2026-12-03; screens/11_yard_list.md)
+- [decided] Every trailer: type, where it is (GW yard, PW yard, at a door, on the road, at a
+  store), loaded or empty, and when it's due back. Based on the 1980s "yard check".
+
+## "What's free at...?" time slider (Wayne approved 2026-12-03)
+- [decided] On the night timeline, drag a marker to any time; every board shows what will be
+  free then: drivers back with hours left, empty parked trailers, open doors.
+
+## Where the player gets resource info (Claude, Wayne approved 2026-12-03)
+
+| Resource | 1980s source | In the game | Updates |
+|---|---|---|---|
+| Store needs | Order unit in the store cradle, pulled at a set time | Orders board | Start of night; late orders, rush orders, changes during the night |
+| Drivers | Sign-in sheet, start times, call-ins | Fleet board: start time, hours left, status | Call-ins before shift; status as runs happen |
+| Tractors | Shop report | Fleet board: ready / shop / spare | Breakdowns |
+| Trailers | Yard check | Yard list | Every trailer move |
+| Loading doors | Door schedule on the warehouse wall | Warehouse board | As loads finish or run late |
+| Warehouse crew | Shift report | Crew panel | Midnight shift change, call-ins |
+
 ## In-route board
 - [idea] Each truck on the road: distance, ETA, next planned stop, etc.
 

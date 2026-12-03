@@ -9,6 +9,11 @@
   getting good and has a nice pattern for the routing and warehouse routine, to throw a pipe
   in the gears. (Wayne, 2026-12-03)
 
+## Late store orders (Wayne, 2026-12-03)
+- [decided] A store's order can be missing at pull time (order unit not in the cradle / not
+  seated). The orders board shows NO ORDER YET; the player calls the store
+  (stores_and_warehouses.md).
+
 ## Holiday and sale weeks (Claude suggestion, Wayne approved 2026-12-03)
 - [idea] Busy weeks (Thanksgiving, Christmas, big sale weeks) bring more volume.
 - [idea] They are known ahead of time, so they test planning rather than reacting.
