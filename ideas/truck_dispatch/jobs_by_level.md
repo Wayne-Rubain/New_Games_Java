@@ -10,6 +10,15 @@ suggested by Claude, not yet confirmed as player jobs.
 
 Level numbers and titles: see the ladder in levels.md.
 
+## Do lower-level jobs carry up? (Wayne, 2026-12-03)
+- [idea] Each level mostly handles its own jobs, not all the jobs below it (a level 6 player
+  juggling ~25 jobs would be too much).
+- [idea] Every level still has jobs that affect loading, routing and delivery windows, so the
+  core dispatch puzzle stays alive at every level.
+- [maybe] (Claude) Current level + one level below; older jobs handed to a subordinate character
+  (good or weak), whose results count toward your grade at a lower weight; you can step in on
+  crunch days (snow, holidays) at the cost of time on your own jobs. Not yet decided.
+
 ## Level 1: Assistant Transportation Supervisor (Wayne, 2026-12-03)
 - [decided] Loading: which load goes on which truck, using the distro loading doors.
 - [decided] Routing: which stores each truck goes to and in what order.
