@@ -27,6 +27,7 @@ Put one tag at the start of each idea:
 | goals_and_scoring.md | How you win, how you're scored |
 | strategy.md | What a good player learns to do |
 | levels.md | Career ladder and progression |
+| research_2026-12-03.md | Claude's deep dive: similar games + what we may be missing (suggestions, not approved) |
 | data/*.csv | Number tables (trucks, stores, travel times); open in Excel, save as CSV |
 
 ## Background
