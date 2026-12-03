@@ -31,6 +31,7 @@ Put one tag at the start of each idea:
 | levels/level_NN.md | One file per level: details that belong only to that level |
 | jobs_by_level.md | Every player job, sorted to the level where it becomes required |
 | research_2026-12-03.md | Claude's deep dive: similar games + what we may be missing (suggestions, not approved) |
+| research_2026-12-03_loads_and_hours.md | Mixed loads (multi-temp reefers) and real delivery hours |
 | data/*.csv | Number tables (trucks, stores, travel times); open in Excel, save as CSV |
 
 ## Background

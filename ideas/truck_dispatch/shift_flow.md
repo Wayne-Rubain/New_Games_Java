@@ -12,7 +12,8 @@
 - [decided] Work through the game level by level, starting with level 1 (levels/level_01.md).
   Game-wide items found along the way go into the topic files.
 - [decided] Mostly night deliveries: everything on the shelf before the doors open.
-- [maybe] (Claude) Night shape, not yet confirmed: ~6-8 PM plan phase; ~8 PM-midnight first wave
+- [decided] (Claude timeline, Wayne: "seems good" 2026-12-03; checked in
+  research_2026-12-03_loads_and_hours.md, first dry wave may move to ~10 PM) Night shape: ~6-8 PM plan phase; ~8 PM-midnight first wave
   (dry for night stockers); midnight-4 AM second wave + near-distro repeat runs; ~3-6 AM
   perishables wave; ~7 AM stores open (late = lost trust and sales); ~8 AM trucks back, report.
   About a 12-14 hour game shift; no one driver covers the whole night (15 hours on duty).
