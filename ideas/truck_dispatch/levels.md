@@ -31,7 +31,8 @@
 
 ## Upper management level (Wayne, 2026-12-03)
 - [idea] At this level the player decides where new warehouses and service centers go as new
-  stores open.
+  stores open. Stores first grow in one direction; a new warehouse out there pays off in time
+  and cost (stores_and_warehouses.md, Growth). New warehouses bring new sectors.
 - [idea] The player manages the warehouse managers and gives them direction.
 - [idea] The player may have to replace a manager who doesn't work out and find a replacement.
 
@@ -69,8 +70,8 @@
 
 | Difficulty | Name | Personality | Sounds like |
 |---|---|---|---|
-| Novice | Frank "Pops" C. | 30 years on the dock, retiring this year, in no hurry. Patient, explains why, a story with every tip | "Kid, Store 102's crew moves like molasses. Give 'em an extra half hour and you'll sleep fine." |
-| Normal | Marge K. | Sharp and fair. Gives the facts, lets you make the call, tells you straight after the shift how it went | "Store 107 has a heavy produce order. Your call how you cover it." |
+| Novice | Frank "Pops" C. | 30 years on the dock, retiring this year, in no hurry. Patient, explains why, a story with every tip | "Kid, Store C102's crew moves like molasses. Give 'em an extra half hour and you'll sleep fine." |
+| Normal | Marge K. | Sharp and fair. Gives the facts, lets you make the call, tells you straight after the shift how it went | "Store A107 has a heavy produce order. Your call how you cover it." |
 | Expert | Dale P. | Passed over for your job and still sore. Short answers, sometimes leaves out the one thing that matters | "Figure it out. That's what they're paying you for." |
 
 - [decided] Each changes how the game plays, not just the talk:

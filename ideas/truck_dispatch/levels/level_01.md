@@ -20,7 +20,7 @@ goals_and_scoring.md, etc.); this file points to them.
 What a level 1 player sees at the start of the night, in order (step 1 is now part of the
 pre-order desk, screens/01_pre_order_desk.md):
 1. Trainer's note (~6 PM): a short memo in the trainer's voice (Pops, Marge, or Dale by
-   difficulty; levels.md), e.g. "Store 107 has a big produce order tonight. Store 3's dock crew is slow, give them extra time."
+   difficulty; levels.md), e.g. "Store A107 has a big produce order tonight. Store 3's dock crew is slow, give them extra time."
 2. Tonight's orders: each store's order by zone (dry, cooler, frozen) in pallets, with its
    delivery window and receiving capacity.
 3. Fleet board: tonight's tractors, trailers, and drivers (name, number, five ratings).
@@ -49,7 +49,7 @@ Numbers live in data/*.csv (open in Excel). Normal difficulty:
 - 2 warehouses: grocery (dry) and perishables (produce, dairy, meat, frozen). A store can get
   one multi-temp trailer loaded at both, or two separate trucks.
 - 10 stores, all one dock: 4 close (10-20 min), 4 middle (30-45 min), 2 far (60-80 min).
-  Store 104 day-window only (noise rule); store 110 no night crew before 10 PM; store 102 slow
+  Store D104 day-window only (noise rule); store C110 no night crew before 10 PM; store C102 slow
   dock crew. ~14 loads a night (1-2 per store).
 - 7 drivers, 8 tractors (one spare for shop days), 12 trailers (6 dry vans, 3 reefers,
   3 multi-temp reefers). Warehouse preloads the next trailer while trucks are out.

@@ -4,6 +4,7 @@
 - [decided] Live info is on dispatch-office display boards. Different boards for different info.
 
 ## Layout map (Wayne, 2026-12-03)
+- [decided] The map shows the sector lines (clock-face quadrants A-D around the warehouse).
 - [decided] There is a map, so the player can see where the fleet center and the warehouse(s)
   are in relation to the stores, and how the stores sit relative to one another.
 - [decided] The map does NOT show truck locations. It is a static layout only.

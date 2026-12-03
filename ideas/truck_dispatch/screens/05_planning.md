@@ -23,26 +23,26 @@ A run = one trip: load at a warehouse, drive to the store(s), unload, come back.
 | DRIVER  D16 Dottie S.   FAST/FAST   On duty 7:15 PM   Hrs used 4:05  |
 |----------------------------------------------------------------------|
 | RUN 1  T01 + TR10 multi-temp   Load at PW door 1   7:15-7:45 PM      |
-|   Zones:  FRZ 6 | COOL 16 | DRY 0          = 22 of 22 pallets         |
-|   Stop 1  107 Lakeview   arr 8:25  unload 55m  done 9:20  window OK  |
+|   Zones:  FRZ 6 | COOL 16 | DRY 0          = 22 of 22 pallets        |
+|   Stop 1  A107 Lakeview  arr 8:25  unload 55m  done 9:20  window OK  |
 |   Back to GW 10:00 PM                                                |
 |----------------------------------------------------------------------|
 | RUN 2  T01 + TR01 dry van      Preloaded at GW door 2                |
-|   Zones:  DRY 24                           = 24 of 24 pallets         |
-|   Stop 1  101 Elm Street arr 10:20 unload 45m  done 11:05 window OK  |
+|   Zones:  DRY 24                           = 24 of 24 pallets        |
+|   Stop 1  B101 Elm Street arr 10:20 unload 45m done 11:05 window OK  |
 |   Back to GW 11:20 PM                                                |
 |----------------------------------------------------------------------|
 | [+ Add run]   [Edit run]   [Remove run]        [Next driver >>]      |
 +----------------------------------------------------------------------+
 | UNASSIGNED ORDERS (pallets)        DRY  COOL  FRZ                    |
-|   101 Elm Street   (rest)           4    10    5                     |
-|   102 Mill Road                   NO ORDER YET  [CALL] -> send last |
-|   103 Harbor Plaza                 26    12    6                     |
+|   B101 Elm Street  (rest)           4    10    5                     |
+|   C102 Mill Road                  NO ORDER YET  [CALL] -> send last  |
+|   A103 Harbor Plaza                26    12    6                     |
 |   ...  (tap to see all)                                              |
 +----------------------------------------------------------------------+
 | CHECKS                                                               |
-|  ! 101 Elm Street: 2nd load still unassigned (19 pallets)            |
-|  ! 110 Summit: no truck yet; opens 10 PM                             |
+|  ! B101 Elm Street: 2nd load still unassigned (19 pallets)           |
+|  ! C110 Summit: no truck yet; opens 10 PM                            |
 |  ok Dottie: 4:05 of 15:00 on duty, 2:20 of 10:00 driving             |
 +----------------------------------------------------------------------+
 | Pops' plan: 14 loads, 7 drivers, no OT    [Ask Pops]  [Start night>>]|
@@ -61,18 +61,18 @@ conflicts at a glance.
 | [Driver plan]  [Night timeline]                                      |
 |          6P   8P   10P  12A  2A   4A   6A   8A                       |
 |          |    |    |    |    |    |    |    |                        |
-| D16 Dot     [==107==][=101=][==103==]   .                            |
-| D12 Ray       [=====109=====][==105==]                               |
-| D11 Earl         [==106==][==102 SLOW==]                             |
+| D16 Dot     [==A107==][=B101=][==A103==] .                           |
+| D12 Ray       [=====A109=====][==B105==]                             |
+| D11 Earl         [==C106==][==C102 SLOW==]                           |
 | D13 Vern            ...not planned yet...                            |
 |----------------------------------------------------------------------|
 | GW door 1   ##  ##   ##                                              |
 | GW door 2      ##  ##                                                |
 | PW door 1   ##     ##  !!  <- two trucks want this door at 11 PM     |
 |----------------------------------------------------------------------|
-| Store windows:  104 Oak Hill  6A-2P   110 Summit 10P-6A              |
+| Store windows:  D104 Oak Hill 6A-2P  C110 Summit 10P-6A              |
 |----------------------------------------------------------------------|
-| WHAT'S FREE AT  [<]  10:00 PM  [>]     (drag the marker)            |
+| WHAT'S FREE AT  [<]  10:00 PM  [>]     (drag the marker)             |
 |   Drivers: D16 Dottie (11:00 left)   D11 Earl (12:40 left)           |
 |   Trailers empty in yard: TR10 (GW), TR02 (GW)                       |
 |   Doors open: GW 2, GW 4, PW 3                                       |

@@ -131,3 +131,23 @@
 - [maybe] (Claude) Store manager trait: "misses the cradle" (shows on the store board history).
 - [maybe] (Claude) Real 1980s grocers used handheld order terminals that sat in a cradle and were
   polled over the phone line. In the game, use a generic name ("order unit"), no brand names.
+
+## Sectors (Wayne, 2026-12-03)
+- [decided] Stores are grouped into sectors so players can tell which stores are near each other
+  without looking at the map all the time; helps when planning several stops on one run.
+- [decided] Start easy: 4 sectors around the warehouse, using the clock face:
+  A = 12-3 o'clock, B = 3-6, C = 6-9, D = 9-12. (Letters chosen by Claude; Wayne said alpha or
+  number.)
+- [decided] Store IDs start with their sector: A103, B101, C102, D104, etc. (data/stores.csv has
+  a sector column; travel_times.csv uses the new IDs.)
+- Level 1: A = A103 Harbor Plaza, A107 Lakeview, A109 Valley Jct; B = B101 Elm Street,
+  B105 Riverside; C = C102 Mill Road, C106 Pine Crossing, C110 Summit; D = D104 Oak Hill,
+  D108 Cedar Park.
+- [decided] Sectors carry on as the company grows: new warehouses and stores get new sectors.
+
+## Growth and new warehouses (Wayne, 2026-12-03)
+- [decided] At first, new stores open in one direction (one side of the map).
+- [decided] At some point the distribution director/manager realizes it would be cost effective
+  to build a new warehouse out there, to cut the time and expense of supplying those stores, and
+  to add more stores in that area. (Ties to the upper management job of siting warehouses,
+  levels.md.)
