@@ -8,7 +8,9 @@ Step 1: build the list. Step 2: sort each job to the level where it becomes requ
 "Level" = blank until Wayne sorts it. Jobs marked (Claude) are pulled from the idea files or
 suggested by Claude, not yet confirmed as player jobs.
 
-## Level 1: new manager (Wayne, 2026-12-03)
+Level numbers and titles: see the ladder in levels.md.
+
+## Level 1: Assistant Transportation Supervisor (Wayne, 2026-12-03)
 - [decided] Loading: which load goes on which truck, using the distro loading doors.
 - [decided] Routing: which stores each truck goes to and in what order.
 - [decided] Delivery windows: getting each truck to its stores inside their allowed times.

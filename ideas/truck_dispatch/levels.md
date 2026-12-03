@@ -9,7 +9,25 @@
 
 ## Number of levels (Wayne, 2026-12-03)
 - [idea] About 10 levels: maybe 7 to reach Director of Distribution, then 3 at the director level.
-  Titles to be named.
+- [decided] The ladder below is the starting point (Claude's table, Wayne approved 2026-12-03:
+  "we can adjust as necessary"). Store counts and the trainer's last level are placeholders.
+
+| Lvl | Title | Rough scope | Trainer |
+|---|---|---|---|
+| 1 | Assistant Transportation Supervisor | 2 warehouses, ~10 stores | Full guidance, free |
+| 2 | Transportation Supervisor | ~15 stores | Offers less |
+| 3 | Senior Transportation Supervisor | ~20 stores | Help on request, small penalty |
+| 4 | Assistant Transportation Manager | 3 warehouses, ~30 stores | Help on request, bigger penalty |
+| 5 | Transportation Manager | ~40 stores, service fleet | Last level the trainer can be called |
+| 6 | Distribution Manager | 4 warehouses, ~50 stores | On your own |
+| 7 | Regional Distribution Manager | Several areas, warehouse managers report to you | On your own |
+| 8 | Director of Distribution (small division) | New warehouse/service center sites, hire/replace managers | On your own |
+| 9 | Director of Distribution (growing division) | More stores opening, bigger budget | On your own |
+| 10 | Senior Director of Distribution (largest division) | Whole division; pass a full year here to win | On your own |
+
+- [decided] Levels 1-7 are hands-on dispatch; levels 8-10 are running people and sites (the
+  upper management level below).
+- [decided] Demotion instead of firing applies at levels 8-10 (goals_and_scoring.md).
 
 ## Upper management level (Wayne, 2026-12-03)
 - [idea] At this level the player decides where new warehouses and service centers go as new
