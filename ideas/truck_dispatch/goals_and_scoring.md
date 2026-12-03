@@ -51,3 +51,9 @@ Open questions:
 - [idea] The after-shift report card calls out good thinking-ahead moves by name, e.g. "Good
   call: Truck 7 broke down 2 miles from the distro, service there in 10 minutes." (Claude
   suggestion, Wayne approved 2026-12-03)
+
+## Performance reviews (Wayne, 2026-12-03)
+- [decided] There is a performance review (from research #2). Store complaints are part of it,
+  along with a long list of other things.
+- [idea] The review uses weighted performance metrics. Which metrics, and their weights, to be
+  worked out.

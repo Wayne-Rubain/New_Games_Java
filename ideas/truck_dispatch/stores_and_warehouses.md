@@ -74,3 +74,6 @@
   stores.
 - [idea] The store board shows each store's pickup volume and its capacity before it's full.
   This has to be managed: let a store fill up and it becomes a problem.
+- [decided] When a store fills up with pickup volume: it hurts that store's trust in you,
+  it blocks the store's dock, and it counts as a complaint on your review. (Wayne, 2026-12-03)
+- [decided] Stores have a trust level (from research E, Wayne approved 2026-12-03 by using it).
