@@ -1,1 +1,21 @@
-truck_id,type,capacity,refrigerated,notes
+unit_id,type,capacity_pallets,refrigerated,notes
+T01,tractor,,,
+T02,tractor,,,
+T03,tractor,,,
+T04,tractor,,,
+T05,tractor,,,
+T06,tractor,,,
+T07,tractor,,,
+T08,tractor,,,spare for shop days
+TR01,dry van,24,no,48 ft
+TR02,dry van,24,no,48 ft
+TR03,dry van,24,no,48 ft
+TR04,dry van,24,no,48 ft
+TR05,dry van,24,no,48 ft
+TR06,dry van,24,no,48 ft
+TR07,reefer,24,yes,"48 ft, one temperature"
+TR08,reefer,24,yes,"48 ft, one temperature"
+TR09,reefer,24,yes,"48 ft, one temperature"
+TR10,multi-temp reefer,22,yes,"48 ft, movable bulkheads: frozen nose / cooler middle / dry rear"
+TR11,multi-temp reefer,22,yes,"48 ft, movable bulkheads: frozen nose / cooler middle / dry rear"
+TR12,multi-temp reefer,22,yes,"48 ft, movable bulkheads: frozen nose / cooler middle / dry rear"

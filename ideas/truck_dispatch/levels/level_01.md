@@ -42,3 +42,15 @@ Only loading, routing, and delivery windows are graded at level 1.
 
 - The after-shift report shows each measure against par, plus one trainer comment
   (e.g. "Nice job holding Store 7 for the late produce truck.").
+
+## Starting numbers (Claude suggestion, Wayne approved 2026-12-03; change later as needed)
+Numbers live in data/*.csv (open in Excel). Normal difficulty:
+- 2 warehouses: grocery (dry) and perishables (produce, dairy, meat, frozen). A store can get
+  one multi-temp trailer loaded at both, or two separate trucks.
+- 10 stores, all one dock: 4 close (10-20 min), 4 middle (30-45 min), 2 far (60-80 min).
+  Store 104 day-window only (noise rule); store 110 no night crew before 10 PM; store 102 slow
+  dock crew. ~14 loads a night (1-2 per store).
+- 7 drivers, 8 tractors (one spare for shop days), 12 trailers (6 dry vans, 3 reefers,
+  3 multi-temp reefers). Warehouse preloads the next trailer while trucks are out.
+- Difficulty changes the numbers too: novice 8 drivers and fewer surprises; expert 6 drivers
+  and more varied drive times.

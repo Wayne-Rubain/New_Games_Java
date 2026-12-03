@@ -1,0 +1,9 @@
+driver_nbr,name,driving_speed,unload_speed,reliability,equipment_care,route_knowledge,difficulty,notes
+D11,Earl Haskins,slow,average,solid,excellent,knows north routes,all,"20 years, never broke a truck"
+D12,Ray Delgado,fast,fast,average,hard on equipment,average,all,fast but rough
+D13,Vernon Price,average,slow,solid,good,knows every route,all,"slow unloader, steady"
+D14,Lonnie Burke,fast,average,shaky,average,average,all,"coffee stops, calls in on Mondays"
+D15,Gus Novak,average,fast,solid,good,new,all,"new hire, learning the routes"
+D16,Dottie Simms,average,average,solid,excellent,knows south routes,all,one of the few women drivers
+D17,Walt Brennan,slow,slow,solid,good,knows every route,novice + normal,close to retirement (not on expert)
+D18,Hank Ruiz,average,average,average,average,average,novice only,8th driver on novice

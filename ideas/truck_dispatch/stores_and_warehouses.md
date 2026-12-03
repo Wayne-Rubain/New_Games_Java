@@ -92,6 +92,10 @@
 - [decided] At big stores where a trailer can be left (dry or reefer), dropping one helps with
   this.
 
+## Warehouse types (Claude suggestion, Wayne approved 2026-12-03)
+- [decided] Separate grocery (dry) and perishables warehouses, as real chains ran them. Level 1
+  has one of each, about 10 minutes apart; the fleet center is next to the grocery warehouse.
+
 ## Early drops and store backroom capacity (Wayne, 2026-12-03)
 - [decided] Drivers unload their own trucks, so a store can take a delivery (e.g., 8 PM) before
   the night stocking crew arrives.
