@@ -18,3 +18,10 @@
 - [idea] As they progress, the estimate goes away and they have to figure it out on their own.
 - [idea] When the player first starts out, the person training them gives suggestions about
   warehouse loading, route planning, and how to handle service issues. (Wayne, 2026-12-03)
+
+## The trainer (Wayne, 2026-12-03)
+- [decided] The trainer fades out gradually, not all at once.
+- [decided] The trainer is a character (name and personality to be worked out).
+- [idea] The player can call the trainer for help up to a certain level.
+- [idea] Calling for help costs a penalty: slight at first, higher as the player moves up.
+  (Which level ends the calls, and how big the penalty is, to be worked out.)
