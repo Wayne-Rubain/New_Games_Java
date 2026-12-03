@@ -7,6 +7,11 @@ times from the average numbers (actual times will vary once the night runs).
 Two views, switched with a tab: **Driver plan** (build runs) and **Night timeline** (see the
 whole night at once).
 
+## In plain words (Wayne, 2026-12-03)
+Go down the driver roster and give each driver their runs (trips), using the tractors and
+trailers that are available, until the whole night is scoped out. Then press Start night.
+A run = one trip: load at a warehouse, drive to the store(s), unload, come back.
+
 ## View A: Driver plan
 
 ```
