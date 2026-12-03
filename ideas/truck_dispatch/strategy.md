@@ -9,3 +9,5 @@
   first. (2026-12-03)
 - [idea] Remind the weaker warehouse manager to load in stop order before his shift; a
   mis-sequenced load costs time at every stop. (2026-12-03)
+- [idea] A truck that's coming due for maintenance should be kept on the short routes near
+  the distro, so if it breaks down the service vehicle gets to it fast. (Wayne, 2026-12-03)

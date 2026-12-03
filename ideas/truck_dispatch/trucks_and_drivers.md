@@ -42,8 +42,17 @@
 - [idea] Tire schedule for tractors and trailers, to minimize downtime from flats.
 - [idea] The player tweaks the schedules. Changing tires / doing maintenance too often kills
   the budget.
-- [idea] The game gives a recommended range of trips before tires need changing. Tractors
-  and trailers have different numbers.
+- [idea] The game gives a recommended range before tires need changing. Tractors and
+  trailers have different numbers.
+- [decided] Wear is counted in miles behind the scenes; the truck board shows "trips left".
+  (Wayne, 2026-12-03)
 - [idea] Going past the range raises the chance of a flat, more the further past it you go.
 - [idea] Same for breakdowns: going past the recommended maintenance interval raises the
   chance of a breakdown.
+
+## Reefer trailers (Wayne, 2026-12-03)
+- [decided] Reefer (refrigerated) trailers should always have their tires changed on
+  schedule, never late.
+- [decided] The reefer unit on the trailer needs its own maintenance schedule too, also never late.
+- [maybe] (Claude) The stakes are higher: a reefer flat or reefer-unit failure can spoil a
+  cold load, not just delay it.

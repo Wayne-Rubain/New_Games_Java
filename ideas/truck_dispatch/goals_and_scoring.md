@@ -28,3 +28,8 @@ Open questions:
 - [decided] Shift replay on a timeline after each shift, alongside the report card, so the
   player can see where trucks stacked up and where time was lost. (from research #9, Wayne
   decided 2026-12-03; like Hearts_2's replay)
+
+## Reward thinking ahead (Wayne, 2026-12-03)
+- [decided] The game should reward players who think ahead. Example: keeping a truck that's
+  due for maintenance on short routes so service times stay short if it breaks down.
+- [idea] More "thinking ahead" situations to be worked out.
