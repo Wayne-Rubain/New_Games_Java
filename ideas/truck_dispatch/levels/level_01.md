@@ -52,5 +52,6 @@ Numbers live in data/*.csv (open in Excel). Normal difficulty:
   dock crew. ~14 loads a night (1-2 per store).
 - 7 drivers, 8 tractors (one spare for shop days), 12 trailers (6 dry vans, 3 reefers,
   3 multi-temp reefers). Warehouse preloads the next trailer while trucks are out.
+- Loading doors: grocery 4, perishables 3. Crew panel on the warehouse board (view only at L1).
 - Difficulty changes the numbers too: novice 8 drivers and fewer surprises; expert 6 drivers
   and more varied drive times.

@@ -33,7 +33,7 @@ Put one tag at the start of each idea:
 | research_2026-12-03.md | Claude's deep dive: similar games + what we may be missing (suggestions, not approved) |
 | research_2026-12-03_loads_and_hours.md | Mixed loads (multi-temp reefers) and real delivery hours |
 | rules_for_players.md | Things the game's rules/directions must explain to players |
-| data/*.csv | Number tables (trucks = tractors + trailers, stores, travel_times, drivers); open in Excel, save as CSV |
+| data/*.csv | Number tables (trucks = tractors + trailers, stores, warehouses, travel_times, drivers); open in Excel, save as CSV |
 
 ## Background
 

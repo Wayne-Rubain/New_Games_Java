@@ -15,6 +15,21 @@
 ## Planning board (start of shift)
 - [idea] Shows the trucks, warehouse loads, and store stops.
 
+## Warehouse crew panel (on the warehouse board) (Claude suggestion, Wayne approved 2026-12-03)
+
+| Shown | Why it matters |
+|---|---|
+| Manager on duty | Whose half of the night it is |
+| Crew size tonight | A short crew (call-ins) loads slower |
+| Load time per trailer | Average time to fill a trailer |
+| Mistake rate | Wrong or missing pallets show up as store complaints |
+| Loading doors open | One truck per door |
+
+- [decided] Level 1: the player only sees the crew and plans around it (e.g., send big loads in
+  the good manager's half).
+- [decided] Around level 5: the player can act on the crew (approve warehouse overtime, extra
+  hands for holiday weeks, answer the weak manager's In box requests).
+
 ## In-route board
 - [idea] Each truck on the road: distance, ETA, next planned stop, etc.
 

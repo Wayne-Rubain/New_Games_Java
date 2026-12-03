@@ -1,0 +1,3 @@
+warehouse_id,name,type,loading_doors,map_x,map_y,notes
+GW,Grocery warehouse,dry,4,0,0,fleet center next door
+PW,Perishables warehouse,produce/dairy/meat/frozen,3,8,6,about 10 min from GW
