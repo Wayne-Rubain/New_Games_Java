@@ -30,6 +30,7 @@ Put one tag at the start of each idea:
 | levels.md | Career ladder and progression |
 | levels/level_NN.md | One file per level: details that belong only to that level |
 | jobs_by_level.md | Every player job, sorted to the level where it becomes required |
+| screens/ | Text sketches of the player screens (visual mockups later) |
 | research_2026-12-03.md | Claude's deep dive: similar games + what we may be missing (suggestions, not approved) |
 | research_2026-12-03_loads_and_hours.md | Mixed loads (multi-temp reefers) and real delivery hours |
 | rules_for_players.md | Things the game's rules/directions must explain to players |
@@ -39,6 +40,8 @@ Put one tag at the start of each idea:
 - [decided] All characters use normal American first names with a last INITIAL only (e.g.
   "Marge K."). Safer, and avoids stereotype issues. Applies to trainers, drivers, store and
   warehouse managers, and everyone else.
+- [decided] Nicknames are positive only (e.g. Pops, Ace), for the good or expert workers. None
+  for bad or slow workers. (Wayne, 2026-12-03)
 
 ## Background
 
