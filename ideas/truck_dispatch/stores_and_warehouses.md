@@ -159,3 +159,9 @@
   (Wayne, 2026-12-03)
 - [idea] Volume growth can include a super store (one very large store with big orders).
   (Wayne, 2026-12-03)
+- [decided] Super store details (number of docks, drop trailers, loads per night, grand opening
+  handling) and when growth justifies a new warehouse are decisions for the distribution
+  director/manager, i.e. the player at the director levels (8-10). (Wayne, 2026-12-03)
+- [maybe] (Claude) Things that director could weigh: 3 docks with drop trailers at each; 4-6
+  loads a night; grand opening week with heavy orders and a VIP store manager; rising overtime
+  and late deliveries in the sector as the signal that a new warehouse is needed.
