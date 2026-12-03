@@ -15,5 +15,6 @@ Open questions:
   built on luck the player couldn't see. This is also how the player's handling of the service
   fleet gets graded. (Wayne, 2026-12-03, answering Claude's point that the optimal plan should
   only use what the player could know.)
-- [idea] Calling the trainer for help costs points; the penalty grows with the player's level
-  (see levels.md). (Wayne, 2026-12-03)
+- [idea] Trainer help: free when the trainer offers it at beginner level. When the player asks
+  for help, it costs a small penalty at lower levels, growing at higher levels (see levels.md).
+  (Wayne, 2026-12-03)

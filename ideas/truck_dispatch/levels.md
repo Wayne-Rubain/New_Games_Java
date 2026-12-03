@@ -22,6 +22,8 @@
 ## The trainer (Wayne, 2026-12-03)
 - [decided] The trainer fades out gradually, not all at once.
 - [decided] The trainer is a character (name and personality to be worked out).
-- [idea] The player can call the trainer for help up to a certain level.
-- [idea] Calling for help costs a penalty: slight at first, higher as the player moves up.
-  (Which level ends the calls, and how big the penalty is, to be worked out.)
+- [decided] Beginner level: the trainer offers suggestions and guidance on their own, no penalty.
+- [decided] As the player moves up, the trainer offers less on their own.
+- [idea] The player can still request help, up to a certain level. Asking costs a small penalty
+  at the lower levels, and a higher penalty as the player moves up.
+  (Which level ends the calls, and the penalty sizes, to be worked out.)
