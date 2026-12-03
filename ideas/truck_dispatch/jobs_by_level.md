@@ -15,9 +15,26 @@ Level numbers and titles: see the ladder in levels.md.
   juggling ~25 jobs would be too much).
 - [idea] Every level still has jobs that affect loading, routing and delivery windows, so the
   core dispatch puzzle stays alive at every level.
+- [decided] Step in: on crunch days (snow, holidays) the player can take over the routing board
+  themselves, at the cost of time on their own jobs. (Claude suggestion, Wayne approved 2026-12-03)
 - [maybe] (Claude) Current level + one level below; older jobs handed to a subordinate character
-  (good or weak), whose results count toward your grade at a lower weight; you can step in on
-  crunch days (snow, holidays) at the cost of time on your own jobs. Not yet decided.
+  (good or weak), whose results count toward your grade at a lower weight. Not yet decided.
+- [decided] Decisions made at your level change the conditions in the company levels below you.
+  (Wayne, 2026-12-03)
+- [decided] You get requests from the lower levels for things that are needed or need changing.
+  (Wayne, 2026-12-03)
+
+### How each level affects the core (Claude, Wayne approved 2026-12-03)
+
+| Lvl | Your jobs | How they affect loading, routing, windows |
+|---|---|---|
+| 2 | Priority loads, rush orders, hours changes | Each one forces a reroute or a reload mid-shift |
+| 3 | Reefers, backhauls, pickups | Which trailer goes where, extra stops on the way back, store docks filling up |
+| 4 | Maintenance, tires, drop trailers | Decides which trucks are available and which routes they're fit for |
+| 5 | Service fleet, holiday weeks | Where tow trucks sit decides how fast a stuck route recovers; holidays double the loads |
+| 6 | Fleet size, budget | How many trucks you can route at all |
+| 7 | Procedures, directing managers | Your rules decide how well loading and routing go for everyone below |
+| 8-10 | Siting warehouses and service centers | Where you build sets the drive times on the map for years |
 
 ## Level 1: Assistant Transportation Supervisor (Wayne, 2026-12-03)
 - [decided] Loading: which load goes on which truck, using the distro loading doors.
