@@ -13,3 +13,18 @@
 - [idea] Warehouse loads shown on the planning board.
 - [idea] New warehouses open as the game progresses (see levels.md).
 - [idea] Starting job: a couple of warehouses and about 10 stores (number to be worked out later).
+
+## Delivery times (Wayne, 2026-12-03)
+- [idea] Each store has defined allowable delivery times. Most use standard times; a few have
+  specialized times.
+- [idea] Every now and then a store has to change its normal hours (see events_and_problems.md).
+
+## Times the player is given (Wayne, 2026-12-03)
+- [idea] Average time to load a truck at the distro.
+- [idea] Time from the distro to each store.
+- [idea] Time between stores.
+- [idea] Unload time at each store.
+  (Numbers go in data/stores.csv and data/travel_times.csv.)
+
+## Priority loads (Wayne, 2026-12-03)
+- [idea] One or two priority loads that have to go first or arrive by a set time.

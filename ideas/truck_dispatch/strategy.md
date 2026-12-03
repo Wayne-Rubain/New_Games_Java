@@ -2,3 +2,5 @@
 
 - [idea] Full truck vs on-time: fill trucks to save trips, or send them lighter to hit windows.
 - [idea] Space out arrivals so trucks don't stack up at a store's dock.
+- [idea] Stores closest to the distro: a truck can deliver, return to the distro, and make
+  other runs. Stores farther away take longer. (Wayne, 2026-12-03)

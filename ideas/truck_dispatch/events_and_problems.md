@@ -5,3 +5,6 @@
 - [idea] Snow closes a road.
 - [idea] Store refuses a short load.
 - [idea] Two trucks at a one-dock store: the second stacks up and the delay ripples.
+- [idea] A store has to change its normal delivery hours. Timed to hit when the player is
+  getting good and has a nice pattern for the routing and warehouse routine, to throw a pipe
+  in the gears. (Wayne, 2026-12-03)

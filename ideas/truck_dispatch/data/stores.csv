@@ -1,1 +1,1 @@
-store_id,name,docks,delivery_window,warehouse,notes
+store_id,name,docks,delivery_window,special_hours,unload_minutes,warehouse,notes

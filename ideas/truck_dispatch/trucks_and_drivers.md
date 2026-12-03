@@ -9,3 +9,7 @@
 - [maybe] (Claude) Drivers as characters: fast/reliable, takes the long way, coffee stops. Like
   the on-call people in the batch scheduler idea.
 - [maybe] (Claude) Driver hours limits.
+
+## Fleet capacity and overtime (Wayne, 2026-12-03)
+- [idea] Orders from the warehouses can be more than the fleet can carry in a normal shift.
+  When that happens, extra runs (overtime) are used.

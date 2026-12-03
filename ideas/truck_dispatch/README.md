@@ -27,7 +27,7 @@ Put one tag at the start of each idea:
 | goals_and_scoring.md | How you win, how you're scored |
 | strategy.md | What a good player learns to do |
 | levels.md | Career ladder and progression |
-| data/*.csv | Number tables (trucks, stores); open in Excel, save as CSV |
+| data/*.csv | Number tables (trucks, stores, travel times); open in Excel, save as CSV |
 
 ## Background
 
