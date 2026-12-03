@@ -56,3 +56,13 @@
 - [decided] The reefer unit on the trailer needs its own maintenance schedule too, also never late.
 - [maybe] (Claude) The stakes are higher: a reefer flat or reefer-unit failure can spoil a
   cold load, not just delay it.
+
+## Trailer types (from research_2026-12-03_loads_and_hours.md, Wayne approved 2026-12-03)
+- [decided] Three trailer types: dry van, single-temp reefer, multi-temp reefer.
+- [decided] Multi-temp reefers have movable bulkheads: frozen in the nose (nearest the reefer
+  unit), chilled/produce in the middle, dry at the rear. Where the bulkheads go sets how many
+  pallets fit in each zone.
+- [decided] Dry goods ride on reefers (not produce on dry vans; a dry van has no temperature
+  control).
+- [decided] Load order matters: the rear zone comes off first, so the last stop's frozen sits in
+  the nose.

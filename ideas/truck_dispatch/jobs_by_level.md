@@ -68,7 +68,7 @@ Level numbers and titles: see the ladder in levels.md.
 | Load types: dry / refrigerated / frozen, reefer trailers | trucks_and_drivers.md | 3 |
 | Backhauls | trucks_and_drivers.md | 3 |
 | Store pickups (empties, returns) and store capacity | stores_and_warehouses.md | 3 |
-| Drop trailers and the one-dock swap | stores_and_warehouses.md | 4 |
+| Drop trailers (multi-dock stores only) | stores_and_warehouses.md | 4 |
 | Two-dock stores | levels.md | 4 |
 | Truck maintenance schedule and rotation | trucks_and_drivers.md | 4 |
 | Tire schedule for trucks and trailers | trucks_and_drivers.md | 4 |

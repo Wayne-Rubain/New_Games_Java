@@ -56,9 +56,15 @@
   as the card games.
 
 ## Drop trailers (tractor/trailer swap) (from research #3, Wayne decided 2026-12-03)
-- [decided] Bigger stores with multiple docks: trucks can drop trailers there.
-- [decided] One-dock stores: a trailer can be dropped at the dock, but it has to be picked up
-  by the next truck coming to that store, which is also dropping off.
+- [decided] Drop trailers ONLY at stores with multiple docks. (Wayne, 2026-12-03)
+- [decided] 2 docks is the limit for now; new stores might get 3 (to discuss later).
+  (Wayne, 2026-12-03)
+- [dropped] One-dock stores: drop at the dock, picked up by the next truck that also drops off.
+  (Dropped 2026-12-03: Wayne limited drops to multi-dock stores.)
+- [decided] Unload time is part of the truck's time on its route. A drop trailer takes a much
+  shorter time at the store than a live unload. (Wayne, 2026-12-03)
+- [maybe] (Claude) The swap steps below still apply when a multi-dock store's dock already holds
+  a dropped trailer. To confirm.
 - [decided] The swap takes time, step by step:
   1. Truck arrives and unhooks (drops) the trailer it brought.
   2. Tractor pulls the trailer that's in the dock out.

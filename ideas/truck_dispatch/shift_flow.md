@@ -13,7 +13,7 @@
   Game-wide items found along the way go into the topic files.
 - [decided] Mostly night deliveries: everything on the shelf before the doors open.
 - [decided] (Claude timeline, Wayne: "seems good" 2026-12-03; checked in
-  research_2026-12-03_loads_and_hours.md, first dry wave may move to ~10 PM) Night shape: ~6-8 PM plan phase; ~8 PM-midnight first wave
+  research_2026-12-03_loads_and_hours.md, first dry wave moved to ~10 PM) Night shape: ~6-8 PM plan phase; ~8 PM-midnight first wave
   (dry for night stockers); midnight-4 AM second wave + near-distro repeat runs; ~3-6 AM
   perishables wave; ~7 AM stores open (late = lost trust and sales); ~8 AM trucks back, report.
   About a 12-14 hour game shift; no one driver covers the whole night (15 hours on duty).
@@ -23,3 +23,4 @@
   These are the special-hours stores. (Claude suggestion, Wayne approved 2026-12-03)
 - [decided] A small day shift for backhauls and store pickups, starting around level 3.
   (Claude suggestion, Wayne approved 2026-12-03)
+- [decided] First dry trucks land ~10 PM, when the night crew starts (not 8 PM). (Wayne, 2026-12-03)
