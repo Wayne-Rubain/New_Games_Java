@@ -75,6 +75,8 @@ Failing
 - [idea] The after-shift report card calls out good thinking-ahead moves by name, e.g. "Good
   call: Truck 7 broke down 2 miles from the distro, service there in 10 minutes." (Claude
   suggestion, Wayne approved 2026-12-03)
+- [decided] Answering requests in the In box before they turn into problems (ignored requests
+  come back later; see jobs_by_level.md). (Claude suggestion, Wayne approved 2026-12-03)
 
 ## Trainer jobs and new jobs (Wayne, 2026-12-03)
 - [decided] Jobs the trainer is still handling do NOT count in the player's grade.

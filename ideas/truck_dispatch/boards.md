@@ -38,5 +38,9 @@
 - [idea] Store board also shows pickup volume waiting at each store and how much room the
   store has before it's full (see stores_and_warehouses.md). (Wayne, 2026-12-03)
 
+## In box board (Claude, Wayne approved 2026-12-03)
+- [decided] Requests from the lower levels arrive here as paper memos (see jobs_by_level.md).
+- [decided] Ignored memos come back later as problems.
+
 ## Look
 - [maybe] (Claude) 1980s dispatch office look: split-flap, chalkboard, or green-screen boards.

@@ -24,6 +24,19 @@ Level numbers and titles: see the ladder in levels.md.
 - [decided] You get requests from the lower levels for things that are needed or need changing.
   (Wayne, 2026-12-03)
 
+### Requests from below (Claude, Wayne approved 2026-12-03)
+- [decided] Requests arrive as memos on an "In box" board, 1980s paper style (see boards.md).
+- [decided] Ignored requests come back as problems later (e.g., never answer the shop about
+  Truck 12 and it breaks down mid-holiday week). Another way thinking ahead is rewarded.
+
+| From | Request | Your choice |
+|---|---|---|
+| Dispatcher (your old job) | "Need two more trucks on Mondays" | Pay for them, shift a route, or say no and watch the lates |
+| Weak warehouse manager | "Can we start loading an hour earlier?" | Costs overtime, but may fix his late loads |
+| Store manager | "Move my delivery to before 6 AM" | Helps that store's trust, but squeezes the route |
+| Fleet shop | "Truck 12 needs a full overhaul, it's 3 days down" | Now, or risk it until the slow week |
+| Drivers | "The Route 9 run can't make the window at rush hour" | Change the window, the route, or the start time |
+
 ### How each level affects the core (Claude, Wayne approved 2026-12-03)
 
 | Lvl | Your jobs | How they affect loading, routing, windows |
