@@ -33,6 +33,8 @@
 ## Store status board
 - [idea] All stores at once, plus an individual store view.
 - [decided] Each store's board lists the trucks scheduled to arrive there. (Wayne, 2026-12-03)
+- [decided] Store board shows the store's receiving capacity; with the night crew working it can
+  be exceeded at the cost of a longer unload. (Wayne, 2026-12-03)
 - [decided] Store info screen shows cooler and freezer room (pallets) for early perishables.
   (Wayne, 2026-12-03)
 - [idea] Individual store view: dock status (free / unloading / trucks waiting), next truck due

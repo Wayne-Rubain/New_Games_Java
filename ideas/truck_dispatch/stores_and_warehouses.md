@@ -91,3 +91,11 @@
 - [decided] Each store's cooler and freezer pallet room is shown on the store info screen.
 - [decided] At big stores where a trailer can be left (dry or reefer), dropping one helps with
   this.
+
+## Early drops and store backroom capacity (Wayne, 2026-12-03)
+- [decided] Drivers unload their own trucks, so a store can take a delivery (e.g., 8 PM) before
+  the night stocking crew arrives.
+- [decided] The store's board shows its capacity (how much it can take before it's stocked).
+- [decided] If the store's night stocking crew is working, a delivery can exceed that capacity;
+  it just takes a little longer to unload.
+- [decided] This is documented for the players (rules_for_players.md).
