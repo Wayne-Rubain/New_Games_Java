@@ -162,6 +162,10 @@
 - [decided] Super store details (number of docks, drop trailers, loads per night, grand opening
   handling) and when growth justifies a new warehouse are decisions for the distribution
   director/manager, i.e. the player at the director levels (8-10). (Wayne, 2026-12-03)
-- [maybe] (Claude) Things that director could weigh: 3 docks with drop trailers at each; 4-6
+- [idea] (Claude suggestion, Wayne said file all 2026-12-03) Things that director could weigh: 3 docks with drop trailers at each; 4-6
   loads a night; grand opening week with heavy orders and a VIP store manager; rising overtime
   and late deliveries in the sector as the signal that a new warehouse is needed.
+- [idea] Volume signals for the director (Claude, Wayne said file all 2026-12-03): a super store
+  plus a few regular stores in one sector start to argue for a new warehouse; the player sees it
+  in rising overtime and late deliveries in that sector before the boss says it. A super store
+  eats warehouse doors and drivers on its own.
