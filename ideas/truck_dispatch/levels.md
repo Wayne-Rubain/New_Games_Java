@@ -7,6 +7,10 @@
 - [idea] Moving up also gives more control over repairs and service vehicles (service_vehicles.md).
 - [idea] Moving up lets you decide procedures (procedures.md).
 
+## Number of levels (Wayne, 2026-12-03)
+- [idea] About 10 levels: maybe 7 to reach Director of Distribution, then 3 at the director level.
+  Titles to be named.
+
 ## Upper management level (Wayne, 2026-12-03)
 - [idea] At this level the player decides where new warehouses and service centers go as new
   stores open.
