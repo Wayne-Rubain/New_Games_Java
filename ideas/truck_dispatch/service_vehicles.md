@@ -11,3 +11,5 @@
   which truck/driver called, the problem, priority level, which service vehicle it's assigned
   to ("handled by"), and status. Modeled on Wayne's own VB Trouble Report program (TRRPT,
   1995-97, in Old_Code). (Wayne, 2026-12-03)
+- [idea] Planned maintenance and tire schedules are the way to keep breakdowns and flats down;
+  see trucks_and_drivers.md. (Wayne, 2026-12-03)
