@@ -36,7 +36,7 @@ A run = one trip: load at a warehouse, drive to the store(s), unload, come back.
 +----------------------------------------------------------------------+
 | UNASSIGNED ORDERS (pallets)        DRY  COOL  FRZ                    |
 |   101 Elm Street   (rest)           4    10    5                     |
-|   102 Mill Road                    16     4    2   SLOW              |
+|   102 Mill Road                   NO ORDER YET  [CALL] -> send last |
 |   103 Harbor Plaza                 26    12    6                     |
 |   ...  (tap to see all)                                              |
 +----------------------------------------------------------------------+
