@@ -26,3 +26,5 @@
 - [decided] First dry trucks land ~10 PM, when the night crew starts (not 8 PM). (Wayne, 2026-12-03)
 - [decided] 8 PM drops still work: the drivers unload, so the night stockers don't have to be
   there. If 8 PM works better we can keep it. (Wayne, 2026-12-03; see stores_and_warehouses.md)
+- [decided] A full night (~12-14 game hours) takes about 20-30 real minutes at 1x; 2x and 4x for
+  quiet stretches. Starting point, adjust later. (Claude suggestion, Wayne approved 2026-12-03)
