@@ -17,7 +17,8 @@ goals_and_scoring.md, etc.); this file points to them.
 - [decided] What a good level 1 shift looks like: see Scorecard below.
 
 ## Shift opening (Claude suggestion, Wayne approved 2026-12-03)
-What a level 1 player sees at the start of the night, in order:
+What a level 1 player sees at the start of the night, in order (step 1 is now part of the
+pre-order desk, screens/01_pre_order_desk.md):
 1. Trainer's note (~6 PM): a short memo in the trainer's voice (Pops, Marge, or Dale by
    difficulty; levels.md), e.g. "Store 107 has a big produce order tonight. Store 3's dock crew is slow, give them extra time."
 2. Tonight's orders: each store's order by zone (dry, cooler, frozen) in pallets, with its

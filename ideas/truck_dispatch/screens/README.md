@@ -6,7 +6,7 @@ draft to change.
 
 | # | Screen | File | Status |
 |---|---|---|---|
-| 1 | Shift opening: trainer's note | 01_shift_opening.md | draft |
+| 1 | Pre-order desk (tasks, time left, trainer's memo) | 01_pre_order_desk.md | draft |
 | 2 | Tonight's orders | 02_orders.md | draft |
 | 3 | Fleet board (tractors, trailers, drivers) | 03_fleet_board.md | draft |
 | 4 | Map | 04_map.md | to do |
