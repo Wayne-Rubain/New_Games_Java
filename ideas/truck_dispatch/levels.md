@@ -11,6 +11,12 @@
 - [decided] Low-level players have fewer things to handle (for example, not all the maintenance
   work). Jobs get added as they gain experience and move up. (Wayne, 2026-12-03)
   Which jobs unlock at which level is to be worked out.
+- [decided] Until a job is the player's, the trainer (the senior person mentoring them) handles
+  it in the background. (Wayne, 2026-12-03)
+- [decided] At the lower levels the trainer tells the player some of what they are doing in the
+  background, so the player picks it up before it becomes their job. (Wayne, 2026-12-03)
+- [decided] The directions/rules lay out what the player has to do at each level, so they know
+  what's needed. (Wayne, 2026-12-03)
 - [idea] Routes are known/fixed, based on where the stores sit relative to each other.
 - [idea] New stores open, new warehouses, new types of delivery.
 - [idea] Bigger stores with two docks appear at later levels.

@@ -9,6 +9,8 @@
 - [decided] The map does NOT show truck locations. It is a static layout only.
 - [decided] Truck locations come only from the boards: the warehouse board shows where each
   truck is, and the store boards show which trucks are due.
+- [decided] The map shows the drive time on each road between points (from
+  data/travel_times.csv). (Wayne, 2026-12-03)
 
 ## Planning board (start of shift)
 - [idea] Shows the trucks, warehouse loads, and store stops.
