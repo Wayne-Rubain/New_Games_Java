@@ -4,3 +4,6 @@
 - [idea] Space out arrivals so trucks don't stack up at a store's dock.
 - [idea] Stores closest to the distro: a truck can deliver, return to the distro, and make
   other runs. Stores farther away take longer. (Wayne, 2026-12-03)
+- [idea] Plan around known slow spots: rush-hour routes, slow-unloading stores. (2026-12-03)
+- [idea] Plan ahead for holiday and sale weeks: extra runs, overtime, getting sale loads out
+  first. (2026-12-03)

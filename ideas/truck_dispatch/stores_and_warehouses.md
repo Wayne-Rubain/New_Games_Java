@@ -39,3 +39,10 @@
 - [idea] Two warehouse managers, each covering half the day for the warehouse staff.
 - [idea] One is better than the other: the better one loads faster with fewer mistakes.
   (First pass, 2026-12-03; Wayne will come back to refine it.)
+
+## Times vary (Claude suggestion, Wayne approved 2026-12-03)
+- [idea] The times the player is given are averages; actual times vary.
+- [idea] Travel times vary with traffic, e.g. rush hour at certain times of day.
+- [idea] Unload times vary by store, e.g. a store with a slow dock crew.
+- [idea] Learning which stores and times of day run slow is part of what the player figures
+  out once the trainer's estimates stop (see levels.md).
