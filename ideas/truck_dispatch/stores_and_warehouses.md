@@ -115,8 +115,12 @@
 - [decided] The player must notice which stores have no order in yet and call the store as soon
   as possible.
 - [maybe] (Claude) A late order means a late pick at the warehouse, so a late truck. The call
-  takes a few game minutes; some managers don't answer right away. If the order never comes,
-  the player could send last week's order as an estimate (risk: wrong pallets, complaints).
+  takes a few game minutes; some managers don't answer right away.
+- [decided] If the order never comes, the player (the manager) decides what to send: last
+  week's order as an estimate, or the store's default minimum order (essentials only, so the
+  store still gets the basics). Risk: wrong pallets, complaints. (Wayne, 2026-12-03)
+- [decided] Each store has a default minimum order by zone (data/stores.csv: min_dry,
+  min_cool, min_frz).
 - [maybe] (Claude) Store manager trait: "misses the cradle" (shows on the store board history).
 - [maybe] (Claude) Real 1980s grocers used handheld order terminals that sat in a cradle and were
   polled over the phone line. In the game, use a generic name ("order unit"), no brand names.

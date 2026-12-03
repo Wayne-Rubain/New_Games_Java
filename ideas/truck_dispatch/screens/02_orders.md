@@ -31,7 +31,8 @@ Sorted by distance group so the near stores are on top.
 
 Notes
 - 106 shows NO ORDER YET: its order unit wasn't in the cradle (or not seated) when the warehouse
-  pulled orders. [CALL] phones the store; the order comes in late. (Wayne, 2026-12-03)
+  pulled orders. [CALL] phones the store; the order comes in late. If it never comes, the player picks
+  [Last week's order] or [Store minimum]. (Wayne, 2026-12-03)
 - * = special-hours store.
 - Recv = receiving capacity in pallets (board capacity). Over it is OK when the night crew is
   working, but the unload is slower (rules_for_players.md).

@@ -1,11 +1,11 @@
-store_id,name,distance_group,docks,delivery_window,special_hours,unload_minutes_live,cooler_pallets,freezer_pallets,receiving_capacity_pallets,loads_per_night,map_x,map_y,notes
-101,Elm Street,close,1,8PM-6AM,,45,2,1,30,2,12,-6,
-102,Mill Road,close,1,8PM-6AM,,75,2,1,28,1,-10,-12,slow dock crew (trainer warns)
-103,Harbor Plaza,close,1,8PM-6AM,,45,2,2,32,2,16,8,
-104,Oak Hill,close,1,6AM-2PM,yes,50,1,1,24,1,-6,15,day window only: residential noise rule
-105,Riverside,middle,1,8PM-6AM,,50,2,1,30,2,34,-14,
-106,Pine Crossing,middle,1,8PM-6AM,,50,2,1,28,1,-30,-20,
-107,Lakeview,middle,1,8PM-6AM,,55,2,2,34,2,28,24,
-108,Cedar Park,middle,1,8PM-6AM,,50,1,1,26,1,-36,12,
-109,Valley Junction,far,1,8PM-6AM,,55,2,1,30,1,62,30,"long run, eats driver hours"
-110,Summit,far,1,10PM-6AM,yes,55,1,1,26,1,-55,-45,no night crew before 10 PM
+store_id,name,distance_group,docks,delivery_window,special_hours,unload_minutes_live,cooler_pallets,freezer_pallets,receiving_capacity_pallets,loads_per_night,map_x,map_y,min_dry,min_cool,min_frz,notes
+101,Elm Street,close,1,8PM-6AM,,45,2,1,30,2,12,-6,8,4,2,
+102,Mill Road,close,1,8PM-6AM,,75,2,1,28,1,-10,-12,6,2,1,slow dock crew (trainer warns)
+103,Harbor Plaza,close,1,8PM-6AM,,45,2,2,32,2,16,8,8,4,2,
+104,Oak Hill,close,1,6AM-2PM,yes,50,1,1,24,1,-6,15,5,2,1,day window only: residential noise rule
+105,Riverside,middle,1,8PM-6AM,,50,2,1,30,2,34,-14,8,4,2,
+106,Pine Crossing,middle,1,8PM-6AM,,50,2,1,28,1,-30,-20,6,2,1,
+107,Lakeview,middle,1,8PM-6AM,,55,2,2,34,2,28,24,8,5,2,
+108,Cedar Park,middle,1,8PM-6AM,,50,1,1,26,1,-36,12,6,2,1,
+109,Valley Junction,far,1,8PM-6AM,,55,2,1,30,1,62,30,6,2,1,"long run, eats driver hours"
+110,Summit,far,1,10PM-6AM,yes,55,1,1,26,1,-55,-45,6,2,1,no night crew before 10 PM
