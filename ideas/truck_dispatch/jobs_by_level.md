@@ -15,36 +15,39 @@ Level numbers and titles: see the ladder in levels.md.
 - [decided] Routing: which stores each truck goes to and in what order.
 - [decided] Delivery windows: getting each truck to its stores inside their allowed times.
 
-## Not yet sorted
+## Rough levels (Claude's first pass, 2026-12-03; Wayne to adjust)
 
 | Job | Where it comes from | Level |
 |---|---|---|
-| Remind the weak warehouse manager to load in reverse stop order | stores_and_warehouses.md | |
-| Priority loads | stores_and_warehouses.md | |
-| Store hours changes (with notice / same day) | events_and_problems.md | |
-| Repeat runs to stores near the distro | strategy.md | |
-| Overtime: when to use extra runs / overtime | trucks_and_drivers.md | |
-| Outside carriers when the fleet is short | trucks_and_drivers.md | |
-| Driver driving limits (10 driving / 15 on duty) | trucks_and_drivers.md | |
-| Load types: dry / refrigerated / frozen, reefer trailers | trucks_and_drivers.md | |
-| Backhauls | trucks_and_drivers.md | |
-| Store pickups (empties, returns) and store capacity | stores_and_warehouses.md | |
-| Drop trailers and the one-dock swap | stores_and_warehouses.md | |
-| Two-dock stores | levels.md | |
-| Truck maintenance schedule and rotation | trucks_and_drivers.md | |
-| Tire schedule for trucks and trailers | trucks_and_drivers.md | |
-| Reefer unit maintenance | trucks_and_drivers.md | |
-| Keeping trucks due for maintenance on short routes | strategy.md | |
-| Breakdowns: trouble tickets and sending service vehicles | service_vehicles.md | |
-| Managing the service fleet (tow / tire trucks) | service_vehicles.md | |
-| Rush orders | events_and_problems.md | |
-| Snow and weather | events_and_problems.md | |
-| Refused loads | events_and_problems.md | |
-| Holiday and sale week planning | events_and_problems.md | |
-| Store manager relations / store trust | stores_and_warehouses.md | |
-| Fleet size: how many tractors, trailers, standby drivers | trucks_and_drivers.md | |
-| Budget | research_2026-12-03.md #1 | |
-| Setting procedures | procedures.md | |
-| More warehouses | levels.md | |
-| (Claude) Warehouse shift coverage: which manager's half gets which loads | stores_and_warehouses.md | |
-| (Claude) Planning ahead for tomorrow's shift (trucks due, stores due) | strategy.md | |
+| Remind the weak warehouse manager to load in reverse stop order | stores_and_warehouses.md | 2 |
+| Priority loads | stores_and_warehouses.md | 2 |
+| Store hours changes (with notice / same day) | events_and_problems.md | 2 |
+| Repeat runs to stores near the distro | strategy.md | 1 |
+| Overtime: when to use extra runs / overtime | trucks_and_drivers.md | 3 |
+| Outside carriers when the fleet is short | trucks_and_drivers.md | 4 |
+| Driver driving limits (10 driving / 15 on duty) | trucks_and_drivers.md | 2 |
+| Load types: dry / refrigerated / frozen, reefer trailers | trucks_and_drivers.md | 3 |
+| Backhauls | trucks_and_drivers.md | 3 |
+| Store pickups (empties, returns) and store capacity | stores_and_warehouses.md | 3 |
+| Drop trailers and the one-dock swap | stores_and_warehouses.md | 4 |
+| Two-dock stores | levels.md | 4 |
+| Truck maintenance schedule and rotation | trucks_and_drivers.md | 4 |
+| Tire schedule for trucks and trailers | trucks_and_drivers.md | 4 |
+| Reefer unit maintenance | trucks_and_drivers.md | 5 |
+| Keeping trucks due for maintenance on short routes | strategy.md | 4 |
+| Breakdowns: trouble tickets and sending service vehicles | service_vehicles.md | 4 |
+| Managing the service fleet (tow / tire trucks) | service_vehicles.md | 5 |
+| Rush orders | events_and_problems.md | 2 |
+| Snow and weather | events_and_problems.md | 3 |
+| Refused loads | events_and_problems.md | 3 |
+| Holiday and sale week planning | events_and_problems.md | 5 |
+| Store manager relations / store trust | stores_and_warehouses.md | 3 |
+| Fleet size: how many tractors, trailers, standby drivers | trucks_and_drivers.md | 6 |
+| Budget | research_2026-12-03.md #1 | 6 |
+| Setting procedures | procedures.md | 7 |
+| More warehouses | levels.md | 8 |
+| (Claude) Warehouse shift coverage: which manager's half gets which loads | stores_and_warehouses.md | 5 |
+| (Claude) Planning ahead for tomorrow's shift (trucks due, stores due) | strategy.md | 6 |
+| (Claude) Directing warehouse managers | levels.md (upper management) | 7 |
+| (Claude) Siting new service centers | levels.md (upper management) | 8 |
+| (Claude) Hiring and replacing warehouse managers | levels.md (upper management) | 8 |
