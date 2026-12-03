@@ -14,6 +14,7 @@
 
 ## Service board(s)
 - [idea] The limited service vehicles (tow trucks, tire service, etc.) and where they are.
+- [idea] Breakdown calls show up here as trouble tickets (see service_vehicles.md). (Wayne, 2026-12-03)
 
 ## Store status board
 - [idea] All stores at once, plus an individual store view.

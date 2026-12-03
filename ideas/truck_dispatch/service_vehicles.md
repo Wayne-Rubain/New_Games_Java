@@ -7,3 +7,7 @@
   (see levels.md). (2026-12-02)
 - [idea] Breakdowns are factored into the grading times; how the player handles the service
   fleet (who gets sent where, how fast) is part of that grade. (Wayne, 2026-12-03)
+- [idea] Breakdown calls come in as trouble tickets on the service board: ticket number, time,
+  which truck/driver called, the problem, priority level, which service vehicle it's assigned
+  to ("handled by"), and status. Modeled on Wayne's own VB Trouble Report program (TRRPT,
+  1995-97, in Old_Code). (Wayne, 2026-12-03)
