@@ -131,3 +131,7 @@ Open questions:
 - [decided] A year at level 10 = 52 weekly turns with quarterly reviews (4 reviews). Passing that
   year wins the game.
 - [decided] Whole game roughly 50-60 hours.
+
+## Level scorecards
+- [decided] Level 1 scorecard: levels/level_01.md. Each level gets its own short scorecard
+  covering only the jobs that are the player's at that level. (Wayne approved 2026-12-03)

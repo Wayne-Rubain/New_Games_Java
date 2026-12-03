@@ -14,7 +14,7 @@ goals_and_scoring.md, etc.); this file points to them.
 ## Open questions
 - [decided] Shift: mostly nights, ~12-14 game hours, about 20-30 real minutes at 1x (shift_flow.md).
 - [decided] Weekly review (6 nights, Mon-Sat); 2 good reviews to promote (goals_and_scoring.md).
-- What a good level 1 shift looks like.
+- [decided] What a good level 1 shift looks like: see Scorecard below.
 
 ## Shift opening (Claude suggestion, Wayne approved 2026-12-03)
 What a level 1 player sees at the start of the night, in order:
@@ -28,3 +28,17 @@ What a level 1 player sees at the start of the night, in order:
 4. The map: stores, warehouses, fleet center, drive times on the roads.
 5. Trainer's suggested plan (level 1 only): a rough count of trucks and runs needed tonight.
 Then the player builds loads and routes with the clock stopped, presses start, and the night runs.
+
+## Scorecard (Claude suggestion, Wayne approved 2026-12-03; add more later as needed)
+Only loading, routing, and delivery windows are graded at level 1.
+
+| Measure | Good night |
+|---|---|
+| On-time deliveries | Every store inside its window; no store opens short |
+| Trucks and runs used | At or under the trainer's suggested plan |
+| Overtime | Little or none |
+| Load mistakes | No frozen on a dry trailer, no last stop's freight blocking the door |
+| Dock waits | Trucks not stacked up at a one-dock store |
+
+- The after-shift report shows each measure against par, plus one trainer comment
+  (e.g. "Nice job holding Store 7 for the late produce truck.").
