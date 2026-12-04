@@ -87,3 +87,12 @@
   board as plain text, like the screens/ sketches and the old teletype games. Nostalgia for
   old-timers, and handy for testing.
 - [maybe] (Claude) 1980s dispatch office look: split-flap, chalkboard, or green-screen boards.
+
+## Resource timelines while planning (Claude suggestion, Wayne said save for now 2026-12-04)
+- [idea] Gaps in the current sketches: tractors have no timeline (could double-book T01);
+  trailers only have the yard list snapshot; store docks have no timeline.
+- [idea] Timeline tabs on planning: Drivers | Tractors | Trailers | Doors | Store docks, same
+  6 PM-8 AM bar view for each.
+- [idea] Smart pickers: when adding a run, the tractor/trailer list shows when each is free
+  (e.g. "TR10 free 6:30-7:15P, then 10:00P on"; "TR01 busy until 11:20P (Dottie, B101)").
+- [idea] Checks catch double-booked tractors/trailers and two trucks due at one dock together.
