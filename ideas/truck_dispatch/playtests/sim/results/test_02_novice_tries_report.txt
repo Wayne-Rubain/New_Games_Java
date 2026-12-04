@@ -90,7 +90,8 @@ D18 Hank start 9P
 | A107   35/26/10   22/16/ 6       -        SHORT D13 C10 F4           |
 | A109   26/ 6/ 3   16/ 4/ 2       -        SHORT D10 C2 F1            |
 | B101   45/16/ 8   28/10/ 5       -        SHORT D17 C6 F3            |
-| B105   43/16/ 8   27/20/10       -        SHORT D16 EXTRA C4 F2      |
+| B105   43/16/ 8   27/18/ 9       -        SHORT D16 EXTRA C2 F1      |
+|     REFUSED C2 F1                                                    |
 | C102   24/ 8/ 3   15/ 0/ 0       -        SHORT D9 C8 F3             |
 | C106   24/ 8/ 3   15/ 5/ 2       -        SHORT D9 C3 F1             |
 | C110   24/ 8/ 3    9/ 5/ 2    6/ 0/ 0     SHORT D15 C3 F1            |
@@ -160,6 +161,7 @@ D18 Hank start 9P
 | Stores short or missed         10                                    |
 | Late deliveries                3                                     |
 | Load mistakes                  1                                     |
+| Extra freight refused          2                                     |
 | Double booking                 1                                     |
 | Dock waits                     2                                     |
 | Door waits                     0                                     |
@@ -197,6 +199,15 @@ D18 Hank start 9P
 |----------------------------------------------------------------------|
 | D17 R1 (line 26): 30 pallets planned on TR06, room for 24; 6 left    |
 |     on the dock (cut from the first stop)                            |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| EXTRA FREIGHT REFUSED                                                |
+|----------------------------------------------------------------------|
+| B105: D12 Ray D. R2 brought 4 extra cooler pallets; store had room   |
+|     for 2, refused 2 (rides back)                                    |
+| B105: D12 Ray D. R2 brought 2 extra frozen pallets; store had room   |
+|     for 1, refused 1 (rides back)                                    |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+

@@ -174,3 +174,10 @@
   plus a few regular stores in one sector start to argue for a new warehouse; the player sees it
   in rising overtime and late deliveries in that sector before the boss says it. A super store
   eats warehouse doors and drivers on its own.
+
+## Extra freight (Wayne, 2026-12-04)
+- [decided] Extra freight sent by OUR mistake (more than the store ordered): the store takes only
+  as much as it has room for (dry: its receiving room; cold: its cooler/freezer room). The rest
+  is refused and rides back to the warehouse.
+- [decided] Extra because the store didn't get its order in on time (e.g. we sent last week's
+  order): the store takes it all.

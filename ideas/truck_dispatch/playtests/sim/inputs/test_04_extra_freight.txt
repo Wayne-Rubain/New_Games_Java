@@ -1,0 +1,14 @@
+# Test 4: extra freight rules (Claude, 2026-12-04). A short plan, not a full night.
+# Checks Wayne's rule: extra by OUR mistake -> the store keeps only what it has room
+# for and refuses the rest; extra because the store missed its order (C102 not
+# called, sent LAST WEEK) -> the store takes it all.
+
+C102: LAST WEEK                    # store never got its order in
+
+D16 Dottie start 7:30P
+  R1 T01 TR01 dry      B101 D24
+  R2 T01 TR02 dry      ARRIVE 10:05P  B101 D24     # B101 ordered D45: 3 extra dry (room 30, keeps them)
+  R3 T01 TR07 COOL     ARRIVE 12:05A  B101 C20     # B101 ordered C16: 4 extra cooler, room for 2
+D11 Earl start 10:30P
+  R1 T02 TR03 dry      C102 D24                    # C102 last week = D26
+  R2 T02 TR11 multi    C102 D8 C10 F4              # 6 over last week's D, 2 over C, 1 over F: store's fault, keeps all

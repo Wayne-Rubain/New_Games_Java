@@ -280,6 +280,8 @@ def simulate(plan_path, seed, flat):
     docks = defaultdict(Slots)
     delivered = defaultdict(lambda: [0, 0, 0])
     rejected = defaultdict(lambda: [0, 0, 0])
+    refused = defaultdict(lambda: [0, 0, 0])     # extra freight the store wouldn't take
+    extra_kept = defaultdict(lambda: [0, 0, 0])
     before_crew = defaultdict(int)
     cold_early = defaultdict(lambda: [0, 0])
     warm = defaultdict(list)   # store -> (pallets over room, minutes before midnight, pallet-hours, who)
@@ -487,8 +489,28 @@ def simulate(plan_path, seed, flat):
             elif cold_line <= ds < cold_ok and s["Cg"] + s["Fg"]:
                 flags["Tight"].append(f"{sid}: {tag}'s cold lands {fmt(ds)}, inside the grace period "
                                       "before midnight")
+            store_fault = sid == lo["store"] and c102 != "CALL"
+            room = [int(S["receiving_capacity_pallets"]), int(S["cooler_pallets"]), int(S["freezer_pallets"])]
+            kept_here = []
             for z, key in enumerate(("Dg", "Cg", "Fg")):
-                delivered[sid][z] += s[key]
+                want = orders.get(sid, [0, 0, 0])[z]
+                before = delivered[sid][z]
+                extra_now = max(0, before + s[key] - want) - max(0, before - want)
+                if extra_now and not store_fault:
+                    left_room = max(0, room[z] - extra_kept[sid][z])
+                    keep_x = min(extra_now, left_room)
+                    extra_kept[sid][z] += keep_x
+                    ref = extra_now - keep_x
+                    if ref:
+                        refused[sid][z] += ref
+                        flags["Extra freight refused"].append(
+                            f"{sid}: {tag} brought {extra_now} extra {'dry cooler frozen'.split()[z]} "
+                            f"pallets; store had room for {keep_x}, refused {ref} (rides back)")
+                    delivered[sid][z] += s[key] - ref
+                    kept_here.append(s[key] - ref)
+                else:
+                    delivered[sid][z] += s[key]
+                    kept_here.append(s[key])
             for z, key in enumerate(("Dx", "Cx", "Fx")):
                 rejected[sid][z] += s.get(key, 0)
             events.append((ds, f"{tag} unloading at {sid} {S['name']}: "
@@ -552,7 +574,7 @@ def simulate(plan_path, seed, flat):
             "flags": flags, "orders": orders, "delivered": delivered, "rejected": rejected,
             "dtable": dtable, "trace": trace, "door_trace": door_trace, "dock_trace": dock_trace,
             "drivers": drivers, "dorder": dorder, "c102": c102, "seed": seed, "flat": flat,
-            "warm_total": warm_total, "work_est": estimate_work(orders, R)}
+            "warm_total": warm_total, "work_est": estimate_work(orders, R), "refused": refused}
 
 
 def estimate_work(orders, R):
@@ -718,11 +740,15 @@ def report(res, plan_name, plan_text):
             status = "NOTHING DELIVERED"
             shortc += 1
         elif all(x == 0 for x in diff):
-            status = "complete"
+            rf = res["refused"].get(sid, [0, 0, 0])
+            status = "complete" + (" (REFUSED extra " + " ".join(f"{z}{rf[i]}" for i, z in enumerate("DCF") if rf[i]) + ")" if sum(rf) else "")
         else:
             sh = " ".join(f"{z}{-diff[i]}" for i, z in enumerate("DCF") if diff[i] < 0)
             ex = " ".join(f"{z}{diff[i]}" for i, z in enumerate("DCF") if diff[i] > 0)
-            status = " ".join(x for x in (f"SHORT {sh}" if sh else "", f"EXTRA {ex}" if ex else "") if x)
+            rf = res["refused"].get(sid, [0, 0, 0])
+            rfs = " ".join(f"{z}{rf[i]}" for i, z in enumerate("DCF") if rf[i])
+            status = " ".join(x for x in (f"SHORT {sh}" if sh else "", f"EXTRA {ex}" if ex else "",
+                                          f"REFUSED {rfs}" if rfs else "") if x)
             if sh:
                 shortc += 1
         tri = lambda v: f"{v[0]:>2}/{v[1]:>2}/{v[2]:>2}"
@@ -769,7 +795,7 @@ def report(res, plan_name, plan_text):
 
     # scorecard
     f = res["flags"]
-    cats = ["Late deliveries", "Load mistakes", "Double booking", "Dock waits", "Door waits",
+    cats = ["Late deliveries", "Load mistakes", "Extra freight refused", "Double booking", "Dock waits", "Door waits",
             "Early arrivals", "Warm dock (cold too early)", "Store over receiving room",
             "Driver hours", "Idle over allowance", "C102 handling", "Missed leave times"]
     sc = ["SCORECARD", "-"]

@@ -1,0 +1,173 @@
++----------------------------------------------------------------------+
+| SHIFT REPORT     Monday, Night 1     (novice)                        |
+| Plan: test_04_extra_freight.txt                                      |
+| Times: normal ups and downs, seed 1                                  |
++----------------------------------------------------------------------+
+
+YOUR PLAN (as typed)
+------------------------------------------------------------------------
+# Test 4: extra freight rules (Claude, 2026-12-04). A short plan, not a full night.
+# Checks Wayne's rule: extra by OUR mistake -> the store keeps only what it has room
+# for and refuses the rest; extra because the store missed its order (C102 not
+# called, sent LAST WEEK) -> the store takes it all.
+
+C102: LAST WEEK                    # store never got its order in
+
+D16 Dottie start 7:30P
+  R1 T01 TR01 dry      B101 D24
+  R2 T01 TR02 dry      ARRIVE 10:05P  B101 D24     # B101 ordered D45: 3 extra dry (room 30, keeps them)
+  R3 T01 TR07 COOL     ARRIVE 12:05A  B101 C20     # B101 ordered C16: 4 extra cooler, room for 2
+D11 Earl start 10:30P
+  R1 T02 TR03 dry      C102 D24                    # C102 last week = D26
+  R2 T02 TR11 multi    C102 D8 C10 F4              # 6 over last week's D, 2 over C, 1 over F: store's fault, keeps all
+------------------------------------------------------------------------
+
++----------------------------------------------------------------------+
+| PLAN CHECKS (found before the night started)                         |
+|----------------------------------------------------------------------|
+| [INFO] D12 Ray D. has no runs tonight; still paid 8 hours (roster    |
+|     is fixed, every driver is guaranteed 8)                          |
+| [INFO] D13 Vernon P. has no runs tonight; still paid 8 hours         |
+|     (roster is fixed, every driver is guaranteed 8)                  |
+| [INFO] D15 Gus N. has no runs tonight; still paid 8 hours (roster    |
+|     is fixed, every driver is guaranteed 8)                          |
+| [INFO] D17 Walt B. has no runs tonight; still paid 8 hours (roster   |
+|     is fixed, every driver is guaranteed 8)                          |
+| [INFO] D18 Hank R. has no runs tonight; still paid 8 hours (roster   |
+|     is fixed, every driver is guaranteed 8)                          |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| PLANNER WARNINGS (what the planning screen shows, on average times)  |
+|----------------------------------------------------------------------|
+| none                                                                 |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| DELIVERIES BY STORE (pallets D/C/F)                                  |
+|----------------------------------------------------------------------|
+| Store  Ordered    Delivered  Left behind  Status                     |
+|----------------------------------------------------------------------|
+| A103   42/19/10    0/ 0/ 0       -        NOTHING DELIVERED          |
+| A107   35/26/10    0/ 0/ 0       -        NOTHING DELIVERED          |
+| A109   26/ 6/ 3    0/ 0/ 0       -        NOTHING DELIVERED          |
+| B101   45/16/ 8   48/18/ 0       -        SHORT F8 EXTRA D3 C2       |
+|     REFUSED C2                                                       |
+| B105   43/16/ 8    0/ 0/ 0       -        NOTHING DELIVERED          |
+| C102   26/ 8/ 3   32/10/ 4       -        EXTRA D6 C2 F1             |
+| C106   24/ 8/ 3    0/ 0/ 0       -        NOTHING DELIVERED          |
+| C110   24/ 8/ 3    0/ 0/ 0       -        NOTHING DELIVERED          |
+| D104   22/ 8/ 5    0/ 0/ 0       -        NOTHING DELIVERED          |
+| D108   24/ 8/ 3    0/ 0/ 0       -        NOTHING DELIVERED          |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| DRIVERS (hours:minutes)                                              |
+|----------------------------------------------------------------------|
+| Driver         Start   Done  OnDty Drive  Idle    OT  Paid Runs      |
+|----------------------------------------------------------------------|
+| D16 Dottie S.   7:30P  1:00A  5:30  1:24  3:25  0:00  8:00  3        |
+| D11 Earl H.    10:30P  4:15A  5:45  1:37  2:45  0:00  8:00  2        |
+| D12 Ray D.          -      -  0:00  0:00  8:00  0:00  8:00  0        |
+| D13 Vernon P.       -      -  0:00  0:00  8:00  0:00  8:00  0        |
+| D15 Gus N.          -      -  0:00  0:00  8:00  0:00  8:00  0        |
+| D17 Walt B.         -      -  0:00  0:00  8:00  0:00  8:00  0        |
+| D18 Hank R.         -      -  0:00  0:00  8:00  0:00  8:00  0        |
+|----------------------------------------------------------------------|
+| Paid = at least 8 hours (guarantee) + overtime past 8 at 1.5x.       |
+| Idle counts against you only for drivers on overtime (allowance      |
+|     1:00, PT).                                                       |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| NIGHT TIMELINE (15 min per mark)                                     |
+|----------------------------------------------------------------------|
+|            6P  7P  8P  9P 10P 11P 12A  1A  2A  3A  4A  5A  6A  7A    |
+|           |   |   |   |   |   |   |   |   |   |   |   |   |   |      |
+| D16 Dotti ......#wUUUww##-UUUww##-UUUU-...........................   |
+| D11 Earl  ..................ww##-UUUUUU--###UUUUUU--..............   |
+| GW1 door  ..##........###.....##..........##......................   |
+| PW1 door  ....................###.................................   |
+| PW2 door  ....................##..................................   |
+| B101 dock ........UUU.....UUU.....UUUU............................   |
+| C102 dock .......................UUUUUU.....UUUUUU................   |
+|----------------------------------------------------------------------|
+| # load/hook  - driving  U unloading  w waiting  h holding (planned)  |
+| . idle/off                                                           |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| SCORECARD                                                            |
+|----------------------------------------------------------------------|
+| Stores short or missed         9                                     |
+| Late deliveries                0                                     |
+| Load mistakes                  0                                     |
+| Extra freight refused          1                                     |
+| Double booking                 0                                     |
+| Dock waits                     0                                     |
+| Door waits                     0                                     |
+| Early arrivals                 0                                     |
+| Warm dock (cold too early)     0                                     |
+| Store over receiving room      0                                     |
+| Driver hours                   0                                     |
+| Idle over allowance            0                                     |
+| C102 handling                  0                                     |
+| Missed leave times             0                                     |
+| Warm dock pallet-hours         0.0                                   |
+| Idle on the clock (all)        46:10                                 |
+| Overtime (hours past 8)        0:00                                  |
+| Paid driver hours (OT x1.5)    56:00                                 |
+|----------------------------------------------------------------------|
+| NIGHT LOAD (target: work = 90% to 120% of the drivers' 8 hours)      |
+| Drivers on the roster          7  x 8:00 = 56:00                     |
+| Work the orders need (est.)    52:15  = 93% of 8-hour time           |
+| Work your plan used            9:50  = 18% of 8-hour time            |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| EXTRA FREIGHT REFUSED                                                |
+|----------------------------------------------------------------------|
+| B101: D16 Dottie S. R3 brought 4 extra cooler pallets; store had     |
+|     room for 2, refused 2 (rides back)                               |
++----------------------------------------------------------------------+
+
+NIGHT LOG
+------------------------------------------------------------------------
+  7:30P  D16 Dottie S. signs in
+  7:30P  D16 Dottie S. R1: TR01 preloaded at GW door 1; hooks up with T01
+  7:40P  D16 Dottie S. R1 leaves GW with TR01 (dry van) for B101
+  7:53P  D16 Dottie S. R1 got to B101 at 7:53P, before its window opens (8:00P); waited 0:07
+  8:00P  D16 Dottie S. R1 unloading at B101 Elm Street: D24 C0 F0 (0:42)
+  8:57P  D16 Dottie S. R1 back at GW
+  8:57P  D16 Dottie S. R2: to arrive B101 by 10:05P, plan to leave 9:52P
+  9:12P  D16 Dottie S. R2: loading TR02 at GW door 1
+  9:42P  D16 Dottie S. R2: loaded, holding until 9:52P as planned
+  9:52P  D16 Dottie S. R2 leaves GW with TR02 (dry van) for B101
+ 10:05P  D16 Dottie S. R2 unloading at B101 Elm Street: D24 C0 F0 (0:38)
+ 10:30P  D11 Earl H. signs in
+ 10:30P  D11 Earl H. R1: waiting for C102's order (comes in 11:00P)
+ 10:57P  D16 Dottie S. R2 back at PW
+ 10:57P  D16 Dottie S. R3: to arrive B101 by 12:05A, plan to leave 11:52P
+ 11:00P  C102's freight is picked (late orders are picked last); ready to load
+ 11:00P  D11 Earl H. R1: loading TR03 at GW door 1
+ 11:12P  D16 Dottie S. R3: loading TR07 at PW door 1
+ 11:30P  D11 Earl H. R1 leaves GW with TR03 (dry van) for C102
+ 11:42P  D16 Dottie S. R3: loaded, holding until 11:52P as planned
+ 11:48P  D11 Earl H. R1 unloading at C102 Mill Road: D24 C0 F0 (1:25)
+ 11:52P  D16 Dottie S. R3 leaves PW with TR07 (reefer) for B101
+ 12:04A  D16 Dottie S. R3 unloading at B101 Elm Street: D0 C20 F0 (0:41)
+  1:00A  D16 Dottie S. R3 back at GW, done for the night
+  1:46A  D11 Earl H. R1 back at PW
+  1:46A  D11 Earl H. R2: TR11 preloaded at PW door 2; hooks up with T02
+  2:08A  D11 Earl H. R2: topping off dry at GW door 1
+  2:23A  D11 Earl H. R2 leaves GW with TR11 (multi-temp reefer) for C102
+  2:39A  D11 Earl H. R2 unloading at C102 Mill Road: D8 C10 F4 (1:18)
+  4:15A  D11 Earl H. R2 back at GW, done for the night
+------------------------------------------------------------------------
+
++----------------------------------------------------------------------+
+| POPS SAYS                                                            |
+|----------------------------------------------------------------------|
+| 9 store(s) came up short tonight. Tick 'em off the order sheet       |
+|     before you hit Start.                                            |
++----------------------------------------------------------------------+

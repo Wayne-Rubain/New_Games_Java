@@ -9,7 +9,7 @@ It is for testing the rules and screens, not the real game (that will be Godot +
 |---|---|
 | sim_night.py | The simulator |
 | night_01.json | Tonight's orders, the C102 options, and the (PT) playtest rule numbers |
-| inputs/*.txt | Plans to run (yours or Claude's test plans) |
+| inputs/*.txt | Plans to run: test_01/02 novice, test_03 careful (control), test_04 extra-freight rules |
 | results/*_report.txt | Shift reports, one per run |
 | FINDINGS_2026-12-04.md | What the first test runs turned up |
 

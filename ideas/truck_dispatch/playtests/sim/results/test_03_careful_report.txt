@@ -138,6 +138,7 @@ D18 Hank start 11:30P
 | Stores short or missed         0                                     |
 | Late deliveries                0                                     |
 | Load mistakes                  0                                     |
+| Extra freight refused          0                                     |
 | Double booking                 0                                     |
 | Dock waits                     1                                     |
 | Door waits                     0                                     |

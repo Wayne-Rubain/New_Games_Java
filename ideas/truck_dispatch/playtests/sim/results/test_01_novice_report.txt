@@ -143,6 +143,7 @@ D18 Hank start 7P
 | Stores short or missed         10                                    |
 | Late deliveries                1                                     |
 | Load mistakes                  9                                     |
+| Extra freight refused          0                                     |
 | Double booking                 3                                     |
 | Dock waits                     1                                     |
 | Door waits                     0                                     |

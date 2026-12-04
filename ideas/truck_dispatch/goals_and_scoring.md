@@ -168,3 +168,8 @@ Open questions:
   used or not. The game makes sure there's enough freight going to the stores. (Wayne, 2026-12-04)
 - [decided] Night 1 fix: more freight, same 7 drivers. Orders scaled x1.6 (about 24 loads,
   ~52 hours of work = ~92% by the simulator's estimate). (Wayne chose option 2, 2026-12-04)
+
+## Small flags (Wayne, 2026-12-04)
+- [decided] Small problems (a short dock wait, a few minutes over the idle allowance, a truck
+  leaving a little late) are always shown to the player. Whether each one hurts the score is
+  decided later; some may fall below the bar (too small to count).
