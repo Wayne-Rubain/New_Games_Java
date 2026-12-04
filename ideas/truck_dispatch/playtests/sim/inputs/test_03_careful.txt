@@ -1,30 +1,41 @@
-# Test 3: a careful player (Claude, 2026-12-04). A control run: this plan tries
-# to do things right, so any flag here is either a real plan problem or a
-# false alarm in the checker.
-# Dry wave lands 8 PM - midnight on dry vans. Cold runs use LEAVE so the
-# cold lands after midnight. C102 goes out last.
+# Test 3: a careful player (Claude, 2026-12-04, redone for the bigger x1.6 orders).
+# A control run: this plan tries to do things right, so any flag here is either
+# a real plan problem or a false alarm in the checker.
+# Dry lands 8 PM - midnight on dry vans (second loads after the 10 PM crew).
+# Cold lands after midnight (ARRIVE times). C102's freight is ready at 11 PM.
+# Hank starts late to cover D108 and the day-only store D104.
+# Third draft: fixed what the PLANNER WARNINGS showed on the earlier drafts.
 
 C102: CALL
 
-D16 Dottie start 7:35P
-  R1 T01 TR01 dry GW                          B101 D24
-  R2 T01 TR09 reefer FROZEN PW   LEAVE 11:45P B101 F5 / B105 F5 / A103 F6
-  R3 T01 TR07 reefer COOL PW+GW               B101 C10 D4 / B105 C10
+D16 Dottie start 7:30P
+  R1 T01 TR01 dry                          B101 D24
+  R2 T01 TR01 dry          ARRIVE 10:05P   B101 D21
+  R3 T01 TR09 FROZEN       ARRIVE 12:00A   B101 F8 / B105 F8 / C102 F3
+  R4 T01 TR09 COOL                         B101 C16
 D11 Earl start 7:25P
-  R1 T02 TR02 dry GW                          A103 D24
-  R2 T02 TR12 multi PW           LEAVE 11:30P A107 F6 C16
-  R3 T02 TR10 multi PW+GW        LEAVE 5:10A  C102 F2 C5 D15
+  R1 T02 TR02 dry                          A103 D24
+  R2 T02 TR02 dry          ARRIVE 10:05P   A103 D18
+  R3 T02 TR08 COOL         ARRIVE 12:00A   A103 C19
+  R4 T02 TR08 COOL                         B105 C16
 D13 Vernon start 7:10P
-  R1 T03 TR03 dry GW                          A107 D22
-  R2 T03 TR08 reefer COOL PW+GW  LEAVE 11:45P A103 C12 D2 / B105 D3
-D12 Ray start 7:15P
-  R1 T04 TR04 dry GW                          B105 D24
-  R2 T04 TR10 multi PW+GW        LEAVE 10:50P A109 F2 C4 D16
+  R1 T03 TR03 dry                          A107 D24
+  R2 T03 TR11 multi        ARRIVE 12:05A   A107 F10 C2 / A103 F10
+  R3 T03 TR03 dry                          C102 D13
+D12 Ray start 7:45P
+  R1 T04 TR04 dry                          A109 D13 / A107 D11
+  R2 T04 TR12 multi        ARRIVE 12:45A   A109 D13 C6 F3
 D17 Walt start 7:05P
-  R1 T05 TR05 dry GW                          D108 D15
-  R2 T05 TR11 multi PW+GW        LEAVE 10:40P C110 F2 C5 D15
+  R1 T05 TR05 dry                          B105 D24
+  R2 T05 TR05 dry                          B105 D19
+  R3 T05 TR07 COOL         ARRIVE 1:40A    A107 C24
+  R4 T05 TR07 COOL                         C102 D11 C8
 D15 Gus start 7:10P
-  R1 T06 TR06 dry GW                          C106 D15
-  R2 T06 TR12 multi PW           LEAVE 2:15A  C106 F2 C5 / D108 F2 C5
-D18 Hank start 4:00A
-  R1 T07 TR11 multi PW+GW        LEAVE 4:55A  D104 F3 C5 D14
+  R1 T06 TR06 dry                          C106 D24
+  R2 T06 TR06 dry                          C110 D24
+  R3 T06 TR10 multi                        C110 F3 C8 / C106 F3 C8
+D18 Hank start 11:30P
+  R1 T07 TR02 dry                          D108 D24
+  R2 T07 TR11 multi                        D108 F3 C8
+  R3 T07 TR12 multi        ARRIVE 6:00A    D104 D9 C8 F5
+  R4 T07 TR04 dry                          D104 D13

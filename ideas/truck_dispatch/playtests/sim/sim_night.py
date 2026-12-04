@@ -261,7 +261,8 @@ def simulate(plan_path, seed, flat):
     unused = [n for n in DRIVERS if n not in drivers and n not in night["called_in"]
               and ("all" in DRIVERS[n]["difficulty"] or night["difficulty"] in DRIVERS[n]["difficulty"])]
     for n in unused:
-        issues.append(("INFO", f"{n} {DRIVERS[n]['name']} has no runs tonight (on the roster)"))
+        issues.append(("INFO", f"{n} {DRIVERS[n]['name']} has no runs tonight; still paid 8 hours "
+                               "(roster is fixed, every driver is guaranteed 8)"))
 
     for nbr in dorder:
         for run in drivers[nbr]["runs"]:
@@ -533,14 +534,19 @@ def simulate(plan_path, seed, flat):
         # on the clock, so unworked guarantee time is idle too
         idle = max(0, max(on, R["straight_time_minutes"]) - busy)
         dtable.append((nbr, d["name"], d["start"], st["last"], on, st["drive"], len(d["runs"]), idle))
-        if idle > R["idle_allowance_minutes"]:
+        # Wayne 12/4: idle only matters when the driver is into overtime
+        ot = on - R["straight_time_minutes"]
+        if ot > 0 and idle > R["idle_allowance_minutes"]:
             flags["Idle over allowance"].append(
-                f"{nbr} {d['name']}: {dur(idle)} idle on the clock (allowance {dur(R['idle_allowance_minutes'])}),"
-                f" {dur(idle - R['idle_allowance_minutes'])} over")
+                f"{nbr} {d['name']}: on overtime ({dur(ot)}) with {dur(idle)} idle on the clock "
+                f"(allowance {dur(R['idle_allowance_minutes'])}), {dur(idle - R['idle_allowance_minutes'])} over")
         if st["drive"] > R["max_driving_minutes"]:
             flags["Driver hours"].append(f"{nbr} {d['name']}: {dur(st['drive'])} driving (limit 10:00)")
         if on > R["max_on_duty_minutes"]:
             flags["Driver hours"].append(f"{nbr} {d['name']}: {dur(on)} on duty (limit 15:00)")
+
+    for n_ in unused:   # fixed roster: unused drivers are still paid their 8 hours
+        dtable.append((n_, DRIVERS[n_]["name"], None, None, 0, 0, 0, R["straight_time_minutes"]))
 
     return {"night": night, "issues": issues, "events": sorted(events, key=lambda e: e[0]),
             "flags": flags, "orders": orders, "delivered": delivered, "rejected": rejected,
@@ -736,10 +742,12 @@ def report(res, plan_name, plan_text):
         tot_ot += ot
         tot_idle += idle
         tot_paid += paid
-        dl.append(f"{nbr} {name:<10}{fmt(s):>7}{fmt(e) if nr else '-':>7} {dur(on):>5} {dur(drv):>5} "
+        dl.append(f"{nbr} {name:<10}{fmt(s) if s is not None else '-':>7}{fmt(e) if nr else '-':>7} "
+                  f"{dur(on):>5} {dur(drv):>5} "
                   f"{dur(idle):>5} {dur(ot):>5} {dur(paid):>5}  {nr}")
     dl += ["-", "Paid = at least 8 hours (guarantee) + overtime past 8 at 1.5x.",
-           f"Idle allowance: {dur(night['rules']['idle_allowance_minutes'])} per driver (PT)."]
+           f"Idle counts against you only for drivers on overtime (allowance "
+           f"{dur(night['rules']['idle_allowance_minutes'])}, PT)."]
     L.append(box(dl))
     L.append("")
 
@@ -777,7 +785,7 @@ def report(res, plan_name, plan_text):
     est = res["work_est"]
     worked = sum(max(0, max(on, stm) - idle) for _, _, _, _, on, _, _, idle in res["dtable"])
     sc += ["-", "NIGHT LOAD (target: work = 90% to 120% of the drivers' 8 hours)",
-           f"{'Drivers in the plan':<30} {n}  x 8:00 = {dur(guar)}",
+           f"{'Drivers on the roster':<30} {n}  x 8:00 = {dur(guar)}",
            f"{'Work the orders need (est.)':<30} {dur(est)}  = {100 * est / guar:.0f}% of 8-hour time" if guar else "",
            f"{'Work your plan used':<30} {dur(worked)}  = {100 * worked / guar:.0f}% of 8-hour time" if guar else ""]
     L.append(box(sc))

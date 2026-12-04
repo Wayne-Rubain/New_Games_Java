@@ -81,8 +81,8 @@ You are the new Assistant Transportation Supervisor (level 1), novice difficulty
 |                                                                      |
 | MILL ROAD (C102): NO ORDER YET                                       |
 |   Pick one and write it in your plan:                                |
-|    CALL      - order comes in at 7:30 PM: DRY 15 COOL 5 FRZ 2        |
-|    LAST WEEK - send last week's order:  DRY 16 COOL 5 FRZ 2          |
+|    CALL      - order comes in at 7:30 PM: DRY 24 COOL 8 FRZ 3        |
+|    LAST WEEK - send last week's order:  DRY 26 COOL 8 FRZ 3          |
 |    MINIMUM   - send the store minimum:  DRY 6  COOL 2 FRZ 1          |
 |   Late orders are PICKED LAST: (PT) C102's freight is ready          |
 |   to load at 11:00 PM, whichever you pick. If you called and         |
@@ -124,25 +124,25 @@ Pallets by zone. Dist = drive time from the grocery warehouse (GW). Recv = how m
 | Store               Dist Window    DRY COOL FRZ TOTAL Recv Notes     |
 |----------------------------------------------------------------------|
 | SECTOR A  NE (N to E)                                                |
-| A103 Harbor Plaza    20m 8P-6A      26   12   6    44   32           |
-| A107 Lakeview        40m 8P-6A      22   16   6    44   34 PRODUCE   |
-| A109 Valley Jct      75m 8P-6A      16    4   2    22   30 LONG      |
+| A103 Harbor Plaza    20m 8P-6A      42   19  10    71   32           |
+| A107 Lakeview        40m 8P-6A      35   26  10    71   34 PRODUCE   |
+| A109 Valley Jct      75m 8P-6A      26    6   3    35   30 LONG      |
 |----------------------------------------------------------------------|
 | SECTOR B  SE (E to S)                                                |
-| B101 Elm Street      15m 8P-6A      28   10   5    43   30           |
-| B105 Riverside       40m 8P-6A      27   10   5    42   30           |
+| B101 Elm Street      15m 8P-6A      45   16   8    69   30           |
+| B105 Riverside       40m 8P-6A      43   16   8    67   30           |
 |----------------------------------------------------------------------|
 | SECTOR C  SW (S to W)                                                |
 | C102 Mill Road       15m 8P-6A     -- NO ORDER YET --      [CALL]    |
-| C106 Pine Crossing   40m 8P-6A      15    5   2    22   28           |
-| C110 Summit          80m 10P-6A *   15    5   2    22   26 10P+      |
+| C106 Pine Crossing   40m 8P-6A      24    8   3    35   28           |
+| C110 Summit          80m 10P-6A *   24    8   3    35   26 10P+      |
 |----------------------------------------------------------------------|
 | SECTOR D  NW (W to N)                                                |
-| D104 Oak Hill        20m 6A-2P  *   14    5   3    22   24 DAYS      |
-| D108 Cedar Park      40m 8P-6A      15    5   2    22   26           |
+| D104 Oak Hill        20m 6A-2P  *   22    8   5    35   24 DAYS      |
+| D108 Cedar Park      40m 8P-6A      24    8   3    35   26           |
 |----------------------------------------------------------------------|
-| TOTAL (9 of 10 stores in)          178   72  33   283 pallets        |
-| Plus C102 Mill Road (see rules). About 14 trailer loads tonight.     |
+| TOTAL (9 of 10 stores in)          285  115  53   453 pallets        |
+| Plus C102 Mill Road (see rules). About 24 trailer loads tonight.     |
 +----------------------------------------------------------------------+
 ```
 
@@ -155,16 +155,16 @@ Pallets by zone. Dist = drive time from the grocery warehouse (GW). Recv = how m
 | Store               Window   Unload Cool  Frz Recv Loads Notes       |
 |                              (full) room room      /nite             |
 |----------------------------------------------------------------------|
-| A103 Harbor Plaza   8PM-6AM     45m    2    2   32     2             |
-| A107 Lakeview       8PM-6AM     55m    2    2   34     2             |
-| A109 Valley Jct     8PM-6AM     55m    2    1   30     1 long run    |
-| B101 Elm Street     8PM-6AM     45m    2    1   30     2             |
-| B105 Riverside      8PM-6AM     50m    2    1   30     2             |
-| C102 Mill Road      8PM-6AM     75m    2    1   28     1 slow crew   |
-| C106 Pine Crossing  8PM-6AM     50m    2    1   28     1             |
-| C110 Summit         10PM-6AM    55m    1    1   26     1 opens 10P   |
-| D104 Oak Hill       6AM-2PM     50m    1    1   24     1 days only   |
-| D108 Cedar Park     8PM-6AM     50m    1    1   26     1             |
+| A103 Harbor Plaza   8PM-6AM     45m    2    2   32     3             |
+| A107 Lakeview       8PM-6AM     55m    2    2   34     3             |
+| A109 Valley Jct     8PM-6AM     55m    2    1   30     2 long run    |
+| B101 Elm Street     8PM-6AM     45m    2    1   30     3             |
+| B105 Riverside      8PM-6AM     50m    2    1   30     3             |
+| C102 Mill Road      8PM-6AM     75m    2    1   28     2 slow crew   |
+| C106 Pine Crossing  8PM-6AM     50m    2    1   28     2             |
+| C110 Summit         10PM-6AM    55m    1    1   26     2 opens 10P   |
+| D104 Oak Hill       6AM-2PM     50m    1    1   24     2 days only   |
+| D108 Cedar Park     8PM-6AM     50m    1    1   26     2             |
 |----------------------------------------------------------------------|
 | Cooler/freezer room = cold pallets the store can hold if they arrive |
 | early (before midnight) with the dry load.                           |
@@ -268,25 +268,25 @@ Every pair, both warehouses and all 10 stores. Grouped by sector so neighbors si
 +----------------------------------------------------------------------+
 | Store          DRY   COOL  FRZ    Assigned to (driver/run)           |
 |----------------------------------------------------------------------|
-| A103 Harbor Pla   26    12    6    ____________________________      |
+| A103 Harbor Pla   42    19   10    ____________________________      |
 |                                                                      |
-| A107 Lakeview     22    16    6    ____________________________      |
+| A107 Lakeview     35    26   10    ____________________________      |
 |                                                                      |
-| A109 Valley Jun   16     4    2    ____________________________      |
+| A109 Valley Jun   26     6    3    ____________________________      |
 |                                                                      |
-| B101 Elm Street   28    10    5    ____________________________      |
+| B101 Elm Street   45    16    8    ____________________________      |
 |                                                                      |
-| B105 Riverside    27    10    5    ____________________________      |
+| B105 Riverside    43    16    8    ____________________________      |
 |                                                                      |
 | C102 Mill Rd     ___   ___   ___    ____________________________     |
 |                                                                      |
-| C106 Pine Cross   15     5    2    ____________________________      |
+| C106 Pine Cross   24     8    3    ____________________________      |
 |                                                                      |
-| C110 Summit       15     5    2    ____________________________      |
+| C110 Summit       24     8    3    ____________________________      |
 |                                                                      |
-| D104 Oak Hill     14     5    3    ____________________________      |
+| D104 Oak Hill     22     8    5    ____________________________      |
 |                                                                      |
-| D108 Cedar Park   15     5    2    ____________________________      |
+| D108 Cedar Park   24     8    3    ____________________________      |
 |                                                                      |
 +----------------------------------------------------------------------+
 ```

@@ -161,8 +161,10 @@ Open questions:
 - [decided] Under 100% (a light night): the player is fine using drivers up to 100% of their
   8 hours, since the drivers get paid that anyway. A light night is a good time to give newer
   drivers experience, e.g. sending them to the farthest stores (builds route knowledge).
-- [maybe] (Claude reading of the above, to confirm) Over 100%: judged on keeping overtime as low
-  as the night allows. On light nights, idle time inside the 8 guaranteed hours isn't held
-  against the player; the idle allowance applies to heavy nights and to overtime hours.
-- Note (simulator, 2026-12-04): Night 1 as built needs about 31 hours of work for 7 drivers
-  (56 hours) = about 56%, well under the 90-120% target. To be fixed: fewer drivers or more freight.
+- [decided] Idle time is only an issue when a driver is into overtime (over the 8 hours). Idle
+  inside the 8 guaranteed hours is not held against the player. (Wayne, 2026-12-04; replaces
+  the earlier "idle over an allowance" wording: the allowance now applies only on overtime.)
+- [decided] The driver count is fixed (the roster), and every driver is guaranteed 8 hours,
+  used or not. The game makes sure there's enough freight going to the stores. (Wayne, 2026-12-04)
+- [decided] Night 1 fix: more freight, same 7 drivers. Orders scaled x1.6 (about 24 loads,
+  ~52 hours of work = ~92% by the simulator's estimate). (Wayne chose option 2, 2026-12-04)

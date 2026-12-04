@@ -1,4 +1,6 @@
 # Test 1: a very new player (Claude playing badly on purpose, 2026-12-04).
+# NOTE: written for the original orders; Night 1 orders were scaled x1.6 on 12/4,
+# so this plan now comes up much shorter. Left as is on purpose.
 # One store per driver, grabs whatever trailer is handy, doesn't use the
 # order sheet, never calls Mill Road (no C102 line), uses Lonnie who called in.
 

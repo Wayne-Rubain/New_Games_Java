@@ -15,6 +15,9 @@ from reportlab.platypus import (KeepTogether, PageBreak, Paragraph, Preformatted
                                 SimpleDocTemplate, Spacer)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import json
+NIGHT = json.load(open(os.path.join(HERE, "sim", "night_01.json"), encoding="utf-8"))
+LO = NIGHT["late_order"]
 DATA = os.path.join(HERE, "..", "data")
 NAME = "night_01_packet"
 W = 72  # screen width in characters
@@ -135,9 +138,9 @@ rules = [
     "",
     "MILL ROAD (C102): NO ORDER YET",
     "  Pick one and write it in your plan:",
-    "   CALL      - order comes in at 7:30 PM: DRY 15 COOL 5 FRZ 2",
-    "   LAST WEEK - send last week's order:  DRY 16 COOL 5 FRZ 2",
-    "   MINIMUM   - send the store minimum:  DRY 6  COOL 2 FRZ 1",
+    "   CALL      - order comes in at 7:30 PM: DRY {} COOL {} FRZ {}".format(*LO["CALL"]),
+    "   LAST WEEK - send last week's order:  DRY {} COOL {} FRZ {}".format(*LO["LAST WEEK"]),
+    "   MINIMUM   - send the store minimum:  DRY {}  COOL {} FRZ {}".format(*LO["MINIMUM"]),
     "  Late orders are PICKED LAST: (PT) C102's freight is ready",
     "  to load at 11:00 PM, whichever you pick. If you called and",
     "  it still ends up late, that's the store's fault, not yours.",
@@ -164,12 +167,9 @@ memo = """   .--------------------------------------------------------------.
    '--------------------------------------------------------------'"""
 sections.append(("Pops' memo", [], memo))
 
-orders = {
-    "A103": (26, 12, 6, ""), "A107": (22, 16, 6, "PRODUCE"), "A109": (16, 4, 2, "LONG"),
-    "B101": (28, 10, 5, ""), "B105": (27, 10, 5, ""), "C102": None,
-    "C106": (15, 5, 2, ""), "C110": (15, 5, 2, "10P+"), "D104": (14, 5, 3, "DAYS"),
-    "D108": (15, 5, 2, ""),
-}
+NOTES = {"A107": "PRODUCE", "A109": "LONG", "C110": "10P+", "D104": "DAYS"}
+orders = {sid: tuple(v) + (NOTES.get(sid, ""),) for sid, v in NIGHT["orders"].items()}
+orders["C102"] = None
 SECT = {"A": "NE (N to E)", "B": "SE (E to S)", "C": "SW (S to W)", "D": "NW (W to N)"}
 ol = ["TONIGHT'S ORDERS       Monday, Night 1          6:05 PM    Week 1", "=",
       f"{'Store':<19} {'Dist':>4} {'Window':<7}  {'DRY':>4} {'COOL':>4} {'FRZ':>3} {'TOTAL':>5} {'Recv':>4} Notes", "-"]
@@ -194,7 +194,7 @@ for sid in ORDER:
         tot[0] += d; tot[1] += c; tot[2] += f_
         ol.append(f"{head} {d:>4} {c:>4} {f_:>3} {d + c + f_:>5} {s['receiving_capacity_pallets']:>4} {note}")
 ol += ["-", f"{'TOTAL (9 of 10 stores in)':<33} {tot[0]:>4} {tot[1]:>4} {tot[2]:>3} {sum(tot):>5} pallets",
-       "Plus C102 Mill Road (see rules). About 14 trailer loads tonight."]
+       "Plus C102 Mill Road (see rules). About 24 trailer loads tonight."]
 sections.append(("Screen 2: Tonight's orders", [
     "Pallets by zone. Dist = drive time from the grocery warehouse (GW). "
     "Recv = how many pallets the store can take before its night crew starts at 10 PM. "

@@ -7,6 +7,8 @@
 YOUR PLAN (as typed)
 ------------------------------------------------------------------------
 # Test 1: a very new player (Claude playing badly on purpose, 2026-12-04).
+# NOTE: written for the original orders; Night 1 orders were scaled x1.6 on 12/4,
+# so this plan now comes up much shorter. Left as is on purpose.
 # One store per driver, grabs whatever trailer is handy, doesn't use the
 # order sheet, never calls Mill Road (no C102 line), uses Lonnie who called in.
 
@@ -70,16 +72,16 @@ D18 Hank start 7P
 |----------------------------------------------------------------------|
 | Store  Ordered    Delivered  Left behind  Status                     |
 |----------------------------------------------------------------------|
-| A103   26/12/ 6   34/ 0/ 0    2/12/ 6     SHORT C12 F6 EXTRA D8      |
-| A107   22/16/ 6    8/16/ 0   14/ 0/ 6     SHORT D14 F6               |
-| A109   16/ 4/ 2   16/ 4/ 2       -        complete                   |
-| B101   28/10/ 5   28/ 0/ 0       -        SHORT C10 F5               |
-| B105   27/10/ 5   27/10/ 2       -        SHORT F3                   |
+| A103   42/19/10   34/ 0/ 0    2/12/ 6     SHORT D8 C19 F10           |
+| A107   35/26/10    8/16/ 0   14/ 0/ 6     SHORT D27 C10 F10          |
+| A109   26/ 6/ 3   16/ 4/ 2       -        SHORT D10 C2 F1            |
+| B101   45/16/ 8   28/ 0/ 0       -        SHORT D17 C16 F8           |
+| B105   43/16/ 8   27/10/ 2       -        SHORT D16 C6 F6            |
 | C102    0/ 0/ 0    0/ 0/ 0       -        NO ORDER, never called     |
-| C106   15/ 5/ 2    0/ 0/ 0       -        NOTHING DELIVERED          |
-| C110   15/ 5/ 2    0/ 0/ 2   15/ 5/ 0     SHORT D15 C5               |
-| D104   14/ 5/ 3   14/ 5/ 3       -        complete                   |
-| D108   15/ 5/ 2   15/ 0/ 0    0/ 5/ 2     SHORT C5 F2                |
+| C106   24/ 8/ 3    0/ 0/ 0       -        NOTHING DELIVERED          |
+| C110   24/ 8/ 3    0/ 0/ 2   15/ 5/ 0     SHORT D24 C8 F1            |
+| D104   22/ 8/ 5   14/ 5/ 3       -        SHORT D8 C3 F2             |
+| D108   24/ 8/ 3   15/ 0/ 0    0/ 5/ 2     SHORT D9 C8 F3             |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -96,7 +98,8 @@ D18 Hank start 7P
 | D18 Hank R.     7:00P  9:52P  2:52  0:42  6:30  0:00  8:00  1        |
 |----------------------------------------------------------------------|
 | Paid = at least 8 hours (guarantee) + overtime past 8 at 1.5x.       |
-| Idle allowance: 1:00 per driver (PT).                                |
+| Idle counts against you only for drivers on overtime (allowance      |
+|     1:00, PT).                                                       |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -137,7 +140,7 @@ D18 Hank start 7P
 +----------------------------------------------------------------------+
 | SCORECARD                                                            |
 |----------------------------------------------------------------------|
-| Stores short or missed         8                                     |
+| Stores short or missed         10                                    |
 | Late deliveries                1                                     |
 | Load mistakes                  9                                     |
 | Double booking                 3                                     |
@@ -147,7 +150,7 @@ D18 Hank start 7P
 | Warm dock (cold too early)     3                                     |
 | Store over receiving room      1                                     |
 | Driver hours                   1                                     |
-| Idle over allowance            7                                     |
+| Idle over allowance            2                                     |
 | C102 handling                  1                                     |
 | Missed leave times             0                                     |
 | Warm dock pallet-hours         61.3                                  |
@@ -156,8 +159,8 @@ D18 Hank start 7P
 | Paid driver hours (OT x1.5)    73:16                                 |
 |----------------------------------------------------------------------|
 | NIGHT LOAD (target: work = 90% to 120% of the drivers' 8 hours)      |
-| Drivers in the plan            7  x 8:00 = 56:00                     |
-| Work the orders need (est.)    29:10  = 52% of 8-hour time           |
+| Drivers on the roster          7  x 8:00 = 56:00                     |
+| Work the orders need (est.)    48:25  = 86% of 8-hour time           |
 | Work your plan used            27:08  = 48% of 8-hour time           |
 +----------------------------------------------------------------------+
 
@@ -171,23 +174,23 @@ D18 Hank start 7P
 +----------------------------------------------------------------------+
 | LOAD MISTAKES                                                        |
 |----------------------------------------------------------------------|
-| D11 R1 (line 6): 12 cooler pallets planned on TR01 (dry van); PW     |
+| D11 R1 (line 8): 12 cooler pallets planned on TR01 (dry van); PW     |
 |     won't load them there, so they stayed behind                     |
-| D11 R1 (line 6): 6 frozen pallets planned on TR01 (dry van); PW      |
+| D11 R1 (line 8): 6 frozen pallets planned on TR01 (dry van); PW      |
 |     won't load them there, so they stayed behind                     |
-| D11 R1 (line 6): 26 pallets planned on TR01, room for 24; 2 left on  |
+| D11 R1 (line 8): 26 pallets planned on TR01, room for 24; 2 left on  |
 |     the dock (cut from the first stop)                               |
-| D12 R1 (line 9): 6 frozen pallets planned on TR07 (reefer set        |
+| D12 R1 (line 11): 6 frozen pallets planned on TR07 (reefer set       |
 |     COOL); PW won't load them there, so they stayed behind           |
-| D12 R1 (line 9): 38 pallets planned on TR07, room for 24; 14 left    |
+| D12 R1 (line 11): 38 pallets planned on TR07, room for 24; 14 left   |
 |     on the dock (cut from the first stop)                            |
-| D16 R1 (line 18): 15 dry pallets planned on TR08 (reefer set         |
+| D16 R1 (line 20): 15 dry pallets planned on TR08 (reefer set         |
 |     FROZEN); GW won't load them there, so they stayed behind         |
-| D16 R1 (line 18): 5 cooler pallets planned on TR08 (reefer set       |
+| D16 R1 (line 20): 5 cooler pallets planned on TR08 (reefer set       |
 |     FROZEN); PW won't load them there, so they stayed behind         |
-| D17 R2 (line 21): 5 cooler pallets planned on TR05 (dry van); PW     |
+| D17 R2 (line 23): 5 cooler pallets planned on TR05 (dry van); PW     |
 |     won't load them there, so they stayed behind                     |
-| D17 R2 (line 21): 2 frozen pallets planned on TR05 (dry van); PW     |
+| D17 R2 (line 23): 2 frozen pallets planned on TR05 (dry van); PW     |
 |     won't load them there, so they stayed behind                     |
 +----------------------------------------------------------------------+
 
@@ -249,13 +252,10 @@ D18 Hank start 7P
 +----------------------------------------------------------------------+
 | IDLE OVER ALLOWANCE                                                  |
 |----------------------------------------------------------------------|
-| D11 Earl H.: 4:24 idle on the clock (allowance 1:00), 3:24 over      |
-| D12 Ray D.: 5:08 idle on the clock (allowance 1:00), 4:08 over       |
-| D13 Vernon P.: 7:39 idle on the clock (allowance 1:00), 6:39 over    |
-| D15 Gus N.: 9:52 idle on the clock (allowance 1:00), 8:52 over       |
-| D16 Dottie S.: 4:34 idle on the clock (allowance 1:00), 3:34 over    |
-| D17 Walt B.: 2:14 idle on the clock (allowance 1:00), 1:14 over      |
-| D18 Hank R.: 6:30 idle on the clock (allowance 1:00), 5:30 over      |
+| D13 Vernon P.: on overtime (7:18) with 7:39 idle on the clock        |
+|     (allowance 1:00), 6:39 over                                      |
+| D15 Gus N.: on overtime (4:12) with 9:52 idle on the clock           |
+|     (allowance 1:00), 8:52 over                                      |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -335,7 +335,7 @@ NIGHT LOG
 |----------------------------------------------------------------------|
 | Kid, cold freight on the wrong trailer is money in the dumpster.     |
 |     Frozen rides in a freezer, period.                               |
-| 8 store(s) came up short tonight. Tick 'em off the order sheet       |
+| 10 store(s) came up short tonight. Tick 'em off the order sheet      |
 |     before you hit Start.                                            |
 | You gave the same rig to two drivers. One of 'em sat around waiting. |
 | Trucks stacked up at a one-dock store. Space 'em out.                |

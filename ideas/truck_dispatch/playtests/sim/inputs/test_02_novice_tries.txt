@@ -1,4 +1,6 @@
 # Test 2: a new player who read the rules (Claude, 2026-12-04).
+# NOTE: written for the original orders; Night 1 orders were scaled x1.6 on 12/4,
+# so this plan now comes up much shorter. Left as is on purpose.
 # Calls Mill Road, splits dry and cold, uses multi-stop runs,
 # but never looks at the timeline, so trailers and docks collide.
 
