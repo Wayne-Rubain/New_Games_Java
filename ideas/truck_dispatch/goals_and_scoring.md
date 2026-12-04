@@ -229,17 +229,21 @@ Open questions:
 - How much a minor or major costs: still to decide (the weights).
 
 ## Night grade: points, letter, Pops (Claude draft 2026-12-04; weights NOT decided yet)
-- [maybe] 100 points in five buckets at level 1: Stores served 40, Cost 25, Freight care 15,
-  Smooth night 10 (the barred items), Rules 10 (driver hour limits). A bucket can't go below 0.
+- [decided for now] 100 points in five buckets at level 1: Stores served 40, Cost 25, Freight
+  care 15, Smooth night 10 (the barred items), Rules 10 (driver hour limits). A bucket can't go
+  below 0. (Wayne 2026-12-04: yes; still fine tuning)
 - [maybe] Deductions: short store -4, missed store -10, late delivery -5, Mill Road never called
   -5, load mistake -3, warm dock -1 per 5 pallet-hours, extra freight refused -1, barred item
   minor -1 / major -3, driver over hours -5 + write-up, idle on overtime -1 per driver, overtime
   an idle driver could cover -1 per 15 min (over the 30-min slight), paid hours within 5% of par
   free then -1 per 2% over.
 - [maybe] Shown as score + letter (A 90+, B 80s, C 70s, D 60s, F under 60) + Pops' comment.
-- [maybe] Par until Pops' plan exists: 8 hrs x roster + overtime (1.5x) for 120% of the
-  estimated work.
+- [decided] The cost goal (target) is calculated from the night: store orders, number of
+  drivers, etc. (Wayne 2026-12-04). How exactly: to work out. The simulator's stand-in for now:
+  8 hrs x roster + overtime (1.5x) for 120% of the estimated work.
 - [maybe] Weekly review = average of the 6 nights; good review = B or better; under C = warning.
+  TO DISCUSS (Wayne 2026-12-04): whether the worst night counts double, and whether a good review
+  is B or tougher.
 
 ## Bonus points (Wayne approved 2026-12-04)
 - [decided] Bonus points can offset some things that went bad. Bonus items:
