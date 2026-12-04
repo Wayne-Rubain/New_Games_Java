@@ -67,6 +67,13 @@ You are the new Assistant Transportation Supervisor (level 1), novice difficulty
 |        pallets). More than that early = 'warm dock' mark.            |
 |        Best: cold lands midnight to 6 AM.                            |
 |                                                                      |
+| RUNS AND SPLITS                                                      |
+|   A run can have any number of stops (separate with / ).             |
+|   Trailer space is shared by all stops on the run.                   |
+|   Any order can be split across trucks, by zone or by count.         |
+|   Each piece is its own delivery: dock time + its own unload.        |
+|   Loads/nite is what a store usually gets, not a cap.                |
+|                                                                      |
 | MILL ROAD (C102): NO ORDER YET                                       |
 |   Pick one and write it in your plan:                                |
 |    CALL      - order comes in at 7:30 PM: DRY 15 COOL 5 FRZ 2        |

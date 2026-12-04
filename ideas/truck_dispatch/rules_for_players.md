@@ -16,3 +16,4 @@ rulebook itself. Each line points to where the idea is filed.
   out new labels the first night; a glossary page in the rules.
 - Meanings so far: Dist = drive minutes from GW; TOTAL = all pallets in the order; Recv =
   pallets the store can take before its night crew starts at 10 PM; m = minutes, never miles.
+- [decided] A run can have more than 2 stops; any order can be split across trucks (by zone or count); each piece is its own dock visit and unload. Loads/nite = usual, not a cap. (Wayne liked it, 2026-12-04)
