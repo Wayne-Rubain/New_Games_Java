@@ -153,3 +153,16 @@ Open questions:
 - [decided] Drivers are not sent home and called back; once on the clock they stay on it.
 - [decided] Idle time counts against the player. There is an allowable amount; anything over it
   is bad for the dispatcher. (Playtest number: 1 hour per driver per night.)
+
+## Night load and driver hours target (Wayne, 2026-12-04)
+- [decided] Store loads are sized so the night's work comes to 90% to 120% of the drivers'
+  8-hour (guaranteed) time. Some nights need overtime.
+- [decided] The player is judged on how close they get to that number.
+- [decided] Under 100% (a light night): the player is fine using drivers up to 100% of their
+  8 hours, since the drivers get paid that anyway. A light night is a good time to give newer
+  drivers experience, e.g. sending them to the farthest stores (builds route knowledge).
+- [maybe] (Claude reading of the above, to confirm) Over 100%: judged on keeping overtime as low
+  as the night allows. On light nights, idle time inside the 8 guaranteed hours isn't held
+  against the player; the idle allowance applies to heavy nights and to overtime hours.
+- Note (simulator, 2026-12-04): Night 1 as built needs about 31 hours of work for 7 drivers
+  (56 hours) = about 56%, well under the 90-120% target. To be fixed: fewer drivers or more freight.

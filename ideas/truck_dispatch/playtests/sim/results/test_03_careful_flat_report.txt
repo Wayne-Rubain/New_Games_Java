@@ -137,6 +137,11 @@ D18 Hank start 4:00A
 | Idle on the clock (all)        21:40                                 |
 | Overtime (hours past 8)        6:43                                  |
 | Paid driver hours (OT x1.5)    66:04                                 |
+|----------------------------------------------------------------------|
+| NIGHT LOAD (target: work = 90% to 120% of the drivers' 8 hours)      |
+| Drivers in the plan            7  x 8:00 = 56:00                     |
+| Work the orders need (est.)    31:05  = 56% of 8-hour time           |
+| Work your plan used            41:04  = 73% of 8-hour time           |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+

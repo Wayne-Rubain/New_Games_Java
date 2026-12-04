@@ -546,7 +546,26 @@ def simulate(plan_path, seed, flat):
             "flags": flags, "orders": orders, "delivered": delivered, "rejected": rejected,
             "dtable": dtable, "trace": trace, "door_trace": door_trace, "dock_trace": dock_trace,
             "drivers": drivers, "dorder": dorder, "c102": c102, "seed": seed, "flat": flat,
-            "warm_total": warm_total}
+            "warm_total": warm_total, "work_est": estimate_work(orders, R)}
+
+
+def estimate_work(orders, R):
+    """Rough driver work the night needs (Wayne 12/4: nights are sized to 90-120% of the
+    drivers' guaranteed 8 hours). One load per 24 pallets; each load = hook up + drive out and
+    back from GW + unload. Average times, average driver."""
+    import math
+    total = 0.0
+    for sid, (d, c, f) in orders.items():
+        if sid not in STORES:
+            continue
+        pallets = d + c + f
+        loads = max(1, math.ceil(pallets / 24))
+        S = STORES[sid]
+        for i in range(loads):
+            on = min(24, pallets - 24 * i)
+            um = float(S["unload_minutes_live"]) / (2 if on <= R["half_unload_max_pallets"] else 1)
+            total += R["hook_minutes"] + 2 * TT[("GW", sid)] + um
+    return total
 
 
 def check_run(nbr, run, issues, flags):
@@ -753,6 +772,14 @@ def report(res, plan_name, plan_text):
     sc.append(f"{'Idle on the clock (all)':<30} {dur(tot_idle)}")
     sc.append(f"{'Overtime (hours past 8)':<30} {dur(tot_ot)}")
     sc.append(f"{'Paid driver hours (OT x1.5)':<30} {dur(tot_paid)}")
+    n = len(res["dtable"])
+    guar = n * stm
+    est = res["work_est"]
+    worked = sum(max(0, max(on, stm) - idle) for _, _, _, _, on, _, _, idle in res["dtable"])
+    sc += ["-", "NIGHT LOAD (target: work = 90% to 120% of the drivers' 8 hours)",
+           f"{'Drivers in the plan':<30} {n}  x 8:00 = {dur(guar)}",
+           f"{'Work the orders need (est.)':<30} {dur(est)}  = {100 * est / guar:.0f}% of 8-hour time" if guar else "",
+           f"{'Work your plan used':<30} {dur(worked)}  = {100 * worked / guar:.0f}% of 8-hour time" if guar else ""]
     L.append(box(sc))
     L.append("")
     for c in cats + ["Tight"]:
