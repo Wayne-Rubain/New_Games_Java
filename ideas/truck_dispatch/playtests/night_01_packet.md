@@ -452,12 +452,12 @@ Typing it back in this short form is all I need. Rough is fine; I'll ask if some
 | Start each driver with a line: number, name, start time.             |
 |                                                                      |
 |   D16 Dottie start 7:00P                                             |
-|     R1 T01 TR10 multi  PW+GW   A107 F6 C16 D0                        |
+|     R1 T01 TR10 multi  PW      A107 F6 C16                           |
 |     R2 T01 TR01 dry    GW      B101 D24                              |
 |                                                                      |
 |   D12 Ray start 9:00P                                                |
 |     R1 T02 TR02 dry    GW      A103 D22 / A107 D2                    |
-|     R2 T02 TR07 reefer COOL PW B105 C10 D10                          |
+|     R2 T02 TR07 reefer COOL PW+GW  B105 C10 D10                      |
 |                                                                      |
 |   C102: CALL                                                         |
 |----------------------------------------------------------------------|
