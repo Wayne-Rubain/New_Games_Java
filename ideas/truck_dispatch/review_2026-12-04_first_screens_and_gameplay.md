@@ -4,6 +4,11 @@ Wayne asked for a deep dive on the route game: how to improve it, and what's mis
 first screens and in the gameplay. Everything here is a Claude suggestion until Wayne decides.
 Reviewed: screens 01-05 and 11, the Night 1 packet, data/*.csv, and all topic files.
 
+**STATUS (Wayne, 2026-12-04): saved for discussion.** Nothing here is decided. We'll go through
+these items later and pick which ones to implement. The Night 1 paper test is only a flow check
+with a simple load night; the rules and goals aren't all set yet, so it isn't meant to be
+balanced or complete.
+
 ## The short version
 
 The planning side is in good shape. The biggest gaps are:
