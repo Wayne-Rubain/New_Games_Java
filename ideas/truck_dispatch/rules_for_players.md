@@ -17,3 +17,9 @@ rulebook itself. Each line points to where the idea is filed.
 - Meanings so far: Dist = drive minutes from GW; TOTAL = all pallets in the order; Recv =
   pallets the store can take before its night crew starts at 10 PM; m = minutes, never miles.
 - [decided] A run can have more than 2 stops; any order can be split across trucks (by zone or count); each piece is its own dock visit and unload. Loads/nite = usual, not a cap. (Wayne liked it, 2026-12-04)
+- [decided] A late order is picked last at the warehouse; its freight is ready at a set time
+  shown on the orders board. (Wayne, 2026-12-04)
+- [decided] Cold landing before midnight: a 15-minute grace; earlier counts against you on a
+  sliding scale unless it fits the store's cooler/freezer room. (Wayne, 2026-12-04)
+- [decided] Drivers stay on the clock all night; idle time over the allowance counts against
+  you. (Wayne, 2026-12-04)

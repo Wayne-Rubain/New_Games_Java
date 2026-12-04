@@ -131,7 +131,7 @@ def parse_plan(path, issues):
 
 def parse_run(text, n, issues):
     run = {"tractor": None, "trailer": None, "temp": None, "load": None, "typeword": None,
-           "leave": None, "stops": [], "line": n}
+           "leave": None, "arrive": None, "stops": [], "line": n}
     head, _, tail = text.partition("/")
     toks = head.split()
     stop_toks, i = [], 0
@@ -140,11 +140,11 @@ def parse_run(text, n, issues):
         if re.fullmatch(r"[ABCD]\d{3}", t):
             stop_toks = toks[i:]
             break
-        if t == "LEAVE" and i + 1 < len(toks):
+        if t in ("LEAVE", "ARRIVE") and i + 1 < len(toks):
             try:
-                run["leave"] = parse_time(toks[i + 1])
+                run[t.lower()] = parse_time(toks[i + 1])
             except ValueError:
-                issues.append(("PLAN", f"line {n}: can't read leave time '{toks[i + 1]}'"))
+                issues.append(("PLAN", f"line {n}: can't read {t.lower()} time '{toks[i + 1]}'"))
             i += 2
             continue
         if re.fullmatch(r"T\d\d", t):
@@ -218,10 +218,12 @@ def simulate(plan_path, seed, flat):
     c102_ready = None
     if c102:
         orders[lo["store"]] = list(lo[c102])
+        c102_ready = parse_time(lo["freight_ready"])
         if c102 == "CALL":
-            c102_ready = parse_time(lo["call_arrives"])
-            events.append((c102_ready, f"C102 Mill Road's order comes in (you called): "
+            events.append((parse_time(lo["call_arrives"]), f"C102 Mill Road's order comes in (you called): "
                                        f"D{lo['CALL'][0]} C{lo['CALL'][1]} F{lo['CALL'][2]}"))
+        events.append((c102_ready, f"C102's freight is picked (late orders are picked last); "
+                                   f"ready to load"))
     else:
         issues.append(("C102", "No C102 decision (CALL / LAST WEEK / MINIMUM). The store never got "
                                "a call. Anything sent there is a guess."))
@@ -279,6 +281,7 @@ def simulate(plan_path, seed, flat):
     rejected = defaultdict(lambda: [0, 0, 0])
     before_crew = defaultdict(int)
     cold_early = defaultdict(lambda: [0, 0])
+    warm = defaultdict(list)   # store -> (pallets over room, minutes before midnight, pallet-hours, who)
     trace = defaultdict(list)   # driver -> (start, end, char)
     door_trace = defaultdict(list)
     dock_trace = defaultdict(list)
@@ -328,12 +331,19 @@ def simulate(plan_path, seed, flat):
         if st["where"] != wh_first:
             t = drive(nbr, st["where"], wh_first, t)
             st["where"] = wh_first
+        if run.get("arrive") and not run.get("leave"):
+            first = run["stops"][0]["store"]
+            avg = TT[(run["wh"][-1], first)] * st["dfac"]
+            run["leave"] = run["arrive"] - avg
+            events.append((t, f"{tag}: to arrive {first} by {fmt(run['arrive'])}, plan to leave "
+                              f"{fmt(run['leave'])}"))
         # when this run really needs its tractor and trailer: now, or in time for a planned LEAVE
-        lead = R["load_minutes"] + (R["topoff_minutes"] + TT[("PW", "GW")] if len(run["wh"]) == 2 else 0)
+        lead = R["load_minutes"] + R["hook_minutes"] + \
+            (R["topoff_minutes"] + TT[("PW", "GW")] if len(run["wh"]) == 2 else 0)
         need = max(t, run["leave"] - lead) if run.get("leave") else t
         # tractor
         tf, tw = tractor_free[run["tractor"]]
-        if tf > need and tw and tw != nbr:
+        if tf > need and tw and tw != who:
             flags["Double booking"].append(f"{run['tractor']} was still out with {tw} until {fmt(tf)}; "
                                            f"{tag} was ready at {fmt(need)} and waited {dur(tf - need)} for it")
             events.append((t, f"{tag}: tractor {run['tractor']} is still out with {tw}; waiting"))
@@ -345,7 +355,10 @@ def simulate(plan_path, seed, flat):
         avail = rf
         if trailer_where[tr] != wh_first:
             avail = max(rf, doors_open) + R["yard_move_minutes"]
-        if rf > need and rw and rw != nbr:
+        if rw and rw != who and rf <= need and need - rf < R["trailer_slack_minutes"]:
+            flags["Tight"].append(f"{tr} is due back from {rw} at {fmt(rf)}, only {dur(need - rf)} "
+                                  f"before {tag} needs it")
+        if rf > need and rw and rw != who:
             flags["Double booking"].append(f"{tr} was still out with {rw} until {fmt(rf)}; "
                                            f"{tag} was ready at {fmt(need)} and waited {dur(rf - need)} for it")
             events.append((t, f"{tag}: trailer {tr} is still out with {rw}"))
@@ -353,7 +366,10 @@ def simulate(plan_path, seed, flat):
         if c102_ready and any(s["store"] == "C102" for s in run["stops"]):
             ready = max(ready, c102_ready)
         # first warehouse load (may be preloaded before the driver gets there)
-        best = min(((dr.earliest(ready, R["load_minutes"]), k) for k, dr in enumerate(doors[wh_first])))
+        want = ready
+        if run.get("leave"):  # warehouse times the loading to finish just before the truck leaves
+            want = max(ready, run["leave"] - lead)
+        best = min(((dr.earliest(want, R["load_minutes"]), k) for k, dr in enumerate(doors[wh_first])))
         ls, k = best
         doors[wh_first][k].book(ls, R["load_minutes"], tag)
         door_trace[f"{wh_first}{k + 1}"].append((ls, ls + R["load_minutes"], "#"))
@@ -366,7 +382,7 @@ def simulate(plan_path, seed, flat):
         else:
             if le - R["load_minutes"] > t:
                 wait(nbr, t, ls)
-                door_part = ls - max(t, ready)   # time lost only because every door was busy
+                door_part = ls - max(t, want)   # time lost only because every door was busy
                 if door_part >= 30:
                     flags["Door waits"].append(f"{tag} waited {dur(door_part)} for a free door at {wh_first}")
                 if c102_ready and ready == c102_ready and ready > t:
@@ -441,6 +457,13 @@ def simulate(plan_path, seed, flat):
             dock_trace[sid].append((ds, ds + um, "U"))
             trace[nbr].append((ds, ds + um, "U"))
             done = ds + um
+            tm = R["tight_minutes"]
+            if c - tm <= ds <= c:
+                flags["Tight"].append(f"{sid}: {tag} starts unloading {fmt(ds)}, within {tm} min of "
+                                      f"the window closing ({fmt(c)})")
+            if c <= opens + 60 and opens - tm <= done <= opens:
+                flags["Tight"].append(f"{sid}: {tag} finishes {fmt(done)}, within {tm} min of the "
+                                      "store opening (7:00A)")
             if ds > c:
                 flags["Late deliveries"].append(f"{sid}: {tag} started unloading {fmt(ds)}, "
                                                 f"after the window closed ({fmt(c)})")
@@ -448,9 +471,21 @@ def simulate(plan_path, seed, flat):
                 flags["Late deliveries"].append(f"{sid}: still unloading at {fmt(done)}, after the store opened (7:00A)")
             if ds < crew:
                 before_crew[sid] += pallets
-            if ds < cold_ok:
+            cold_line = cold_ok - R["cold_grace_minutes"]
+            if ds < cold_line and s["Cg"] + s["Fg"]:
+                S_c, S_f = int(S["cooler_pallets"]), int(S["freezer_pallets"])
+                bc, bf = cold_early[sid]
                 cold_early[sid][0] += s["Cg"]
                 cold_early[sid][1] += s["Fg"]
+                over = (max(0, bc + s["Cg"] - S_c) - max(0, bc - S_c)) + \
+                       (max(0, bf + s["Fg"] - S_f) - max(0, bf - S_f))
+                if over:
+                    early_min = cold_ok - ds
+                    ph = over * early_min / 60
+                    warm[sid].append((over, early_min, ph, tag))
+            elif cold_line <= ds < cold_ok and s["Cg"] + s["Fg"]:
+                flags["Tight"].append(f"{sid}: {tag}'s cold lands {fmt(ds)}, inside the grace period "
+                                      "before midnight")
             for z, key in enumerate(("Dg", "Cg", "Fg")):
                 delivered[sid][z] += s[key]
             for z, key in enumerate(("Dx", "Cx", "Fx")):
@@ -472,24 +507,13 @@ def simulate(plan_path, seed, flat):
         heapq.heappush(heap, (t, st["i"], nbr))
 
     # ---- after the night
-    for sid, (cc, ff) in cold_early.items():
-        S = STORES[sid]
-        over_c = max(0, cc - int(S["cooler_pallets"]))
-        over_f = max(0, ff - int(S["freezer_pallets"]))
-        if over_c or over_f:
+    warm_total = 0.0
+    for sid, items in warm.items():
+        for over, em, ph, who in items:
+            warm_total += ph
             flags["Warm dock (cold too early)"].append(
-                f"{sid}: {cc} cooler / {ff} frozen landed before midnight; room for "
-                f"{S['cooler_pallets']} / {S['freezer_pallets']}")
-    # C102 dispatched last
-    c102_deps = [x for x in departures if "C102" in x[3]]
-    others = [x for x in departures if "C102" not in x[3]]
-    if c102_deps and others:
-        last_other = max(o[0] for o in others)
-        for dpt in c102_deps:
-            if dpt[0] < last_other:
-                flags["C102 handling"].append(f"C102's truck ({dpt[1]} {dpt[2]}) left at {fmt(dpt[0])}, "
-                                              f"before the last other truck ({fmt(last_other)}); "
-                                              "it should be dispatched LAST")
+                f"{sid}: {who} landed {over} cold pallets over the store's cooler/freezer room "
+                f"{dur(em)} before midnight = {ph:.1f} pallet-hours")
     if not c102:
         if delivered["C102"] == [0, 0, 0]:
             flags["C102 handling"].append("C102 Mill Road got nothing tonight and was never called; "
@@ -504,7 +528,13 @@ def simulate(plan_path, seed, flat):
             continue
         st, d = dstate[nbr], drivers[nbr]
         on = st["last"] - d["start"] if d["runs"] else 0
-        dtable.append((nbr, d["name"], d["start"], st["last"], on, st["drive"], len(d["runs"])))
+        busy = sum(b - a for a, b, ch in trace[nbr] if ch in "-#U")
+        idle = max(0, on - busy)
+        dtable.append((nbr, d["name"], d["start"], st["last"], on, st["drive"], len(d["runs"]), idle))
+        if idle > R["idle_allowance_minutes"]:
+            flags["Idle over allowance"].append(
+                f"{nbr} {d['name']}: {dur(idle)} idle on the clock (allowance {dur(R['idle_allowance_minutes'])}),"
+                f" {dur(idle - R['idle_allowance_minutes'])} over")
         if st["drive"] > R["max_driving_minutes"]:
             flags["Driver hours"].append(f"{nbr} {d['name']}: {dur(st['drive'])} driving (limit 10:00)")
         if on > R["max_on_duty_minutes"]:
@@ -513,7 +543,8 @@ def simulate(plan_path, seed, flat):
     return {"night": night, "issues": issues, "events": sorted(events, key=lambda e: e[0]),
             "flags": flags, "orders": orders, "delivered": delivered, "rejected": rejected,
             "dtable": dtable, "trace": trace, "door_trace": door_trace, "dock_trace": dock_trace,
-            "drivers": drivers, "dorder": dorder, "c102": c102, "seed": seed, "flat": flat}
+            "drivers": drivers, "dorder": dorder, "c102": c102, "seed": seed, "flat": flat,
+            "warm_total": warm_total}
 
 
 def check_run(nbr, run, issues, flags):
@@ -547,7 +578,7 @@ def check_run(nbr, run, issues, flags):
             tot[z] += s[z]
     if ttype == "reefer" and temp is None:
         temp = "FROZEN" if tot["F"] and not (tot["C"] or tot["D"]) else "COOL"
-        issues.append(("PLAN", f"{tag}: reefer {tr} has no COOL/FROZEN setting; set to {temp}"))
+        pass  # the game sets it from the freight (Wayne 12/4)
     run["temp"] = temp
     # what this trailer can't carry
     bad = {"D": False, "C": False, "F": False}
@@ -584,13 +615,7 @@ def check_run(nbr, run, issues, flags):
     good = {z: 0 if bad[z] else tot[z] for z in "DCF"}
     need_pw, need_gw = good["C"] + good["F"] > 0, good["D"] > 0
     want = ["PW"] * need_pw + ["GW"] * need_gw or ["GW"]
-    given = run["load"]
-    if given:
-        g = given.replace("GW+PW", "PW+GW").split("+")
-        if g != want:
-            issues.append(("PLAN", f"{tag}: you said load at {given}, but this load needs "
-                                   f"{'+'.join(want)} (cold at PW, dry at GW); used {'+'.join(want)}"))
-    run["wh"] = want
+    run["wh"] = want  # the game works out where it loads (Wayne 12/4); anything typed is ignored
 
 
 # ------------------------------------------------------------------ report
@@ -645,6 +670,10 @@ def report(res, plan_name, plan_text):
         L.append(box(["PLAN CHECKS (found before the night started)", "-"] +
                      [f"[{k}] {t}" for k, t in res["issues"]]))
         L.append("")
+    pw = res.get("planner") or []
+    L.append(box(["PLANNER WARNINGS (what the planning screen shows, on average times)", "-"] +
+                 (pw if pw else ["none"])))
+    L.append("")
 
     # store results
     sl = ["DELIVERIES BY STORE (pallets D/C/F)", "-",
@@ -676,13 +705,16 @@ def report(res, plan_name, plan_text):
     L.append("")
 
     # drivers
-    dl = ["DRIVERS", "-", "Driver            Start   Done    On duty  Driving  OT>8h  Runs", "-"]
-    tot_ot = 0
-    for nbr, name, s, e, on, drv, nr in res["dtable"]:
+    dl = ["DRIVERS (hours:minutes)", "-",
+          "Driver          Start    Done  OnDuty Driving  Idle  OT>8h Runs", "-"]
+    tot_ot = tot_idle = 0
+    for nbr, name, s, e, on, drv, nr, idle in res["dtable"]:
         ot = max(0, on - night["rules"]["straight_time_minutes"])
         tot_ot += ot
-        dl.append(f"{nbr} {name:<13} {fmt(s):>7} {fmt(e) if nr else '-':>7}  {dur(on):>6}   "
-                  f"{dur(drv):>6}  {dur(ot):>5}   {nr}")
+        tot_idle += idle
+        dl.append(f"{nbr} {name:<11} {fmt(s):>7} {fmt(e) if nr else '-':>7} {dur(on):>6}  {dur(drv):>6} "
+                  f"{dur(idle):>5}  {dur(ot):>5}  {nr}")
+    dl += ["-", f"Idle allowance: {dur(night['rules']['idle_allowance_minutes'])} per driver (PT)"]
     L.append(box(dl))
     L.append("")
 
@@ -706,15 +738,17 @@ def report(res, plan_name, plan_text):
     f = res["flags"]
     cats = ["Late deliveries", "Load mistakes", "Double booking", "Dock waits", "Door waits",
             "Early arrivals", "Warm dock (cold too early)", "Store over receiving room",
-            "Driver hours", "C102 handling", "Missed leave times"]
+            "Driver hours", "Idle over allowance", "C102 handling", "Missed leave times"]
     sc = ["SCORECARD", "-"]
     sc.append(f"{'Stores short or missed':<30} {shortc}")
     for c in cats:
         sc.append(f"{c:<30} {len(f.get(c, []))}")
+    sc.append(f"{'Warm dock pallet-hours':<30} {res['warm_total']:.1f}")
+    sc.append(f"{'Idle on the clock (all)':<30} {dur(tot_idle)}")
     sc.append(f"{'Overtime (hours past 8)':<30} {dur(tot_ot)}")
     L.append(box(sc))
     L.append("")
-    for c in cats:
+    for c in cats + ["Tight"]:
         if f.get(c):
             L.append(box([c.upper(), "-"] + f[c]))
             L.append("")
@@ -748,13 +782,19 @@ def pops(res, shortc):
                    "That's paid time doing nothing.")
     if f.get("Warm dock (cold too early)"):
         out.append("Cold stuff sitting on a warm back room before midnight. Bring it later.")
+    if f.get("Idle over allowance"):
+        out.append("Drivers standing around on the clock. I pay 'em to drive, not to drink coffee.")
     if f.get("C102 handling"):
-        out.append("Mill Road. Call 'em next time, and they go out last.")
+        out.append("Mill Road. Call 'em next time.")
     if f.get("Driver hours"):
         out.append("You ran a driver past his hours. That's a write-up, kid.")
     if not out:
         out.append("Clean night, kid. Now do it with fewer hours.")
     return out
+
+
+PLANNER_CATS = ["Double booking", "Tight", "Late deliveries", "Warm dock (cold too early)",
+                "Dock waits", "Missed leave times", "Driver hours"]
 
 
 def main():
@@ -764,6 +804,8 @@ def main():
     ap.add_argument("--flat", action="store_true")
     a = ap.parse_args()
     res = simulate(a.plan, a.seed, a.flat)
+    avg = simulate(a.plan, 1, True)
+    res["planner"] = [f"[{c}] {t}" for c in PLANNER_CATS for t in avg["flags"].get(c, [])]
     with open(a.plan, encoding="utf-8") as fh:
         text = fh.readlines()
     name = os.path.splitext(os.path.basename(a.plan))[0]

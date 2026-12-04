@@ -137,5 +137,19 @@ Open questions:
   covering only the jobs that are the player's at that level. (Wayne approved 2026-12-03)
 
 ## Late store orders and grading (Wayne, 2026-12-03)
-- [decided] Called the store + dispatched it last: a missed window is not the player's fault.
+- [decided] Called the store + the order was picked last (2026-12-04 rule): a missed window is
+  not the player's fault.
 - [decided] Never called: the miss counts against the player.
+
+## Warm dock: cold landing too early (Claude suggestion, Wayne approved 2026-12-04)
+- [decided] A sliding scale, not a hard line at midnight. Cold landing up to 15 minutes before
+  midnight is fine (grace period). Earlier than that, it counts against the player, more the
+  earlier it lands and the more pallets go over the store's cooler/freezer room
+  (measured in pallet-hours). Pallets that fit in the store's cooler/freezer room are always fine.
+- [decided] While planning, runs that land within 15 minutes of a line (midnight for cold, a
+  window closing, the 7 AM opening) are marked TIGHT, using the average times.
+
+## Idle time on the clock (Wayne, 2026-12-04)
+- [decided] Drivers are not sent home and called back; once on the clock they stay on it.
+- [decided] Idle time counts against the player. There is an allowable amount; anything over it
+  is bad for the dispatcher. (Playtest number: 1 hour per driver per night.)

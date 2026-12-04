@@ -38,16 +38,31 @@ D18 Hank start 7P
 |     never got a call. Anything sent there is a guess.                |
 | [DRIVER] D14 Lonnie B. called in tonight but has runs in the plan;   |
 |     his runs did not go out                                          |
-| [PLAN] D12 R1 (line 9): reefer TR07 has no COOL/FROZEN setting; set  |
-|     to COOL                                                          |
-| [PLAN] D12 R1 (line 9): you said load at PW, but this load needs     |
-|     PW+GW (cold at PW, dry at GW); used PW+GW                        |
-| [PLAN] D13 R1 (line 11): you said load at PW, but this load needs    |
-|     PW+GW (cold at PW, dry at GW); used PW+GW                        |
-| [PLAN] D13 R2 (line 12): you said load at PW, but this load needs    |
-|     PW+GW (cold at PW, dry at GW); used PW+GW                        |
-| [PLAN] D15 R1 (line 16): you said load at PW, but this load needs    |
-|     PW+GW (cold at PW, dry at GW); used PW+GW                        |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| PLANNER WARNINGS (what the planning screen shows, on average times)  |
+|----------------------------------------------------------------------|
+| [Double booking] T03 was still out with D13 Vernon P. until 11:11P;  |
+|     D15 Gus N. R1 was ready at 7:10P and waited 4:01 for it          |
+| [Double booking] TR02 was still out with D18 Hank R. until 9:42P;    |
+|     D11 Earl H. R2 was ready at 9:07P and waited 0:36 for it         |
+| [Double booking] T03 was still out with D15 Gus N. until 7:10A; D13  |
+|     Vernon P. R2 was ready at 11:11P and waited 7:59 for it          |
+| [Late deliveries] B105: D13 Vernon P. R2 started unloading 8:25A,    |
+|     after the window closed (6:00A)                                  |
+| [Warm dock (cold too early)] A107: D12 Ray D. R1 landed 14 cold      |
+|     pallets over the store's cooler/freezer room 3:41 before         |
+|     midnight = 51.6 pallet-hours                                     |
+| [Warm dock (cold too early)] A109: D13 Vernon P. R1 landed 3 cold    |
+|     pallets over the store's cooler/freezer room 3:00 before         |
+|     midnight = 9.0 pallet-hours                                      |
+| [Warm dock (cold too early)] C110: D16 Dottie S. R1 landed 1 cold    |
+|     pallets over the store's cooler/freezer room 2:00 before         |
+|     midnight = 2.0 pallet-hours                                      |
+| [Dock waits] D18 Hank R. R1 waited 0:45 at A103's dock (D11 Earl H.  |
+|     R1 unloading)                                                    |
+| [Driver hours] D13 Vernon P.: 15:05 on duty (limit 15:00)            |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -68,17 +83,19 @@ D18 Hank start 7P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
-| DRIVERS                                                              |
+| DRIVERS (hours:minutes)                                              |
 |----------------------------------------------------------------------|
-| Driver            Start   Done    On duty  Driving  OT>8h  Runs      |
+| Driver          Start    Done  OnDuty Driving  Idle  OT>8h Runs      |
 |----------------------------------------------------------------------|
-| D11 Earl H.         7:00P  11:38P    4:38     1:20   0:00   2        |
-| D12 Ray D.          7:00P   9:52P    2:52     1:38   0:00   1        |
-| D13 Vernon P.       7:00P  10:18A   15:18     4:35   7:18   2        |
-| D15 Gus N.          7:00P   7:12A   12:12     1:06   4:12   1        |
-| D16 Dottie S.       7:00P  11:38P    4:38     2:46   0:00   1        |
-| D17 Walt B.         7:00P   1:17A    6:17     2:58   0:00   2        |
-| D18 Hank R.         7:00P   9:52P    2:52     0:42   0:00   1        |
+| D11 Earl H.       7:00P  11:38P   4:38    1:20  1:03   0:00  2       |
+| D12 Ray D.        7:00P   9:52P   2:52    1:38  0:00   0:00  1       |
+| D13 Vernon P.     7:00P  10:18A  15:18    4:35  7:39   7:18  2       |
+| D15 Gus N.        7:00P   7:12A  12:12    1:06  9:52   4:12  1       |
+| D16 Dottie S.     7:00P  11:38P   4:38    2:46  1:12   0:00  1       |
+| D17 Walt B.       7:00P   1:17A   6:17    2:58  0:30   0:00  2       |
+| D18 Hank R.       7:00P   9:52P   2:52    0:42  1:22   0:00  1       |
+|----------------------------------------------------------------------|
+| Idle allowance: 1:00 per driver (PT)                                 |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -129,8 +146,11 @@ D18 Hank start 7P
 | Warm dock (cold too early)     3                                     |
 | Store over receiving room      1                                     |
 | Driver hours                   1                                     |
+| Idle over allowance            5                                     |
 | C102 handling                  1                                     |
 | Missed leave times             0                                     |
+| Warm dock pallet-hours         61.3                                  |
+| Idle on the clock (all)        21:39                                 |
 | Overtime (hours past 8)        11:31                                 |
 +----------------------------------------------------------------------+
 
@@ -199,9 +219,12 @@ D18 Hank start 7P
 +----------------------------------------------------------------------+
 | WARM DOCK (COLD TOO EARLY)                                           |
 |----------------------------------------------------------------------|
-| A107: 16 cooler / 0 frozen landed before midnight; room for 2 / 2    |
-| A109: 4 cooler / 2 frozen landed before midnight; room for 2 / 1     |
-| C110: 0 cooler / 2 frozen landed before midnight; room for 1 / 1     |
+| A107: D12 Ray D. R1 landed 14 cold pallets over the store's          |
+|     cooler/freezer room 3:38 before midnight = 50.9 pallet-hours     |
+| A109: D13 Vernon P. R1 landed 3 cold pallets over the store's        |
+|     cooler/freezer room 2:49 before midnight = 8.4 pallet-hours      |
+| C110: D16 Dottie S. R1 landed 1 cold pallets over the store's        |
+|     cooler/freezer room 2:00 before midnight = 2.0 pallet-hours      |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -214,6 +237,16 @@ D18 Hank start 7P
 | DRIVER HOURS                                                         |
 |----------------------------------------------------------------------|
 | D13 Vernon P.: 15:18 on duty (limit 15:00)                           |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| IDLE OVER ALLOWANCE                                                  |
+|----------------------------------------------------------------------|
+| D11 Earl H.: 1:03 idle on the clock (allowance 1:00), 0:03 over      |
+| D13 Vernon P.: 7:39 idle on the clock (allowance 1:00), 6:39 over    |
+| D15 Gus N.: 9:52 idle on the clock (allowance 1:00), 8:52 over       |
+| D16 Dottie S.: 1:12 idle on the clock (allowance 1:00), 0:12 over    |
+| D18 Hank R.: 1:22 idle on the clock (allowance 1:00), 0:22 over      |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -301,6 +334,8 @@ NIGHT LOG
 |     paid time doing nothing.                                         |
 | Cold stuff sitting on a warm back room before midnight. Bring it     |
 |     later.                                                           |
-| Mill Road. Call 'em next time, and they go out last.                 |
+| Drivers standing around on the clock. I pay 'em to drive, not to     |
+|     drink coffee.                                                    |
+| Mill Road. Call 'em next time.                                       |
 | You ran a driver past his hours. That's a write-up, kid.             |
 +----------------------------------------------------------------------+

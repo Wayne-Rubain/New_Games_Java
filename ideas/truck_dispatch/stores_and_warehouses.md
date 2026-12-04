@@ -114,8 +114,13 @@
   seated. That store's order comes in later than normal.
 - [decided] The player must notice which stores have no order in yet and call the store as soon
   as possible.
-- [decided] A store whose order was late gets its order dispatched LAST, after all the other
-  stores. (Wayne, 2026-12-03)
+- [changed] A store whose order was late gets its order dispatched LAST, after all the other
+  stores. (Wayne, 2026-12-03) Replaced 2026-12-04: the test runs showed "last truck of the
+  night" clashes with day-only stores (D104) and the 7 AM opening.
+- [decided] A late order is PICKED LAST: the warehouse picks it after all the on-time orders,
+  so its freight is ready at a set time (playtest number: 11:00 PM). The orders board shows
+  "C102 freight ready 11:00P"; it can't be loaded before then. (Claude suggestion, Wayne
+  approved 2026-12-04)
 - [decided] Grading: if the player called the store and dispatched it last, a missed window
   does NOT count against the player; it goes on the store manager's record (store trust
   history: "their own fault"). If the player never noticed and never called, it counts against

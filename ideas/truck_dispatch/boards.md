@@ -88,7 +88,8 @@
   old-timers, and handy for testing.
 - [maybe] (Claude) 1980s dispatch office look: split-flap, chalkboard, or green-screen boards.
 
-## Resource timelines while planning (Claude suggestion, Wayne said save for now 2026-12-04)
+## Resource timelines while planning (Claude suggestion, Wayne said save for now 2026-12-04;
+## trailer-return checks approved 2026-12-04, see below)
 - [idea] Gaps in the current sketches: tractors have no timeline (could double-book T01);
   trailers only have the yard list snapshot; store docks have no timeline.
 - [idea] Timeline tabs on planning: Drivers | Tractors | Trailers | Doors | Store docks, same
@@ -96,3 +97,16 @@
 - [idea] Smart pickers: when adding a run, the tractor/trailer list shows when each is free
   (e.g. "TR10 free 6:30-7:15P, then 10:00P on"; "TR01 busy until 11:20P (Dottie, B101)").
 - [idea] Checks catch double-booked tractors/trailers and two trucks due at one dock together.
+
+## Planning screen decisions from the test runs (Claude suggestions, Wayne approved 2026-12-04)
+- [decided] Each run has a "Leave at" time (default: as soon as it's loaded). Or the player sets
+  "Arrive by" at the first stop and the game works back to the leave time. Stop times update live.
+- [decided] The warehouse times the loading to finish just before the truck leaves, so doors and
+  trailers stay free until they're needed.
+- [decided] The game fills in which warehouse a load comes from (cold at PW, dry at GW), the
+  reefer setting (frozen only = FROZEN, otherwise COOL; the player can change it and gets a
+  warning if the freight doesn't match), and the multi-temp bulkheads.
+- [decided] Trailer returns: smart pickers show when each trailer is due back; the plan check
+  warns "TR12 due back ~1:28A, this run needs it by 12:55A"; the yard list gets a "next run"
+  column; warn when there's less than 30 minutes of slack between a trailer's return and its next
+  use, since real times run long.

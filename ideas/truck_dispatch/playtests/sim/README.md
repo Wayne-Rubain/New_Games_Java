@@ -47,9 +47,11 @@ D16 Dottie start 7:35P                       driver number, name, start time
 - R1, R2... = runs, in order. Tractor, trailer, then stops separated by `/`.
 - Pallets: D = dry, C = cooler, F = frozen.
 - Reefers need COOL or FROZEN.
-- `LEAVE 11:45P` = hold the loaded truck until that time (new; see the findings).
-- PW / GW / PW+GW is optional; the checker works out where the load has to come from and tells
-  you if what you wrote doesn't match.
+- `LEAVE 11:45P` = hold the loaded truck until that time. Or `ARRIVE 12:15A` = when it should
+  get to the first stop; the leave time is worked out from the average drive.
+- PW / GW / PW+GW and COOL / FROZEN are optional: the game works them out from the freight.
+- The report opens with PLANNER WARNINGS: what the planning screen would show, worked out on
+  plain average times before the night runs.
 
 To change the rule numbers (load time, hook time, the midnight cold rule, etc.), edit
 night_01.json.

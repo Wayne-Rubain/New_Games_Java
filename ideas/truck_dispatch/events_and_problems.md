@@ -12,7 +12,8 @@
 ## Late store orders (Wayne, 2026-12-03)
 - [decided] A store's order can be missing at pull time (order unit not in the cradle / not
   seated). The orders board shows NO ORDER YET; the player calls the store
-  (stores_and_warehouses.md). That store's order is dispatched last. (Wayne, 2026-12-03)
+  (stores_and_warehouses.md). That store's order is picked last at the warehouse (freight ready at a set time; changed
+  from "dispatched last" 2026-12-04, see stores_and_warehouses.md).
 
 ## Holiday and sale weeks (Claude suggestion, Wayne approved 2026-12-03)
 - [idea] Busy weeks (Thanksgiving, Christmas, big sale weeks) bring more volume.
