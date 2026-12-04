@@ -1,0 +1,63 @@
+# Technology and platform
+
+## [decided] Godot 4 with C# (Wayne, 2026-12-03)
+
+Wayne: "add C# to the truck game notes, and all the reasoning above as well, it sounds really
+sound and solid." Working model: Claude writes the code, Wayne directs, reviews and playtests.
+Still to do when the design is ready: prototype one screen (the fleet board) in Godot + C# so
+Wayne can see how it feels before committing the whole game to it.
+
+### Why not just Java or Python
+
+The game is mostly screens: fleet board, warehouse and store boards, In box, night timeline,
+map, scorecards. With Claude coding, typing speed matters less than how well each tool builds and
+polishes lots of live-updating UI.
+
+| Option | Good | Bad |
+|---|---|---|
+| **Godot 4** (chosen) | Built-in UI system (tables, panels, tabs, tooltips, scrolling lists) suits board screens; free; exports to Windows, Mac, Linux, phones; Steam support via a well-used plugin (GodotSteam) | A new tool; some layout is done in Godot's visual editor, which Wayne may click through now and then |
+| Java + libGDX | Same language as Hearts; Hearts' packaging/Steam lessons carry over; phones possible | UI building more manual, screens take longer to look polished |
+| Python (Pygame/Arcade) | Wayne knows Python; fast to prototype | Weak UI tools for board-heavy screens; clunky Steam packaging, antivirus sometimes flags packaged files; few commercial games use it |
+| Unity (C#) | Very capable, big community | Heavy for a 2D board game; its 2023 licensing changes made small developers wary |
+
+Reasons that favored staying in Java (weighed, not chosen): one language and one shipping
+pipeline for both games; could share Hearts' UI work if Hearts moves to libGDX. The truck game
+has no code yet, so going fully Godot costs no port; two stacks for two games is a fair trade.
+
+### Why C# over GDScript
+
+Godot's two real choices are GDScript and C#. Claude first leaned GDScript (it reads like Python),
+then switched to C# after weighing what this game does:
+
+| | GDScript | C# |
+|---|---|---|
+| Reads like | Python | Java (very close) |
+| Speed | Slower | Several times faster |
+| Error checking | Types optional; more mistakes show up only when the game runs | Strict types catch mistakes before it runs |
+| Testing logic outside Godot | Awkward | Easy (standard unit tests, like Hearts' AllTests) |
+| Exports | Everywhere, including web | Windows, Mac, Linux, Android, iOS; no web |
+
+- **The simulation is the heavy part:** route planning, load timing, breakdowns, and grading the
+  player's shift against the AI's best plan are real number crunching; C# runs it faster.
+- **Test like Hearts:** the simulation runs headless, thousands of seeded shifts at a time, with
+  A/B tests like the Hearts AI tuning.
+- **Wayne can review it:** C# is close to Java.
+- **No web version costs nothing:** the target is Steam on PC, phones maybe later.
+- GDScript is still fine for small screen glue (button handlers) if it ever helps; the core is C#.
+
+### Structure (Claude)
+- Simulation core = pure C# with no Godot dependency (trucks, drivers, loads, stores, clock,
+  events, scoring, the optimal-plan grader). Unit tested and runnable headless.
+- Godot = display and input only (boards, map, timeline, In box), reading from the core.
+- This is the same "single engine" line Hearts_2 needs (logic separate from display).
+
+### Optimal-plan engine (Claude, to confirm)
+The earlier estimate (estimate_2026-12-03.md) assumed jsprit, a Java routing library. For C#, the
+likely replacement is Google OR-Tools, whose routing solver handles vehicle routing with
+time windows and has a .NET API. To check when the grader is designed.
+
+### Hearts_2 is staying Java (for context)
+Godot can't run Java directly (it runs GDScript, C#, C++). For Hearts the recommendation is to stay
+all Java (libGDX or JavaFX display): the tuned AI and its Java test tools are the product, and a
+port would add ~80-150 hours. See Hearts_2 docs/estimate_to_market_2026-12-03.md, "UI technology
+options".
