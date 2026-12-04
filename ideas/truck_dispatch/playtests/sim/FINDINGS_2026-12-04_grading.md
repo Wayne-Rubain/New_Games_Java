@@ -1,0 +1,47 @@
+# Grading test runs (Claude, 2026-12-04)
+
+After the goals and grading were set (buckets 40/25/15/10/10, bars, bonus +10 cap, grade capped
+at 100 + extra credit), five plans were each run on 20 different nights of luck (seeds 1-20).
+The grade weights are still the draft; nothing here is decided.
+
+## New test plans
+- **test_06_decent.txt**: the careful plan with five realistic slips (two cold runs not held
+  until midnight, a trailer another driver needs, one store's cooler pallets left off, no arrive
+  time on the day-only store).
+- **test_07_no_holds.txt**: the careful plan with every ARRIVE removed: trucks leave as soon as
+  they're loaded ("keep them moving").
+
+## Results (20 nights each)
+
+| Plan | Score before bonus | Night grade | Letters | Extra credit |
+|---|---|---|---|---|
+| test_03 careful | 94-96 | 100 every night | 20 A | about 4 |
+| test_07 no holds | 83-86 | 90-93 | 20 A | 0 |
+| test_06 decent, sloppy in spots | 69-72 | 71-74 | 20 C | 0 |
+| test_02 novice who read the rules | 11-17 | 11-17 | 20 F | 0 |
+| test_01 very new player | 17-18 | 17-18 | 20 F | 0 |
+
+## What it shows
+
+1. **The order is right.** Careful > no holds > decent > novices, every night.
+2. **Luck barely moves the grade** (a 2-4 point spread for the same plan). Grades come from the
+   plan, which is fair. A night will need run-phase events (breakdowns, rush orders, call-ins) to
+   add swing and decisions; those are planned for screen 08.
+3. **Nothing lands in B or D yet.** We need more middle-of-the-road test plans. The two novice
+   plans were written for the old, smaller orders, so they're short everywhere and score
+   very low; a novice plan written for tonight's orders would show where a real beginner lands.
+4. **"No holds" still gets an A.** Sending cold freight as soon as it's loaded cost only about
+   2 points (9.5 pallet-hours of warm dock), and its dock waits and a crowded B101 before the
+   10 PM crew cost the whole Smooth night bucket (10). Bonus then pulled it back to an A.
+   Question: should cold landing early cost more? E.g. -1 per 2 pallet-hours instead of per 5.
+5. **The Smooth night bucket fills up fast.** Three or four majors use up all 10 points; after
+   that, more problems cost nothing. Both the decent and no-holds plans hit zero there. Options:
+   make majors -2 instead of -3, or make the bucket 15 points.
+6. **The careful plan maxes out at 100 every night** with about 4 extra credit. That's fine for
+   a near-perfect plan, and extra credit is what separates the best players (option B working as
+   intended). The cost par is still the rough stand-in; the real Pops' plan may be tighter.
+
+## Suggested next steps
+- Write two more personas for tonight's orders: a real beginner and a "B" player.
+- Decide items 4 and 5 above (warm dock weight, Smooth night bucket).
+- Build the real cost goal (Pops' plan) to replace the stand-in par.

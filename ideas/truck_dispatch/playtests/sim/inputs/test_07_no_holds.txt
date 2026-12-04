@@ -1,0 +1,38 @@
+# Test 7: the "keep them moving" player (Claude, 2026-12-04).
+# The careful plan with every ARRIVE time removed: trucks leave as soon as they're
+# loaded. Less idle time and overtime, but cold lands early and trucks wait at stores.
+# Tests whether the grading rewards or punishes that trade-off.
+
+C102: CALL
+
+D16 Dottie start 7:30P
+  R1 T01 TR01 dry                          B101 D24
+  R2 T01 TR01 dry                          B101 D21
+  R3 T01 TR09 FROZEN                       B101 F8 / B105 F8 / C102 F3
+  R4 T01 TR09 COOL                         B101 C16
+D11 Earl start 7:25P
+  R1 T02 TR02 dry                          A103 D24
+  R2 T02 TR02 dry                          A103 D18
+  R3 T02 TR08 COOL                         A103 C19
+  R4 T02 TR08 COOL                         B105 C16
+D13 Vernon start 7:10P
+  R1 T03 TR03 dry                          A107 D24
+  R2 T03 TR11 multi                        A107 F10 C2 / A103 F10
+  R3 T03 TR03 dry                          C102 D13
+D12 Ray start 7:45P
+  R1 T04 TR04 dry                          A109 D13 / A107 D11
+  R2 T04 TR12 multi                        A109 D13 C6 F3
+D17 Walt start 7:05P
+  R1 T05 TR05 dry                          B105 D24
+  R2 T05 TR05 dry                          B105 D19
+  R3 T05 TR07 COOL                         A107 C24
+  R4 T05 TR07 COOL                         C102 D11 C8
+D15 Gus start 7:10P
+  R1 T06 TR06 dry                          C106 D24
+  R2 T06 TR06 dry                          C110 D24
+  R3 T06 TR10 multi                        C110 F3 C8 / C106 F3 C8
+D18 Hank start 11:30P
+  R1 T07 TR02 dry                          D108 D24
+  R2 T07 TR11 multi                        D108 F3 C8
+  R3 T07 TR12 multi                        D104 D9 C8 F5
+  R4 T07 TR04 dry                          D104 D13

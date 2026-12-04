@@ -1,0 +1,39 @@
+# Test 6: a decent player who's sloppy in spots (Claude, 2026-12-04).
+# Same night as the careful plan, with five realistic slips: two cold runs not held
+# until midnight, one trailer grabbed that another driver needs, one store's cooler
+# pallets left off, and no arrive time on the day-only store.
+# Expected: somewhere in the B-C range.
+
+C102: CALL
+
+D16 Dottie start 7:30P
+  R1 T01 TR01 dry                          B101 D24
+  R2 T01 TR01 dry          ARRIVE 10:05P   B101 D21
+  R3 T01 TR09 FROZEN       ARRIVE 12:00A   B101 F8 / B105 F8 / C102 F3
+  R4 T01 TR07 COOL                         B101 C16        # grabbed Walt's trailer
+D11 Earl start 7:25P
+  R1 T02 TR02 dry                          A103 D24
+  R2 T02 TR02 dry          ARRIVE 10:05P   A103 D18
+  R3 T02 TR08 COOL                         A103 C19        # forgot to hold the cold
+  R4 T02 TR08 COOL                         B105 C16
+D13 Vernon start 7:10P
+  R1 T03 TR03 dry                          A107 D24
+  R2 T03 TR11 multi                        A107 F10 C2 / A103 F10   # forgot to hold the cold
+  R3 T03 TR03 dry                          C102 D13
+D12 Ray start 7:45P
+  R1 T04 TR04 dry                          A109 D13 / A107 D11
+  R2 T04 TR12 multi        ARRIVE 12:45A   A109 D13 F3     # left A109's cooler off
+D17 Walt start 7:05P
+  R1 T05 TR05 dry                          B105 D24
+  R2 T05 TR05 dry                          B105 D19
+  R3 T05 TR07 COOL         ARRIVE 1:40A    A107 C24
+  R4 T05 TR07 COOL                         C102 D11 C8
+D15 Gus start 7:10P
+  R1 T06 TR06 dry                          C106 D24
+  R2 T06 TR06 dry                          C110 D24
+  R3 T06 TR10 multi                        C110 F3 C8 / C106 F3 C8
+D18 Hank start 11:30P
+  R1 T07 TR02 dry                          D108 D24
+  R2 T07 TR11 multi                        D108 F3 C8
+  R3 T07 TR12 multi                        D104 D9 C8 F5   # no arrive time for the day store
+  R4 T07 TR04 dry                          D104 D13
