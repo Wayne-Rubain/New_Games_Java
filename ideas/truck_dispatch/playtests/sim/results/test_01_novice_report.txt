@@ -144,6 +144,7 @@ D18 Hank start 7P
 | Late deliveries                1                                     |
 | Load mistakes                  9                                     |
 | Extra freight refused          0                                     |
+| Overtime an idle driver could cover 0                                |
 | Double booking                 3                                     |
 | Dock waits                     1                                     |
 | Door waits                     0                                     |
@@ -158,6 +159,7 @@ D18 Hank start 7P
 | Idle on the clock (all)        40:23                                 |
 | Overtime (hours past 8)        11:31                                 |
 | Paid driver hours (OT x1.5)    73:16                                 |
+| OT an idle driver could cover  0:00 on the plan (none)               |
 |----------------------------------------------------------------------|
 | NIGHT LOAD (target: work = 90% to 120% of the drivers' 8 hours)      |
 | Drivers on the roster          7  x 8:00 = 56:00                     |

@@ -103,6 +103,7 @@ D11 Earl start 10:30P
 | Late deliveries                0                                     |
 | Load mistakes                  0                                     |
 | Extra freight refused          1                                     |
+| Overtime an idle driver could cover 0                                |
 | Double booking                 0                                     |
 | Dock waits                     0                                     |
 | Door waits                     0                                     |
@@ -117,6 +118,7 @@ D11 Earl start 10:30P
 | Idle on the clock (all)        46:10                                 |
 | Overtime (hours past 8)        0:00                                  |
 | Paid driver hours (OT x1.5)    56:00                                 |
+| OT an idle driver could cover  0:00 on the plan (none)               |
 |----------------------------------------------------------------------|
 | NIGHT LOAD (target: work = 90% to 120% of the drivers' 8 hours)      |
 | Drivers on the roster          7  x 8:00 = 56:00                     |

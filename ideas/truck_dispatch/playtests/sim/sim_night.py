@@ -290,6 +290,7 @@ def simulate(plan_path, seed, flat):
     dock_trace = defaultdict(list)
     departures = []   # (time, driver, run, stores)
     dstate = {}
+    run_spans = defaultdict(list)   # driver -> (start of work, back, run label)
     for nbr in dorder:
         d = drivers[nbr]
         if "name" not in d or nbr in night["called_in"]:
@@ -328,6 +329,7 @@ def simulate(plan_path, seed, flat):
             heapq.heappush(heap, (st["t"], st["i"], nbr))
             continue
         who = f"{nbr} {d['name']}"
+        trace_mark = len(trace[nbr])
         tag = f"{who} {run['label']}"
         t = st["t"]
         wh_first = run["wh"][0]
@@ -525,6 +527,8 @@ def simulate(plan_path, seed, flat):
         tractor_free[run["tractor"]] = (t, who)
         trailer_free[tr] = (t, who)
         trailer_where[tr] = home
+        work = [a for a, b, ch in trace[nbr][trace_mark:] if ch in "-#U"]
+        run_spans[nbr].append((min(work) if work else t, t, run["label"]))
         st["t"] = t
         st["last"] = t
         heapq.heappush(heap, (t, st["i"], nbr))
@@ -567,6 +571,42 @@ def simulate(plan_path, seed, flat):
         if on > R["max_on_duty_minutes"]:
             flags["Driver hours"].append(f"{nbr} {d['name']}: {dur(on)} on duty (limit 15:00)")
 
+    # ---- overtime that an idle driver could have covered
+    stm = R["straight_time_minutes"]
+    worked = {}
+    window8 = {}
+    busy_iv = {}
+    for nbr in dstate:
+        segs = [(a, b) for a, b, ch in trace[nbr] if ch in "-#U"]
+        busy_iv[nbr] = segs
+        worked[nbr] = sum(b - a for a, b in segs)
+        window8[nbr] = (drivers[nbr]["start"], drivers[nbr]["start"] + stm)
+    cover = []   # (minutes of OT, OT driver, run, who could have covered)
+    for nbr in dstate:
+        on_start = drivers[nbr]["start"]
+        ot_from = on_start + stm
+        for a, b, label in run_spans[nbr]:
+            ot_part = max(0, b - max(a, ot_from))
+            if ot_part <= 0:
+                continue
+            dlen = b - a
+            helpers = []
+            for x in dstate:
+                if x == nbr:
+                    continue
+                w0, w1 = window8[x]
+                free = all(e <= a or s_ >= b for s_, e in busy_iv[x])
+                if a >= w0 and b <= w1 and free and worked[x] + dlen <= stm:
+                    helpers.append(f"{x} {drivers[x]['name']}")
+            helpers += [f"{x} {DRIVERS[x]['name']} (no runs)" for x in unused]
+            if helpers:
+                cover.append((ot_part, f"{nbr} {drivers[nbr]['name']}", label, helpers[0]))
+    cover_total = sum(c[0] for c in cover)
+    for m, who_, label, helper in cover:
+        flags["Overtime an idle driver could cover"].append(
+            f"{who_} {label} ({dur(m)} of overtime): {helper} was idle "
+            f"inside his 8 hours and could have run it")
+
     for n_ in unused:   # fixed roster: unused drivers are still paid their 8 hours
         dtable.append((n_, DRIVERS[n_]["name"], None, None, 0, 0, 0, R["straight_time_minutes"]))
 
@@ -574,7 +614,8 @@ def simulate(plan_path, seed, flat):
             "flags": flags, "orders": orders, "delivered": delivered, "rejected": rejected,
             "dtable": dtable, "trace": trace, "door_trace": door_trace, "dock_trace": dock_trace,
             "drivers": drivers, "dorder": dorder, "c102": c102, "seed": seed, "flat": flat,
-            "warm_total": warm_total, "work_est": estimate_work(orders, R), "refused": refused}
+            "warm_total": warm_total, "work_est": estimate_work(orders, R), "refused": refused,
+            "cover_total": cover_total}
 
 
 def estimate_work(orders, R):
@@ -795,7 +836,7 @@ def report(res, plan_name, plan_text):
 
     # scorecard
     f = res["flags"]
-    cats = ["Late deliveries", "Load mistakes", "Extra freight refused", "Double booking", "Dock waits", "Door waits",
+    cats = ["Late deliveries", "Load mistakes", "Extra freight refused", "Overtime an idle driver could cover", "Double booking", "Dock waits", "Door waits",
             "Early arrivals", "Warm dock (cold too early)", "Store over receiving room",
             "Driver hours", "Idle over allowance", "C102 handling", "Missed leave times"]
     sc = ["SCORECARD", "-"]
@@ -806,6 +847,14 @@ def report(res, plan_name, plan_text):
     sc.append(f"{'Idle on the clock (all)':<30} {dur(tot_idle)}")
     sc.append(f"{'Overtime (hours past 8)':<30} {dur(tot_ot)}")
     sc.append(f"{'Paid driver hours (OT x1.5)':<30} {dur(tot_paid)}")
+    slight = night["rules"]["coverable_ot_slight_minutes"]
+    plan_cov = res.get("plan_cover_total", res["cover_total"])
+    verdict = ("none" if plan_cov == 0 else
+               f"slight, no problem (under {dur(slight)})" if plan_cov < slight else "DOCKED: your plan")
+    sc.append(f"{'OT an idle driver could cover':<30} {dur(plan_cov)} on the plan ({verdict})")
+    extra = res["cover_total"] - plan_cov
+    if extra > 0:
+        sc.append(f"{'':<30} +{dur(extra)} more tonight from delays (not your fault)")
     n = len(res["dtable"])
     guar = n * stm
     est = res["work_est"]
@@ -862,7 +911,7 @@ def pops(res, shortc):
 
 
 PLANNER_CATS = ["Double booking", "Tight", "Late deliveries", "Warm dock (cold too early)",
-                "Dock waits", "Missed leave times", "Driver hours"]
+                "Dock waits", "Missed leave times", "Driver hours", "Overtime an idle driver could cover"]
 
 
 def main():
@@ -874,6 +923,7 @@ def main():
     res = simulate(a.plan, a.seed, a.flat)
     avg = simulate(a.plan, 1, True)
     res["planner"] = [f"[{c}] {t}" for c in PLANNER_CATS for t in avg["flags"].get(c, [])]
+    res["plan_cover_total"] = avg["cover_total"]
     with open(a.plan, encoding="utf-8") as fh:
         text = fh.readlines()
     name = os.path.splitext(os.path.basename(a.plan))[0]

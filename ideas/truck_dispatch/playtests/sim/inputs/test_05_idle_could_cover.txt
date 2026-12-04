@@ -1,0 +1,15 @@
+# Test 5: overtime an idle driver could have covered (Claude, 2026-12-04).
+# A short plan, not a full night. Dottie is loaded up and runs into overtime
+# while Hank, who started at 11 PM, sits idle with most of his 8 hours unused.
+# Wayne's rule: that's the player's fault if it shows on the plan; slight is OK,
+# a big miss gets docked.
+
+C102: CALL
+
+D16 Dottie start 7:00P
+  R1 T01 TR01 dry                        A109 D24
+  R2 T01 TR02 dry                        C110 D24
+  R3 T01 TR03 dry                        A103 D24
+  R4 T01 TR04 dry                        B105 D24
+D18 Hank start 11:00P
+  R1 T07 TR05 dry                        B101 D24

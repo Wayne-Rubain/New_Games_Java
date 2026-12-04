@@ -1,0 +1,179 @@
++----------------------------------------------------------------------+
+| SHIFT REPORT     Monday, Night 1     (novice)                        |
+| Plan: test_05_idle_could_cover.txt                                   |
+| Times: normal ups and downs, seed 1                                  |
++----------------------------------------------------------------------+
+
+YOUR PLAN (as typed)
+------------------------------------------------------------------------
+# Test 5: overtime an idle driver could have covered (Claude, 2026-12-04).
+# A short plan, not a full night. Dottie is loaded up and runs into overtime
+# while Hank, who started at 11 PM, sits idle with most of his 8 hours unused.
+# Wayne's rule: that's the player's fault if it shows on the plan; slight is OK,
+# a big miss gets docked.
+
+C102: CALL
+
+D16 Dottie start 7:00P
+  R1 T01 TR01 dry                        A109 D24
+  R2 T01 TR02 dry                        C110 D24
+  R3 T01 TR03 dry                        A103 D24
+  R4 T01 TR04 dry                        B105 D24
+D18 Hank start 11:00P
+  R1 T07 TR05 dry                        B101 D24
+------------------------------------------------------------------------
+
++----------------------------------------------------------------------+
+| PLAN CHECKS (found before the night started)                         |
+|----------------------------------------------------------------------|
+| [INFO] D11 Earl H. has no runs tonight; still paid 8 hours (roster   |
+|     is fixed, every driver is guaranteed 8)                          |
+| [INFO] D12 Ray D. has no runs tonight; still paid 8 hours (roster    |
+|     is fixed, every driver is guaranteed 8)                          |
+| [INFO] D13 Vernon P. has no runs tonight; still paid 8 hours         |
+|     (roster is fixed, every driver is guaranteed 8)                  |
+| [INFO] D15 Gus N. has no runs tonight; still paid 8 hours (roster    |
+|     is fixed, every driver is guaranteed 8)                          |
+| [INFO] D17 Walt B. has no runs tonight; still paid 8 hours (roster   |
+|     is fixed, every driver is guaranteed 8)                          |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| PLANNER WARNINGS (what the planning screen shows, on average times)  |
+|----------------------------------------------------------------------|
+| [Overtime an idle driver could cover] D16 Dottie S. R4 (1:51 of      |
+|     overtime): D18 Hank R. was idle inside his 8 hours and could     |
+|     have run it                                                      |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| DELIVERIES BY STORE (pallets D/C/F)                                  |
+|----------------------------------------------------------------------|
+| Store  Ordered    Delivered  Left behind  Status                     |
+|----------------------------------------------------------------------|
+| A103   42/19/10   24/ 0/ 0       -        SHORT D18 C19 F10          |
+| A107   35/26/10    0/ 0/ 0       -        NOTHING DELIVERED          |
+| A109   26/ 6/ 3   24/ 0/ 0       -        SHORT D2 C6 F3             |
+| B101   45/16/ 8   24/ 0/ 0       -        SHORT D21 C16 F8           |
+| B105   43/16/ 8   24/ 0/ 0       -        SHORT D19 C16 F8           |
+| C102   24/ 8/ 3    0/ 0/ 0       -        NOTHING DELIVERED          |
+| C106   24/ 8/ 3    0/ 0/ 0       -        NOTHING DELIVERED          |
+| C110   24/ 8/ 3   24/ 0/ 0       -        SHORT C8 F3                |
+| D104   22/ 8/ 5    0/ 0/ 0       -        NOTHING DELIVERED          |
+| D108   24/ 8/ 3    0/ 0/ 0       -        NOTHING DELIVERED          |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| DRIVERS (hours:minutes)                                              |
+|----------------------------------------------------------------------|
+| Driver         Start   Done  OnDty Drive  Idle    OT  Paid Runs      |
+|----------------------------------------------------------------------|
+| D16 Dottie S.   7:00P  5:23A 10:23  6:48  0:00  2:23 11:34  4        |
+| D18 Hank R.    11:00P 12:32A  1:32  0:31  6:28  0:00  8:00  1        |
+| D11 Earl H.         -      -  0:00  0:00  8:00  0:00  8:00  0        |
+| D12 Ray D.          -      -  0:00  0:00  8:00  0:00  8:00  0        |
+| D13 Vernon P.       -      -  0:00  0:00  8:00  0:00  8:00  0        |
+| D15 Gus N.          -      -  0:00  0:00  8:00  0:00  8:00  0        |
+| D17 Walt B.         -      -  0:00  0:00  8:00  0:00  8:00  0        |
+|----------------------------------------------------------------------|
+| Paid = at least 8 hours (guarantee) + overtime past 8 at 1.5x.       |
+| Idle counts against you only for drivers on overtime (allowance      |
+|     1:00, PT).                                                       |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| NIGHT TIMELINE (15 min per mark)                                     |
+|----------------------------------------------------------------------|
+|            6P  7P  8P  9P 10P 11P 12A  1A  2A  3A  4A  5A  6A  7A    |
+|           |   |   |   |   |   |   |   |   |   |   |   |   |   |      |
+| D16 Dotti ....#----UUUU----##----UUUU----#-UUU-#--UUU---..........   |
+| D18 Hank  ....................#UUUUU-.............................   |
+| GW1 door  ..####..................................................   |
+| GW2 door  ..##....................................................   |
+| GW3 door  ..##....................................................   |
+| GW4 door  ..##....................................................   |
+| A103 dock .................................UUU....................   |
+| A109 dock .........UUUU...........................................   |
+| B101 dock .....................UUUUU..............................   |
+| B105 dock ........................................UUU.............   |
+| C110 dock .......................UUUU.............................   |
+|----------------------------------------------------------------------|
+| # load/hook  - driving  U unloading  w waiting  h holding (planned)  |
+| . idle/off                                                           |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| SCORECARD                                                            |
+|----------------------------------------------------------------------|
+| Stores short or missed         10                                    |
+| Late deliveries                0                                     |
+| Load mistakes                  0                                     |
+| Extra freight refused          0                                     |
+| Overtime an idle driver could cover 2                                |
+| Double booking                 0                                     |
+| Dock waits                     0                                     |
+| Door waits                     0                                     |
+| Early arrivals                 0                                     |
+| Warm dock (cold too early)     0                                     |
+| Store over receiving room      0                                     |
+| Driver hours                   0                                     |
+| Idle over allowance            0                                     |
+| C102 handling                  0                                     |
+| Missed leave times             0                                     |
+| Warm dock pallet-hours         0.0                                   |
+| Idle on the clock (all)        46:28                                 |
+| Overtime (hours past 8)        2:23                                  |
+| Paid driver hours (OT x1.5)    59:34                                 |
+| OT an idle driver could cover  1:51 on the plan (DOCKED: your plan)  |
+|                                +0:32 more tonight from delays (not   |
+|     your fault)                                                      |
+|----------------------------------------------------------------------|
+| NIGHT LOAD (target: work = 90% to 120% of the drivers' 8 hours)      |
+| Drivers on the roster          7  x 8:00 = 56:00                     |
+| Work the orders need (est.)    51:38  = 92% of 8-hour time           |
+| Work your plan used            11:55  = 21% of 8-hour time           |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
+| OVERTIME AN IDLE DRIVER COULD COVER                                  |
+|----------------------------------------------------------------------|
+| D16 Dottie S. R3 (0:18 of overtime): D18 Hank R. was idle inside     |
+|     his 8 hours and could have run it                                |
+| D16 Dottie S. R4 (2:05 of overtime): D18 Hank R. was idle inside     |
+|     his 8 hours and could have run it                                |
++----------------------------------------------------------------------+
+
+NIGHT LOG
+------------------------------------------------------------------------
+  7:00P  D16 Dottie S. signs in
+  7:00P  D16 Dottie S. R1: TR01 preloaded at GW door 1; hooks up with T01
+  7:10P  D16 Dottie S. R1 leaves GW with TR01 (dry van) for A109
+  7:30P  C102 Mill Road's order comes in (you called): D24 C8 F3
+  8:16P  D16 Dottie S. R1 unloading at A109 Valley Junction: D24 C0 F0 (0:51)
+ 10:24P  D16 Dottie S. R1 back at GW
+ 10:24P  D16 Dottie S. R2: TR02 preloaded at GW door 2; hooks up with T01
+ 10:34P  D16 Dottie S. R2 leaves GW with TR02 (dry van) for C110
+ 11:00P  C102's freight is picked (late orders are picked last); ready to load
+ 11:00P  D18 Hank R. signs in
+ 11:00P  D18 Hank R. R1: TR05 preloaded at GW door 3; hooks up with T07
+ 11:10P  D18 Hank R. R1 leaves GW with TR05 (dry van) for B101
+ 11:27P  D18 Hank R. R1 unloading at B101 Elm Street: D24 C0 F0 (0:51)
+ 11:47P  D16 Dottie S. R2 unloading at C110 Summit: D24 C0 F0 (0:46)
+ 12:32A  D18 Hank R. R1 back at GW, done for the night
+  1:50A  D16 Dottie S. R2 back at GW
+  1:50A  D16 Dottie S. R3: TR03 preloaded at GW door 4; hooks up with T01
+  2:00A  D16 Dottie S. R3 leaves GW with TR03 (dry van) for A103
+  2:17A  D16 Dottie S. R3 unloading at A103 Harbor Plaza: D24 C0 F0 (0:41)
+  3:18A  D16 Dottie S. R3 back at GW
+  3:18A  D16 Dottie S. R4: TR04 preloaded at GW door 1; hooks up with T01
+  3:28A  D16 Dottie S. R4 leaves GW with TR04 (dry van) for B105
+  4:09A  D16 Dottie S. R4 unloading at B105 Riverside: D24 C0 F0 (0:36)
+  5:23A  D16 Dottie S. R4 back at GW, done for the night
+------------------------------------------------------------------------
+
++----------------------------------------------------------------------+
+| POPS SAYS                                                            |
+|----------------------------------------------------------------------|
+| 10 store(s) came up short tonight. Tick 'em off the order sheet      |
+|     before you hit Start.                                            |
++----------------------------------------------------------------------+

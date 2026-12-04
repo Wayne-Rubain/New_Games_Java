@@ -105,7 +105,8 @@
     "cold_grace_minutes": 15,
     "idle_allowance_minutes": 60,
     "trailer_slack_minutes": 30,
-    "tight_minutes": 15
+    "tight_minutes": 15,
+    "coverable_ot_slight_minutes": 30
   },
   "orders_note": "Scaled x1.6 on 2026-12-04 so the night's work is about 90-100% of 7 drivers x 8 hours (Wayne: 90-120% target)."
 }

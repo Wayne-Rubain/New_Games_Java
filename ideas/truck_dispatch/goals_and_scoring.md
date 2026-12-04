@@ -173,3 +173,39 @@ Open questions:
 - [decided] Small problems (a short dock wait, a few minutes over the idle allowance, a truck
   leaving a little late) are always shown to the player. Whether each one hurts the score is
   decided later; some may fall below the bar (too small to count).
+
+## Idle drivers who could have covered overtime (Wayne, 2026-12-04)
+- [decided] Special case: drivers sitting idle (inside their paid 8 hours) who could have covered
+  runs that put other drivers into overtime.
+- [decided] It has to be studied to make sure it was the player's fault. Slight overtime is no
+  problem; a big mistake by the player gets docked.
+- [idea] (Claude, how the simulator does it now) Fault is judged on the plan, using average
+  times (what the player could see while planning). Extra overtime that only shows up from the
+  night's delays is not the player's fault. A run counts as coverable when another driver was
+  idle for that whole run, it fits inside his 8 hours, and he'd still be under 8 worked hours.
+  Slight = under 30 minutes for the night (playtest number). Tested in test_05_idle_could_cover.
+- [maybe] (Claude) Not covered yet: a run that could have been MOVED to an earlier or later time
+  for the idle driver (store windows and cold rules permitting). Harder to judge fairly; to study.
+
+## Scoring chart, level 1 (Claude draft from the decisions so far, 2026-12-04)
+| # | What we score | How it's measured | Status |
+|---|---|---|---|
+| 1 | Stores short or missed | Pallets ordered vs delivered, by zone | Scored |
+| 2 | Late deliveries | Unload starts after the window closes, or runs past 7 AM | Scored |
+| 3 | Load mistakes | Wrong trailer for the freight; too many pallets | Scored |
+| 4 | Extra freight refused | Our extra beyond the store's room | Scored |
+| 5 | Mill Road (late order) | Never called = your fault; called = store's fault | Scored |
+| 6 | Hours vs target | Work vs drivers' 8-hr time (target 90-120%) | Scored |
+| 7 | Overtime | Hours past 8, paid at 1.5x | Scored |
+| 8 | Idle on overtime | Idle over the allowance, only for drivers in overtime | Scored |
+| 9 | OT an idle driver could cover | On the plan; slight OK, big = docked | Scored |
+| 10 | Warm dock | Pallet-hours of cold landing early, beyond store room | Scored |
+| 11 | Driver hour limits | Over 10 hrs driving or 15 on duty | Scored (likely a write-up) |
+| 12 | Dock waits | Truck waiting at a one-dock store | Shown, bar TBD |
+| 13 | Door waits | Truck waiting for a loading door | Shown, bar TBD |
+| 14 | Early arrivals | Waiting 15+ min for a window to open | Shown, bar TBD |
+| 15 | Over receiving room | Too many pallets before the 10 PM crew | Shown, bar TBD |
+| 16 | Missed leave times | Left 15+ min after the planned time | Shown, bar TBD |
+| 17 | Double booking | Tractor or trailer still out when needed | Shown, bar TBD |
+| 18 | TIGHT runs | Within 15 min of a deadline or trailer return | Warning only |
+- Still to decide: the bar for items 12-17, the weights, and how the grade is shown.
