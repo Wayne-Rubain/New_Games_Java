@@ -239,8 +239,14 @@ Open questions:
   free then -1 per 2% over.
 - [maybe] Shown as score + letter (A 90+, B 80s, C 70s, D 60s, F under 60) + Pops' comment.
 - [decided] The cost goal (target) is calculated from the night: store orders, number of
-  drivers, etc. (Wayne 2026-12-04). How exactly: to work out. The simulator's stand-in for now:
-  8 hrs x roster + overtime (1.5x) for 120% of the estimated work.
+  drivers, etc. (Wayne 2026-12-04). The simulator's stand-in for now: 8 hrs x roster + overtime
+  (1.5x) for 120% of the estimated work.
+- [decided] How the cost goal is built (Claude suggestion, Wayne approved 2026-12-04):
+  1. The work: each store's loads, drive out and back, unload time.
+  2. The 8 guaranteed hours for every driver on the roster.
+  3. The fixed limits: loading doors, trailer types, cold landing after midnight.
+  4. The unavoidable overtime: whatever the work and those limits force past the 8 hours.
+  The result is "Pops' plan", the target the player is graded against.
 - [maybe] Weekly review = average of the 6 nights; good review = B or better; under C = warning.
   TO DISCUSS (Wayne 2026-12-04): whether the worst night counts double, and whether a good review
   is B or tougher.
