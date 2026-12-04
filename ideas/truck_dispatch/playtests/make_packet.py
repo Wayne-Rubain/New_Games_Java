@@ -160,7 +160,7 @@ orders = {
 }
 SECT = {"A": "NE (N to E)", "B": "SE (E to S)", "C": "SW (S to W)", "D": "NW (W to N)"}
 ol = ["TONIGHT'S ORDERS       Monday, Night 1          6:05 PM    Week 1", "=",
-      "Store             Dist Window   DRY COOL FRZ TOTAL Recv Notes", "-"]
+      f"{'Store':<19} {'Dist':>4} {'Window':<7}  {'DRY':>4} {'COOL':>4} {'FRZ':>3} {'TOTAL':>5} {'Recv':>4} Notes", "-"]
 tot = [0, 0, 0]
 last = None
 for sid in ORDER:
@@ -181,7 +181,7 @@ for sid in ORDER:
         d, c, f_, note = o
         tot[0] += d; tot[1] += c; tot[2] += f_
         ol.append(f"{head} {d:>4} {c:>4} {f_:>3} {d + c + f_:>5} {s['receiving_capacity_pallets']:>4} {note}")
-ol += ["-", f"TOTAL (9 of 10 stores in)        {tot[0]:>4} {tot[1]:>4} {tot[2]:>3} {sum(tot):>5} pallets",
+ol += ["-", f"{'TOTAL (9 of 10 stores in)':<33} {tot[0]:>4} {tot[1]:>4} {tot[2]:>3} {sum(tot):>5} pallets",
        "Plus C102 Mill Road (see rules). About 14 trailer loads tonight."]
 sections.append(("Screen 2: Tonight's orders", [
     "Pallets by zone. Dist = drive time from the grocery warehouse (GW). "
@@ -189,16 +189,16 @@ sections.append(("Screen 2: Tonight's orders", [
     "* = special-hours store."], box(ol)))
 
 sl = ["STORE DETAILS", "=",
-      "Store             Window   Unload Cool Frz Recv Loads Notes",
-      "                           (full) room room      /nite", "-"]
+      f"{'Store':<19} {'Window':<8} {'Unload':>6} {'Cool':>4} {'Frz':>4} {'Recv':>4} {'Loads':>5} Notes",
+      f"{'':<19} {'':<8} {'(full)':>6} {'room':>4} {'room':>4} {'':>4} {'/nite':>5}", "-"]
 for sid in ORDER:
     s = stores[sid]
     name = s["name"].replace("Valley Junction", "Valley Jct")
     note = {"C102": "slow crew", "D104": "days only", "A109": "long run",
-            "C110": "no crew <10P"}.get(sid, "")
-    sl.append(f"{sid} {name:<14} {s['delivery_window']:<8} {s['unload_minutes_live']:>4}m"
+            "C110": "opens 10P"}.get(sid, "")
+    sl.append(f"{sid} {name:<14} {s['delivery_window']:<8} {s['unload_minutes_live']:>5}m"
               f" {s['cooler_pallets']:>4} {s['freezer_pallets']:>4} {s['receiving_capacity_pallets']:>4}"
-              f" {s['loads_per_night']:>4}  {note}")
+              f" {s['loads_per_night']:>5} {note}")
 sl += ["-", "Cooler/freezer room = cold pallets the store can hold if they arrive",
        "early (before midnight) with the dry load."]
 sections.append(("Store details", [], box(sl)))

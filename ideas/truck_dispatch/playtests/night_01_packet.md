@@ -109,7 +109,7 @@ Pallets by zone. Dist = drive time from the grocery warehouse (GW). Recv = how m
 +----------------------------------------------------------------------+
 | TONIGHT'S ORDERS       Monday, Night 1          6:05 PM    Week 1    |
 +----------------------------------------------------------------------+
-| Store             Dist Window   DRY COOL FRZ TOTAL Recv Notes        |
+| Store               Dist Window    DRY COOL FRZ TOTAL Recv Notes     |
 |----------------------------------------------------------------------|
 | SECTOR A  NE (N to E)                                                |
 | A103 Harbor Plaza    20m 8P-6A      26   12   6    44   32           |
@@ -129,7 +129,7 @@ Pallets by zone. Dist = drive time from the grocery warehouse (GW). Recv = how m
 | D104 Oak Hill        20m 6A-2P  *   14    5   3    22   24 DAYS      |
 | D108 Cedar Park      40m 8P-6A      15    5   2    22   26           |
 |----------------------------------------------------------------------|
-| TOTAL (9 of 10 stores in)         178   72  33   283 pallets         |
+| TOTAL (9 of 10 stores in)          178   72  33   283 pallets        |
 | Plus C102 Mill Road (see rules). About 14 trailer loads tonight.     |
 +----------------------------------------------------------------------+
 ```
@@ -140,19 +140,19 @@ Pallets by zone. Dist = drive time from the grocery warehouse (GW). Recv = how m
 +----------------------------------------------------------------------+
 | STORE DETAILS                                                        |
 +----------------------------------------------------------------------+
-| Store             Window   Unload Cool Frz Recv Loads Notes          |
-|                            (full) room room      /nite               |
+| Store               Window   Unload Cool  Frz Recv Loads Notes       |
+|                              (full) room room      /nite             |
 |----------------------------------------------------------------------|
-| A103 Harbor Plaza   8PM-6AM    45m    2    2   32    2               |
-| A107 Lakeview       8PM-6AM    55m    2    2   34    2               |
-| A109 Valley Jct     8PM-6AM    55m    2    1   30    1  long run     |
-| B101 Elm Street     8PM-6AM    45m    2    1   30    2               |
-| B105 Riverside      8PM-6AM    50m    2    1   30    2               |
-| C102 Mill Road      8PM-6AM    75m    2    1   28    1  slow crew    |
-| C106 Pine Crossing  8PM-6AM    50m    2    1   28    1               |
-| C110 Summit         10PM-6AM   55m    1    1   26    1  no crew <10P |
-| D104 Oak Hill       6AM-2PM    50m    1    1   24    1  days only    |
-| D108 Cedar Park     8PM-6AM    50m    1    1   26    1               |
+| A103 Harbor Plaza   8PM-6AM     45m    2    2   32     2             |
+| A107 Lakeview       8PM-6AM     55m    2    2   34     2             |
+| A109 Valley Jct     8PM-6AM     55m    2    1   30     1 long run    |
+| B101 Elm Street     8PM-6AM     45m    2    1   30     2             |
+| B105 Riverside      8PM-6AM     50m    2    1   30     2             |
+| C102 Mill Road      8PM-6AM     75m    2    1   28     1 slow crew   |
+| C106 Pine Crossing  8PM-6AM     50m    2    1   28     1             |
+| C110 Summit         10PM-6AM    55m    1    1   26     1 opens 10P   |
+| D104 Oak Hill       6AM-2PM     50m    1    1   24     1 days only   |
+| D108 Cedar Park     8PM-6AM     50m    1    1   26     1             |
 |----------------------------------------------------------------------|
 | Cooler/freezer room = cold pallets the store can hold if they arrive |
 | early (before midnight) with the dry load.                           |
