@@ -178,14 +178,14 @@ D18 Hank start 11:30P
 | Stores served     40     40   -                                      |
 | Cost              25     21   paid hours 10% over par (64:56); 1     |
 |     driver(s) idle on overtime                                       |
-| Freight care      15     14   warm dock 9 pallet-hours               |
-| Smooth night      10      0   1 minor, 3 major                       |
-| Rules             10     10   -                                      |
+| Freight care      15     11   warm dock 9 pallet-hours               |
+| Smooth night      15      5   1 minor, 3 major                       |
+| Rules              5      5   -                                      |
 |----------------------------------------------------------------------|
-| Score                 85                                             |
+| Score                 82                                             |
 | Bonus                 +7   clean sweep +3, late order handled +2,    |
 |     trained a newer driver on a far run +2                           |
-| Night grade           92   A                                         |
+| Night grade           89   B                                         |
 | Extra credit           0   (career report / best nights)             |
 +----------------------------------------------------------------------+
 

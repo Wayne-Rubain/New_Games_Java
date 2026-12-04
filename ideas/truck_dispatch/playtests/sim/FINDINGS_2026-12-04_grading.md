@@ -45,3 +45,13 @@ The grade weights are still the draft; nothing here is decided.
 - Write two more personas for tonight's orders: a real beginner and a "B" player.
 - Decide items 4 and 5 above (warm dock weight, Smooth night bucket).
 - Build the real cost goal (Pops' plan) to replace the stand-in par.
+
+## Update (Wayne, 2026-12-04): warm dock -1 per 2 pallet-hours; Smooth night 15 points
+(Rules lowered to 5 to keep 100; Wayne to confirm.) Re-run, 20 nights each:
+
+| Plan | Before bonus | Night grade | Letters |
+|---|---|---|---|
+| Careful | 94-96 | 100 | A |
+| No holds | 77-83 | 84-90 | B, sometimes A |
+| Decent, sloppy in spots | 64-69 | 66-71 | C or D |
+| Novices | 11-15 | 11-15 | F |

@@ -263,3 +263,11 @@ Open questions:
   completely.
 - [decided] The night grade is capped at 100; bonus above that is kept as EXTRA CREDIT toward the
   career report and best-night records (option B: better game play).
+
+## Grade weight changes after the grading test runs (Wayne, 2026-12-04)
+- [decided] Cold landing early costs more: -1 per 2 pallet-hours (was per 5).
+- [decided] Smooth night bucket raised to 15 points.
+- [maybe] (Claude, to keep the total at 100) Rules bucket lowered from 10 to 5; a driver over his
+  hours still gets the automatic write-up, which bonus can't cancel. Wayne to confirm.
+- Buckets now: Stores served 40, Cost 25, Freight care 15, Smooth night 15, Rules 5.
+- Re-run (20 nights each): careful 100 A; no holds 84-90 A/B; decent 66-71 C/D; novices F.

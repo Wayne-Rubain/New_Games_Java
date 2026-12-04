@@ -142,15 +142,15 @@
       "Stores served": 40,
       "Cost": 25,
       "Freight care": 15,
-      "Smooth night": 10,
-      "Rules": 10
+      "Smooth night": 15,
+      "Rules": 5
     },
     "short_store": 4,
     "missed_store": 10,
     "late_delivery": 5,
     "c102_never_called": 5,
     "load_mistake": 3,
-    "warm_pallet_hours_per_point": 5,
+    "warm_pallet_hours_per_point": 2,
     "refused": 1,
     "bar_minor": 1,
     "bar_major": 3,

@@ -171,8 +171,8 @@ D18 Hank start 11:30P
 | Cost              25     22   paid hours 7% over par (64:56); 2      |
 |     driver(s) idle on overtime                                       |
 | Freight care      15     15   -                                      |
-| Smooth night      10     10   -                                      |
-| Rules             10     10   -                                      |
+| Smooth night      15     15   -                                      |
+| Rules              5      5   -                                      |
 |----------------------------------------------------------------------|
 | Score                 97                                             |
 | Bonus                 +9   clean sweep +3, late order handled +2,    |

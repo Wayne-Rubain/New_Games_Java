@@ -143,8 +143,8 @@ D18 Hank start 11:00P
 | Cost              25     18   1:51 overtime an idle driver could     |
 |     cover                                                            |
 | Freight care      15     15   -                                      |
-| Smooth night      10     10   -                                      |
-| Rules             10     10   -                                      |
+| Smooth night      15     15   -                                      |
+| Rules              5      5   -                                      |
 |----------------------------------------------------------------------|
 | Score                 53                                             |
 | Bonus                 +6   beat par on paid hours +4, all cold       |

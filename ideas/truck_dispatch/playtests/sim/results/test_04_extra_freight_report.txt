@@ -134,8 +134,8 @@ D11 Earl start 10:30P
 | Stores served     40      0   1 store(s) short; 8 store(s) missed    |
 | Cost              25     25   -                                      |
 | Freight care      15     14   1 extra-freight refusal(s)             |
-| Smooth night      10     10   -                                      |
-| Rules             10     10   -                                      |
+| Smooth night      15     15   -                                      |
+| Rules              5      5   -                                      |
 |----------------------------------------------------------------------|
 | Score                 59                                             |
 | Bonus                 +7   beat par on paid hours +5, all cold       |
