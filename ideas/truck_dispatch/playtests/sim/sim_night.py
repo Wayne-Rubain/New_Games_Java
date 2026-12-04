@@ -529,7 +529,9 @@ def simulate(plan_path, seed, flat):
         st, d = dstate[nbr], drivers[nbr]
         on = st["last"] - d["start"] if d["runs"] else 0
         busy = sum(b - a for a, b, ch in trace[nbr] if ch in "-#U")
-        idle = max(0, on - busy)
+        # 8-hour guarantee (Wayne 12/4): a driver who reports is paid at least 8 hours and stays
+        # on the clock, so unworked guarantee time is idle too
+        idle = max(0, max(on, R["straight_time_minutes"]) - busy)
         dtable.append((nbr, d["name"], d["start"], st["last"], on, st["drive"], len(d["runs"]), idle))
         if idle > R["idle_allowance_minutes"]:
             flags["Idle over allowance"].append(
@@ -706,15 +708,19 @@ def report(res, plan_name, plan_text):
 
     # drivers
     dl = ["DRIVERS (hours:minutes)", "-",
-          "Driver          Start    Done  OnDuty Driving  Idle  OT>8h Runs", "-"]
-    tot_ot = tot_idle = 0
+          "Driver         Start   Done  OnDty Drive  Idle    OT  Paid Runs", "-"]
+    tot_ot = tot_idle = tot_paid = 0
+    stm = night["rules"]["straight_time_minutes"]
     for nbr, name, s, e, on, drv, nr, idle in res["dtable"]:
-        ot = max(0, on - night["rules"]["straight_time_minutes"])
+        ot = max(0, on - stm)
+        paid = max(on, stm) + 0.5 * ot   # 8-hour guarantee, overtime at 1.5x
         tot_ot += ot
         tot_idle += idle
-        dl.append(f"{nbr} {name:<11} {fmt(s):>7} {fmt(e) if nr else '-':>7} {dur(on):>6}  {dur(drv):>6} "
-                  f"{dur(idle):>5}  {dur(ot):>5}  {nr}")
-    dl += ["-", f"Idle allowance: {dur(night['rules']['idle_allowance_minutes'])} per driver (PT)"]
+        tot_paid += paid
+        dl.append(f"{nbr} {name:<10}{fmt(s):>7}{fmt(e) if nr else '-':>7} {dur(on):>5} {dur(drv):>5} "
+                  f"{dur(idle):>5} {dur(ot):>5} {dur(paid):>5}  {nr}")
+    dl += ["-", "Paid = at least 8 hours (guarantee) + overtime past 8 at 1.5x.",
+           f"Idle allowance: {dur(night['rules']['idle_allowance_minutes'])} per driver (PT)."]
     L.append(box(dl))
     L.append("")
 
@@ -746,6 +752,7 @@ def report(res, plan_name, plan_text):
     sc.append(f"{'Warm dock pallet-hours':<30} {res['warm_total']:.1f}")
     sc.append(f"{'Idle on the clock (all)':<30} {dur(tot_idle)}")
     sc.append(f"{'Overtime (hours past 8)':<30} {dur(tot_ot)}")
+    sc.append(f"{'Paid driver hours (OT x1.5)':<30} {dur(tot_paid)}")
     L.append(box(sc))
     L.append("")
     for c in cats + ["Tight"]:

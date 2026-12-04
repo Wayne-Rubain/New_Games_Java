@@ -1,5 +1,9 @@
 # Research: how Safeway and Giant handled driver hours in the 1980s (Claude, 2026-12-04)
 
+**STATUS (Wayne, 2026-12-04):** decided: overtime at 1.5x, 8-hour guarantee, no seniority, no
+Saturday premium, drivers unload and drop trailers are allowed. Filed in trucks_and_drivers.md.
+Not decided: wages in dollars, the strike/unloading event.
+
 Wayne asked for a deep dive on how Safeway and Giant (Washington, DC area) handled driver
 hours back in the day. Nothing here is decided. Public sources are thin: the 1980s union
 contracts themselves aren't online, so some points are inferences and are marked that way.

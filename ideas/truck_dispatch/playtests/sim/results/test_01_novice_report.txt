@@ -85,17 +85,18 @@ D18 Hank start 7P
 +----------------------------------------------------------------------+
 | DRIVERS (hours:minutes)                                              |
 |----------------------------------------------------------------------|
-| Driver          Start    Done  OnDuty Driving  Idle  OT>8h Runs      |
+| Driver         Start   Done  OnDty Drive  Idle    OT  Paid Runs      |
 |----------------------------------------------------------------------|
-| D11 Earl H.       7:00P  11:38P   4:38    1:20  1:03   0:00  2       |
-| D12 Ray D.        7:00P   9:52P   2:52    1:38  0:00   0:00  1       |
-| D13 Vernon P.     7:00P  10:18A  15:18    4:35  7:39   7:18  2       |
-| D15 Gus N.        7:00P   7:12A  12:12    1:06  9:52   4:12  1       |
-| D16 Dottie S.     7:00P  11:38P   4:38    2:46  1:12   0:00  1       |
-| D17 Walt B.       7:00P   1:17A   6:17    2:58  0:30   0:00  2       |
-| D18 Hank R.       7:00P   9:52P   2:52    0:42  1:22   0:00  1       |
+| D11 Earl H.     7:00P 11:38P  4:38  1:20  4:24  0:00  8:00  2        |
+| D12 Ray D.      7:00P  9:52P  2:52  1:38  5:08  0:00  8:00  1        |
+| D13 Vernon P.   7:00P 10:18A 15:18  4:35  7:39  7:18 18:57  2        |
+| D15 Gus N.      7:00P  7:12A 12:12  1:06  9:52  4:12 14:19  1        |
+| D16 Dottie S.   7:00P 11:38P  4:38  2:46  4:34  0:00  8:00  1        |
+| D17 Walt B.     7:00P  1:17A  6:17  2:58  2:14  0:00  8:00  2        |
+| D18 Hank R.     7:00P  9:52P  2:52  0:42  6:30  0:00  8:00  1        |
 |----------------------------------------------------------------------|
-| Idle allowance: 1:00 per driver (PT)                                 |
+| Paid = at least 8 hours (guarantee) + overtime past 8 at 1.5x.       |
+| Idle allowance: 1:00 per driver (PT).                                |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -146,12 +147,13 @@ D18 Hank start 7P
 | Warm dock (cold too early)     3                                     |
 | Store over receiving room      1                                     |
 | Driver hours                   1                                     |
-| Idle over allowance            5                                     |
+| Idle over allowance            7                                     |
 | C102 handling                  1                                     |
 | Missed leave times             0                                     |
 | Warm dock pallet-hours         61.3                                  |
-| Idle on the clock (all)        21:39                                 |
+| Idle on the clock (all)        40:23                                 |
 | Overtime (hours past 8)        11:31                                 |
+| Paid driver hours (OT x1.5)    73:16                                 |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -242,11 +244,13 @@ D18 Hank start 7P
 +----------------------------------------------------------------------+
 | IDLE OVER ALLOWANCE                                                  |
 |----------------------------------------------------------------------|
-| D11 Earl H.: 1:03 idle on the clock (allowance 1:00), 0:03 over      |
+| D11 Earl H.: 4:24 idle on the clock (allowance 1:00), 3:24 over      |
+| D12 Ray D.: 5:08 idle on the clock (allowance 1:00), 4:08 over       |
 | D13 Vernon P.: 7:39 idle on the clock (allowance 1:00), 6:39 over    |
 | D15 Gus N.: 9:52 idle on the clock (allowance 1:00), 8:52 over       |
-| D16 Dottie S.: 1:12 idle on the clock (allowance 1:00), 0:12 over    |
-| D18 Hank R.: 1:22 idle on the clock (allowance 1:00), 0:22 over      |
+| D16 Dottie S.: 4:34 idle on the clock (allowance 1:00), 3:34 over    |
+| D17 Walt B.: 2:14 idle on the clock (allowance 1:00), 1:14 over      |
+| D18 Hank R.: 6:30 idle on the clock (allowance 1:00), 5:30 over      |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+

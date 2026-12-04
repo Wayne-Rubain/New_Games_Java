@@ -83,6 +83,7 @@ rules = [
     "  (PT) Unload speed: FAST -20% unload time, slow +20%.",
     "  (PT) Gus N. is NEW: +10 min at each stop (finding the store).",
     "  Drivers stay on the clock all night (no sending them home).",
+    "  Paid at least 8 hours; overtime past 8 at time-and-a-half.",
     "  (PT) Idle time over 1 hour per driver counts against you.",
     "",
     "TRAILERS",

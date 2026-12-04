@@ -35,8 +35,8 @@ The real squeeze tonight is the cold trailers (6 for 10 stores, cold landing mid
 and the one-dock stores. That may be enough, but the paper test will show it.
 
 Suggestions:
-- [maybe] **8-hour straight time, overtime after 8** (time-and-a-half), with the 10/15 hour
-  limits kept as hard limits. 7 drivers x 8 = 56 straight hours for ~35 hours of work, so
+- [decided 2026-12-04] **8-hour guarantee, overtime after 8 at time-and-a-half**, with the
+  10/15 hour limits kept as hard limits. No seniority, no Saturday premium (trucks_and_drivers.md). 7 drivers x 8 = 56 straight hours for ~35 hours of work, so
   using drivers well finally matters, and OT becomes real. (Fits the 1980s Teamsters day.)
 - [maybe] **Driver start times come from the sign-in sheet** (set by seniority/bid), not
   picked by the player: e.g. 2 start at 7 PM, 3 at 9 PM, 2 at 11 PM. More realistic and a

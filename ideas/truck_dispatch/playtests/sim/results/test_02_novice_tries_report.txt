@@ -99,17 +99,18 @@ D18 Hank start 9P
 +----------------------------------------------------------------------+
 | DRIVERS (hours:minutes)                                              |
 |----------------------------------------------------------------------|
-| Driver          Start    Done  OnDuty Driving  Idle  OT>8h Runs      |
+| Driver         Start   Done  OnDty Drive  Idle    OT  Paid Runs      |
 |----------------------------------------------------------------------|
-| D16 Dottie S.     6:30P   1:06A   6:36    2:03  0:52   0:00  3       |
-| D12 Ray D.        7:00P   2:07A   7:07    2:42  1:51   0:00  2       |
-| D11 Earl H.       7:00P   1:01A   6:01    2:21  0:56   0:00  2       |
-| D13 Vernon P.     8:00P   2:25A   6:25    4:16  0:00   0:00  2       |
-| D15 Gus N.        6:30P  10:18A  15:48    3:08  9:19   7:48  2       |
-| D17 Walt B.       7:00P   9:54A  14:54    8:35  1:26   6:54  3       |
-| D18 Hank R.       9:00P   7:09A  10:09    1:04  7:54   2:09  1       |
+| D16 Dottie S.   6:30P  1:06A  6:36  2:03  2:16  0:00  8:00  3        |
+| D12 Ray D.      7:00P  2:07A  7:07  2:42  2:45  0:00  8:00  2        |
+| D11 Earl H.     7:00P  1:01A  6:01  2:21  2:56  0:00  8:00  2        |
+| D13 Vernon P.   8:00P  2:25A  6:25  4:16  1:35  0:00  8:00  2        |
+| D15 Gus N.      6:30P 10:18A 15:48  3:08  9:19  7:48 19:42  2        |
+| D17 Walt B.     7:00P  9:54A 14:54  8:35  1:26  6:54 18:21  3        |
+| D18 Hank R.     9:00P  7:09A 10:09  1:04  7:54  2:09 11:13  1        |
 |----------------------------------------------------------------------|
-| Idle allowance: 1:00 per driver (PT)                                 |
+| Paid = at least 8 hours (guarantee) + overtime past 8 at 1.5x.       |
+| Idle allowance: 1:00 per driver (PT).                                |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -163,12 +164,13 @@ D18 Hank start 9P
 | Warm dock (cold too early)     6                                     |
 | Store over receiving room      1                                     |
 | Driver hours                   1                                     |
-| Idle over allowance            4                                     |
+| Idle over allowance            7                                     |
 | C102 handling                  0                                     |
 | Missed leave times             0                                     |
 | Warm dock pallet-hours         101.6                                 |
-| Idle on the clock (all)        22:18                                 |
+| Idle on the clock (all)        28:10                                 |
 | Overtime (hours past 8)        16:50                                 |
+| Paid driver hours (OT x1.5)    81:16                                 |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -253,7 +255,10 @@ D18 Hank start 9P
 +----------------------------------------------------------------------+
 | IDLE OVER ALLOWANCE                                                  |
 |----------------------------------------------------------------------|
-| D12 Ray D.: 1:51 idle on the clock (allowance 1:00), 0:51 over       |
+| D16 Dottie S.: 2:16 idle on the clock (allowance 1:00), 1:16 over    |
+| D12 Ray D.: 2:45 idle on the clock (allowance 1:00), 1:45 over       |
+| D11 Earl H.: 2:56 idle on the clock (allowance 1:00), 1:56 over      |
+| D13 Vernon P.: 1:35 idle on the clock (allowance 1:00), 0:35 over    |
 | D15 Gus N.: 9:19 idle on the clock (allowance 1:00), 8:19 over       |
 | D17 Walt B.: 1:26 idle on the clock (allowance 1:00), 0:26 over      |
 | D18 Hank R.: 7:54 idle on the clock (allowance 1:00), 6:54 over      |

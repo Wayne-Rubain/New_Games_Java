@@ -95,3 +95,13 @@
   the nickname doubles as a hint on the fleet board.
 - Dottie S. (D16) was upgraded to the best all-around driver (fast/fast) when "Ace" was tried;
   stats kept, nickname removed.
+
+## Driver pay and schedules (Wayne, 2026-12-04; from research_2026-12-04_driver_hours.md)
+- [decided] 8-hour guarantee: a driver who reports is paid at least 8 hours.
+- [decided] Overtime at time-and-a-half (1.5x) for hours past 8 in a night.
+- [decided] No seniority: the dispatcher sets each driver's start time.
+- [decided] No Saturday premium: every night of the Monday-Saturday week pays the same.
+- [decided] Drivers unload their own trucks (live unload, Safeway style), and drop trailers are
+  allowed too (Giant style) at the multi-dock stores (see stores_and_warehouses.md).
+- Ties to the idle rule (goals_and_scoring.md): drivers stay on the clock, so unworked guarantee
+  time is idle time. A driver used for 3 hours still costs 8.
