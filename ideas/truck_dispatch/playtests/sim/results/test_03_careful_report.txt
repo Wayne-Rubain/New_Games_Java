@@ -141,7 +141,7 @@ D18 Hank start 11:30P
 | Extra freight refused          0                                     |
 | Overtime an idle driver could cover 0                                |
 | Double booking                 0                                     |
-| Dock waits                     1                                     |
+| Dock waits                     1  (1 free, 0 minor, 0 major)         |
 | Door waits                     0                                     |
 | Early arrivals                 0                                     |
 | Warm dock (cold too early)     0                                     |
@@ -149,7 +149,7 @@ D18 Hank start 11:30P
 | Driver hours                   0                                     |
 | Idle over allowance            1                                     |
 | C102 handling                  0                                     |
-| Missed leave times             1                                     |
+| Missed leave times             1  (1 free, 0 minor, 0 major)         |
 | Warm dock pallet-hours         0.0                                   |
 | Idle on the clock (all)        3:44                                  |
 | Overtime (hours past 8)        10:44                                 |
@@ -163,10 +163,10 @@ D18 Hank start 11:30P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
-| DOCK WAITS                                                           |
+| DOCK WAITS  (free up to 20, minor up to 45 min)                      |
 |----------------------------------------------------------------------|
-| D13 Vernon P. R3 waited 0:16 at C102's dock (D16 Dottie S. R3        |
-|     unloading)                                                       |
+| [FREE] D13 Vernon P. R3 waited 0:16 at C102's dock (D16 Dottie S.    |
+|     R3 unloading)                                                    |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -177,9 +177,10 @@ D18 Hank start 11:30P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
-| MISSED LEAVE TIMES                                                   |
+| MISSED LEAVE TIMES  (free up to 30, minor up to 60 min)              |
 |----------------------------------------------------------------------|
-| D12 Ray D. R2: planned to leave 11:38P, couldn't leave until 12:03A  |
+| [FREE] (delay) D12 Ray D. R2: planned to leave 11:38P, couldn't      |
+|     leave until 12:03A                                               |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+

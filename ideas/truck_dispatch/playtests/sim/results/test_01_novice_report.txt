@@ -145,12 +145,12 @@ D18 Hank start 7P
 | Load mistakes                  9                                     |
 | Extra freight refused          0                                     |
 | Overtime an idle driver could cover 0                                |
-| Double booking                 3                                     |
-| Dock waits                     1                                     |
+| Double booking                 3  (0 free, 1 minor, 2 major)         |
+| Dock waits                     1  (0 free, 0 minor, 1 major)         |
 | Door waits                     0                                     |
-| Early arrivals                 5                                     |
+| Early arrivals                 5  (3 free, 1 minor, 1 major)         |
 | Warm dock (cold too early)     3                                     |
-| Store over receiving room      1                                     |
+| Store over receiving room      1  (1 free, 0 minor, 0 major)         |
 | Driver hours                   1                                     |
 | Idle over allowance            2                                     |
 | C102 handling                  1                                     |
@@ -198,34 +198,35 @@ D18 Hank start 7P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
-| DOUBLE BOOKING                                                       |
+| DOUBLE BOOKING  (free up to 15, minor up to 60 min)                  |
 |----------------------------------------------------------------------|
-| T03 was still out with D13 Vernon P. until 11:33P; D15 Gus N. R1     |
-|     was ready at 7:10P and waited 4:24 for it                        |
-| TR02 was still out with D18 Hank R. until 9:52P; D11 Earl H. R2 was  |
-|     ready at 9:17P and waited 0:35 for it                            |
-| T03 was still out with D15 Gus N. until 7:12A; D13 Vernon P. R2 was  |
-|     ready at 11:33P and waited 7:39 for it                           |
+| [MAJOR] T03 was still out with D13 Vernon P. until 11:33P; D15 Gus   |
+|     N. R1 was ready at 7:10P and waited 4:24 for it                  |
+| [MINOR] TR02 was still out with D18 Hank R. until 9:52P; D11 Earl    |
+|     H. R2 was ready at 9:17P and waited 0:35 for it                  |
+| [MAJOR] T03 was still out with D15 Gus N. until 7:12A; D13 Vernon    |
+|     P. R2 was ready at 11:33P and waited 7:39 for it                 |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
-| DOCK WAITS                                                           |
+| DOCK WAITS  (free up to 20, minor up to 45 min)                      |
 |----------------------------------------------------------------------|
-| D18 Hank R. R1 waited 0:52 at A103's dock (D11 Earl H. R1 unloading) |
+| [MAJOR] D18 Hank R. R1 waited 0:52 at A103's dock (D11 Earl H. R1    |
+|     unloading)                                                       |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
-| EARLY ARRIVALS                                                       |
+| EARLY ARRIVALS  (free up to 30, minor up to 90 min)                  |
 |----------------------------------------------------------------------|
-| D11 Earl H. R1 got to A103 at 7:32P, before its window opens         |
+| [FREE] D11 Earl H. R1 got to A103 at 7:32P, before its window opens  |
 |     (8:00P); waited 0:28                                             |
-| D15 Gus N. R1 got to D104 at 12:32A, before its window opens         |
-|     (6:00A); waited 5:28                                             |
-| D16 Dottie S. R1 got to C110 at 8:48P, before its window opens       |
-|     (10:00P); waited 1:12                                            |
-| D17 Walt B. R1 got to B101 at 7:30P, before its window opens         |
+| [MAJOR] D15 Gus N. R1 got to D104 at 12:32A, before its window       |
+|     opens (6:00A); waited 5:28                                       |
+| [MINOR] D16 Dottie S. R1 got to C110 at 8:48P, before its window     |
+|     opens (10:00P); waited 1:12                                      |
+| [FREE] D17 Walt B. R1 got to B101 at 7:30P, before its window opens  |
 |     (8:00P); waited 0:30                                             |
-| D18 Hank R. R1 got to A103 at 7:30P, before its window opens         |
+| [FREE] D18 Hank R. R1 got to A103 at 7:30P, before its window opens  |
 |     (8:00P); waited 0:30                                             |
 +----------------------------------------------------------------------+
 
@@ -241,9 +242,10 @@ D18 Hank start 7P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
-| STORE OVER RECEIVING ROOM                                            |
+| STORE OVER RECEIVING ROOM  (free up to 2, minor up to 5 pallets)     |
 |----------------------------------------------------------------------|
-| A103: 34 pallets before the 10 PM crew (room for 32); unload slower  |
+| [FREE] A103: 34 pallets before the 10 PM crew (room for 32); unload  |
+|     slower                                                           |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+

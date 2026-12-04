@@ -108,5 +108,32 @@
     "tight_minutes": 15,
     "coverable_ot_slight_minutes": 30
   },
-  "orders_note": "Scaled x1.6 on 2026-12-04 so the night's work is about 90-100% of 7 drivers x 8 hours (Wayne: 90-120% target)."
+  "orders_note": "Scaled x1.6 on 2026-12-04 so the night's work is about 90-100% of 7 drivers x 8 hours (Wayne: 90-120% target).",
+  "bars": {
+    "_note": "free up to / minor up to (above = major), per event. Minutes, except pallets for receiving room. Problems that only show up from the night's delays get double the free amount.",
+    "Dock waits": [
+      20,
+      45
+    ],
+    "Door waits": [
+      15,
+      30
+    ],
+    "Early arrivals": [
+      30,
+      90
+    ],
+    "Store over receiving room": [
+      2,
+      5
+    ],
+    "Missed leave times": [
+      30,
+      60
+    ],
+    "Double booking": [
+      15,
+      60
+    ]
+  }
 }

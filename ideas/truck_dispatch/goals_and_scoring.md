@@ -209,3 +209,21 @@ Open questions:
 | 17 | Double booking | Tractor or trailer still out when needed | Shown, bar TBD |
 | 18 | TIGHT runs | Within 15 min of a deadline or trailer return | Warning only |
 - Still to decide: the bar for items 12-17, the weights, and how the grade is shown.
+
+## Scoring bars (Wayne, 2026-12-04)
+- [decided] We don't have to copy what Safeway did; we need good rules for our game. The
+  proposed bars (research_2026-12-04_scoring_bars.md) are OK as starting values:
+
+| Item | Free up to | Minor | Major |
+|---|---|---|---|
+| Dock waits | 20 min | 20-45 min | over 45 |
+| Door waits | 15 min | 15-30 min | over 30 |
+| Early arrivals | 30 min | 30-90 min | over 90 |
+| Over receiving room | 2 pallets | 3-5 | 6+ |
+| Truck left late (missed leave time) | 30 min | 30-60 min | over 60 |
+| Double booking | 15 min | 15-60 min | over 60 |
+
+- [decided] Each problem is judged separately (per event), not as a total for the night.
+- [decided] (from the proposal) Judged on the plan at average times; a problem that only came
+  from the night's delays gets double the free amount.
+- How much a minor or major costs: still to decide (the weights).

@@ -743,6 +743,45 @@ def timeline(rows, t0=parse_time("6:00P"), t1=parse_time("8:00A"), step=15):
     return out
 
 
+def event_value(cat, text):
+    """(key, size) for a barred event: key = who/where it happened, size = minutes or pallets."""
+    who = re.search(r"(D\d\d \S+ \S+ R\d+)", text)
+    store = re.search(r"\b([ABCD]\d{3})\b", text)
+    key = (who.group(1) if who else "", store.group(1) if store else "")
+    if cat == "Store over receiving room":
+        m = re.search(r": (\d+) pallets before.*room for (\d+)", text)
+        return (("", key[1]), int(m.group(1)) - int(m.group(2))) if m else (key, 0)
+    if cat == "Missed leave times":
+        m = re.search(r"leave (\S+), couldn't leave until (\S+)", text)
+        if m:
+            v = parse_time(m.group(2)) - parse_time(m.group(1))
+            return key, v + 1440 if v < -600 else v
+        return key, 0
+    m = {"Dock waits": r"waited (\d+:\d\d) at", "Door waits": r"waited (\d+:\d\d) for a free door",
+         "Early arrivals": r"waited (\d+:\d\d)$", "Double booking": r"waited (\d+:\d\d) for it"}[cat]
+    mm = re.search(m, text)
+    if not mm:
+        return key, 0
+    h, mi = mm.group(1).split(":")
+    return key, int(h) * 60 + int(mi)
+
+
+def band_events(res, cat):
+    """Label each event FREE / MINOR / MAJOR. Planned problems (they show on the average-time
+    plan) use the bar as is; problems that only came from the night's delays get double the
+    free amount."""
+    free, minor = res["night"]["bars"][cat]
+    planned = {event_value(cat, t)[0] for t in res.get("plan_flags", {}).get(cat, [])}
+    out = []
+    for t in res["flags"].get(cat, []):
+        key, v = event_value(cat, t)
+        is_planned = key in planned
+        f_ = free if is_planned else free * 2
+        b = "FREE" if v <= f_ else "MINOR" if v <= max(minor, f_) else "MAJOR"
+        out.append((b, ("" if is_planned else "(delay) ") + t))
+    return out
+
+
 def report(res, plan_name, plan_text):
     L = []
     night = res["night"]
@@ -841,8 +880,14 @@ def report(res, plan_name, plan_text):
             "Driver hours", "Idle over allowance", "C102 handling", "Missed leave times"]
     sc = ["SCORECARD", "-"]
     sc.append(f"{'Stores short or missed':<30} {shortc}")
+    bars = res["night"].get("bars", {})
     for c in cats:
-        sc.append(f"{c:<30} {len(f.get(c, []))}")
+        if c in bars and f.get(c):
+            bd = band_events(res, c)
+            cnt = {k: sum(1 for b, _ in bd if b == k) for k in ("FREE", "MINOR", "MAJOR")}
+            sc.append(f"{c:<30} {len(bd)}  ({cnt['FREE']} free, {cnt['MINOR']} minor, {cnt['MAJOR']} major)")
+        else:
+            sc.append(f"{c:<30} {len(f.get(c, []))}")
     sc.append(f"{'Warm dock pallet-hours':<30} {res['warm_total']:.1f}")
     sc.append(f"{'Idle on the clock (all)':<30} {dur(tot_idle)}")
     sc.append(f"{'Overtime (hours past 8)':<30} {dur(tot_ot)}")
@@ -867,7 +912,13 @@ def report(res, plan_name, plan_text):
     L.append("")
     for c in cats + ["Tight"]:
         if f.get(c):
-            L.append(box([c.upper(), "-"] + f[c]))
+            if c in bars:
+                fr, mi = bars[c]
+                unit = "pallets" if c == "Store over receiving room" else "min"
+                head = f"{c.upper()}  (free up to {fr}, minor up to {mi} {unit})"
+                L.append(box([head, "-"] + [f"[{b}] {t}" for b, t in band_events(res, c)]))
+            else:
+                L.append(box([c.upper(), "-"] + f[c]))
             L.append("")
 
     # log
@@ -924,6 +975,7 @@ def main():
     avg = simulate(a.plan, 1, True)
     res["planner"] = [f"[{c}] {t}" for c in PLANNER_CATS for t in avg["flags"].get(c, [])]
     res["plan_cover_total"] = avg["cover_total"]
+    res["plan_flags"] = avg["flags"]
     with open(a.plan, encoding="utf-8") as fh:
         text = fh.readlines()
     name = os.path.splitext(os.path.basename(a.plan))[0]

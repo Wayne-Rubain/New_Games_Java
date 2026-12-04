@@ -1,7 +1,11 @@
 # Research: starting values for the scoring "bar" (Claude, 2026-12-04)
 
 Wayne asked for starting values for the bar on the "shown" scoring items: how big a problem
-has to be before it costs the player. These are proposals for the playtest, not decisions.
+has to be before it costs the player.
+
+**STATUS (Wayne, 2026-12-04):** bars approved as starting values; judged per event; the store
+manager only reacts if freight misses the stocking window. Filed in goals_and_scoring.md and
+stores_and_warehouses.md. The simulator labels each event FREE / MINOR / MAJOR.
 
 ## How the numbers were found
 

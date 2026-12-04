@@ -181,3 +181,10 @@
   is refused and rides back to the warehouse.
 - [decided] Extra because the store didn't get its order in on time (e.g. we sent last week's
   order): the store takes it all.
+
+## What the store manager cares about (Wayne, 2026-12-04)
+- [decided] The store manager only cares if his stockers don't have stock. As long as the
+  freight arrives during the stocking window, he's fine; dock waits and other trucking problems
+  don't bother him.
+- So store trust and complaints come from freight that misses the stocking window (late, short,
+  or missed), not from how the trucks got there.

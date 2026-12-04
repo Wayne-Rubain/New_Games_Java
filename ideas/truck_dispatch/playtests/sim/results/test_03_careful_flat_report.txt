@@ -141,7 +141,7 @@ D18 Hank start 11:30P
 | Extra freight refused          0                                     |
 | Overtime an idle driver could cover 0                                |
 | Double booking                 0                                     |
-| Dock waits                     1                                     |
+| Dock waits                     1  (1 free, 0 minor, 0 major)         |
 | Door waits                     0                                     |
 | Early arrivals                 0                                     |
 | Warm dock (cold too early)     0                                     |
@@ -163,10 +163,10 @@ D18 Hank start 11:30P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
-| DOCK WAITS                                                           |
+| DOCK WAITS  (free up to 20, minor up to 45 min)                      |
 |----------------------------------------------------------------------|
-| D13 Vernon P. R3 waited 0:06 at C102's dock (D16 Dottie S. R3        |
-|     unloading)                                                       |
+| [FREE] D13 Vernon P. R3 waited 0:06 at C102's dock (D16 Dottie S.    |
+|     R3 unloading)                                                    |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
