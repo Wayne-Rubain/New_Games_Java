@@ -8,3 +8,11 @@ rulebook itself. Each line points to where the idea is filed.
   the unload takes a little longer (stores_and_warehouses.md). (Wayne, 2026-12-03)
 - Drivers unload their own trucks, so deliveries can arrive before the night crew (e.g., 8 PM).
 - Drop trailers only at multi-dock stores; a drop is much quicker than a live unload.
+
+## Terse labels (Wayne, 2026-12-04)
+- [decided] Screen labels can stay short (Dist, Recv, TOTAL, 75m). The player only needs them
+  explained the first time.
+- [maybe] (Claude) Ways to explain once: tap a heading to see what it means; the trainer points
+  out new labels the first night; a glossary page in the rules.
+- Meanings so far: Dist = drive minutes from GW; TOTAL = all pallets in the order; Recv =
+  pallets the store can take before its night crew starts at 10 PM; m = minutes, never miles.
