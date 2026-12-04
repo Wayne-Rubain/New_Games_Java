@@ -1,0 +1,43 @@
+{
+  "name": "Monday, Night 1",
+  "difficulty": "novice",
+  "called_in": ["D14"],
+  "orders": {
+    "A103": [26, 12, 6],
+    "A107": [22, 16, 6],
+    "A109": [16, 4, 2],
+    "B101": [28, 10, 5],
+    "B105": [27, 10, 5],
+    "C106": [15, 5, 2],
+    "C110": [15, 5, 2],
+    "D104": [14, 5, 3],
+    "D108": [15, 5, 2]
+  },
+  "late_order": {
+    "store": "C102",
+    "call_arrives": "7:30P",
+    "CALL": [15, 5, 2],
+    "LAST WEEK": [16, 5, 2],
+    "MINIMUM": [6, 2, 1]
+  },
+  "trailer_start": {"dry van": "GW", "reefer": "PW", "multi-temp reefer": "PW"},
+  "rules": {
+    "doors_open": "6:30P",
+    "earliest_driver_start": "6:30P",
+    "load_minutes": 30,
+    "hook_minutes": 10,
+    "topoff_minutes": 15,
+    "yard_move_minutes": 10,
+    "crew_start": "10:00P",
+    "cold_ok_after": "12:00A",
+    "stores_open": "7:00A",
+    "over_recv_extra_minutes": 15,
+    "half_unload_max_pallets": 12,
+    "new_driver_extra_minutes": 10,
+    "drive_factor": {"fast": 0.9, "average": 1.0, "slow": 1.1},
+    "unload_factor": {"fast": 0.8, "average": 1.0, "slow": 1.2},
+    "max_driving_minutes": 600,
+    "max_on_duty_minutes": 900,
+    "straight_time_minutes": 480
+  }
+}

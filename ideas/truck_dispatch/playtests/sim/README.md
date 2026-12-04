@@ -1,0 +1,70 @@
+# Night simulator (paper-playtest helper)
+
+A throwaway Python prototype that runs one night from a typed plan and writes a shift report.
+It is for testing the rules and screens, not the real game (that will be Godot + C#).
+
+## Files
+
+| File | What it is |
+|---|---|
+| sim_night.py | The simulator |
+| night_01.json | Tonight's orders, the C102 options, and the (PT) playtest rule numbers |
+| inputs/*.txt | Plans to run (yours or Claude's test plans) |
+| results/*_report.txt | Shift reports, one per run |
+| FINDINGS_2026-12-04.md | What the first test runs turned up |
+
+Store, driver, trailer and drive-time data come from ../../data/*.csv.
+
+## How to run
+
+Open a terminal in this folder (`playtests\sim`) and type:
+
+```
+python sim_night.py inputs\test_01_novice.txt
+```
+
+The report prints on screen and is saved as `results\test_01_novice_report.txt`.
+
+Options:
+- `--seed 7` runs the same plan with different traffic and dock luck (saved as `..._seed7_report.txt`).
+- `--flat` uses the plain average times, no ups and downs (saved as `..._flat_report.txt`).
+
+Without options it always uses seed 1, so the same plan gives the same report every time.
+
+## Making your own plan
+
+Copy one of the inputs (for example `test_03_careful.txt`), rename it, change the lines, and
+run it. Anything after `#` on a line is a comment. Format (same as the packet):
+
+```
+C102: CALL                                   (or LAST WEEK, or MINIMUM)
+
+D16 Dottie start 7:35P                       driver number, name, start time
+  R1 T01 TR01 dry GW              B101 D24
+  R2 T01 TR09 reefer FROZEN PW   LEAVE 11:45P B101 F5 / B105 F5 / A103 F6
+```
+
+- R1, R2... = runs, in order. Tractor, trailer, then stops separated by `/`.
+- Pallets: D = dry, C = cooler, F = frozen.
+- Reefers need COOL or FROZEN.
+- `LEAVE 11:45P` = hold the loaded truck until that time (new; see the findings).
+- PW / GW / PW+GW is optional; the checker works out where the load has to come from and tells
+  you if what you wrote doesn't match.
+
+To change the rule numbers (load time, hook time, the midnight cold rule, etc.), edit
+night_01.json.
+
+## What the report shows
+
+Plan checks (before the night), deliveries by store, driver hours, the night timeline
+(drivers, loading doors, store docks), the scorecard, the details behind each scorecard line,
+the full night log, and Pops' comments.
+
+## Known shortcuts in the simulator
+
+- Runs are worked out in order of when each driver is ready; a real dispatcher could
+  reshuffle. Good enough to spot the problems.
+- Tractor location is ignored (any tractor is at the right warehouse).
+- Driver ratings: drive speed, unload speed, and Gus being new. Reliability and equipment care
+  don't do anything yet.
+- No breakdowns, call-ins during the night, or rush orders yet.

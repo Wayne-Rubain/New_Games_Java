@@ -1,0 +1,30 @@
+# Test 3: a careful player (Claude, 2026-12-04). A control run: this plan tries
+# to do things right, so any flag here is either a real plan problem or a
+# false alarm in the checker.
+# Dry wave lands 8 PM - midnight on dry vans. Cold runs use LEAVE so the
+# cold lands after midnight. C102 goes out last.
+
+C102: CALL
+
+D16 Dottie start 7:35P
+  R1 T01 TR01 dry GW                          B101 D24
+  R2 T01 TR09 reefer FROZEN PW   LEAVE 11:45P B101 F5 / B105 F5 / A103 F6
+  R3 T01 TR07 reefer COOL PW+GW               B101 C10 D4 / B105 C10
+D11 Earl start 7:25P
+  R1 T02 TR02 dry GW                          A103 D24
+  R2 T02 TR12 multi PW           LEAVE 11:30P A107 F6 C16
+  R3 T02 TR10 multi PW+GW        LEAVE 5:10A  C102 F2 C5 D15
+D13 Vernon start 7:10P
+  R1 T03 TR03 dry GW                          A107 D22
+  R2 T03 TR08 reefer COOL PW+GW  LEAVE 11:45P A103 C12 D2 / B105 D3
+D12 Ray start 7:15P
+  R1 T04 TR04 dry GW                          B105 D24
+  R2 T04 TR10 multi PW+GW        LEAVE 10:50P A109 F2 C4 D16
+D17 Walt start 7:05P
+  R1 T05 TR05 dry GW                          D108 D15
+  R2 T05 TR11 multi PW+GW        LEAVE 10:40P C110 F2 C5 D15
+D15 Gus start 7:10P
+  R1 T06 TR06 dry GW                          C106 D15
+  R2 T06 TR12 multi PW           LEAVE 2:15A  C106 F2 C5 / D108 F2 C5
+D18 Hank start 4:00A
+  R1 T07 TR11 multi PW+GW        LEAVE 4:55A  D104 F3 C5 D14

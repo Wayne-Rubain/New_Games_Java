@@ -313,6 +313,7 @@ example = [
     "  - Leave out doors; I use the first free one.",
     "  - Two stops on one run: separate with  /  (first stop first).",
     "  - Reefer runs: say COOL or FROZEN.",
+    "  - Hold a loaded truck until a set time: LEAVE 11:45P",
     "  - Any notes in plain words: 'hold Earl for D104 in the morning'.",
     "-",
     "These lines are just to show the format. Plan your own night.",

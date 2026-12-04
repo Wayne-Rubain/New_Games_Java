@@ -1,0 +1,28 @@
+# Test 2: a new player who read the rules (Claude, 2026-12-04).
+# Calls Mill Road, splits dry and cold, uses multi-stop runs,
+# but never looks at the timeline, so trailers and docks collide.
+
+C102: CALL
+
+D16 Dottie start 6P                          # before doors open (6:30)
+  R1 T01 TR01 dry GW          B101 D24
+  R2 T01 TR10 multi PW        A107 F6 C16
+  R3 T01 TR02 dry GW          C102 D15        # Mill Road's dry; its cold is forgotten
+D12 Ray start 7P
+  R1 T02 TR03 dry GW          B101 D4 / B105 D20    # B101 again, right behind Dottie
+  R2 T02 TR10 multi PW+GW     B105 F5 C10 D7        # TR10 is Dottie's R2 trailer too
+D11 Earl start 7P
+  R1 T03 TR04 dry GW          A103 D24
+  R2 T03 TR07 reefer COOL PW+GW   A103 D2 C12 / A107 D10
+D13 Vernon start 8P
+  R1 T04 TR11 multi PW        A109 F2 C4 D16  # needs GW too for the dry
+  R2 T04 TR05 dry GW          A107 D12
+D15 Gus                                       # forgot the start time
+  R1 T05 TR08 reefer FROZEN PW    A103 F6 / B101 F5 / B105 F5   # 3 stops, frozen lands early
+  R2 T05 TR09 reefer COOL PW      B101 C10 / B105 C10
+D17 Walt start 7P
+  R1 T06 TR06 dry GW          C110 D15 / C106 D15   # Summit doesn't open till 10 PM
+  R2 T06 TR12 multi PW        C110 F2 C5 / C106 F2 C5
+  R3 T06 TR12 multi PW+GW     D108 D15 C5 F2
+D18 Hank start 9P
+  R1 T07 TR09 reefer COOL GW  D104 D14 C5     # TR09 also on Gus R2; loads cold at GW; no frozen
