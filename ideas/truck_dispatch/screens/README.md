@@ -19,3 +19,7 @@ draft to change.
 | 11 | Yard list (every trailer, where it is) | 11_yard_list.md | draft |
 
 Sketch width is kept to about 72 characters so it also works on a phone held sideways.
+
+- [decided] The text sketches are OK for now as layouts. They will need real polish (visual
+  design) before this is a game people enjoy playing. (Wayne, 2026-12-03)
+- Wayne: the sketches remind him of the teletype Star Trek games he used to play.
