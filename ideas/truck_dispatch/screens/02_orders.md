@@ -1,7 +1,7 @@
 # Screen 2: Tonight's orders
 
 Each store's order by zone in pallets, with its window and how much it can take in.
-Grouped by sector (clock face around the grocery warehouse), so stores near each other are
+Grouped by sector (compass quadrants around the grocery warehouse), so stores near each other are
 listed together; handy when planning several stops on one run.
 
 ```
@@ -10,21 +10,21 @@ listed together; handy when planning several stops on one run.
 +----------------------------------------------------------------------+
 | Store             Dist Window   DRY COOL FRZ TOTAL Recv Notes        |
 |----------------------------------------------------------------------|
-| SECTOR A  12-3 o'clock                                               |
+| SECTOR A  NE (N to E)                                                |
 | A103 Harbor Plaza  20m 8P-6A     26   12   6    44   32              |
 | A107 Lakeview      40m 8P-6A     22   16   6    44   34 PRODUCE      |
 | A109 Valley Jct    75m 8P-6A     16    4   2    22   30 LONG         |
 |----------------------------------------------------------------------|
-| SECTOR B  3-6 o'clock                                                |
+| SECTOR B  SE (E to S)                                                |
 | B101 Elm Street    15m 8P-6A     28   10   5    43   30 crew 10P     |
 | B105 Riverside     40m 8P-6A     27   10   5    42   30              |
 |----------------------------------------------------------------------|
-| SECTOR C  6-9 o'clock                                                |
+| SECTOR C  SW (S to W)                                                |
 | C102 Mill Road     15m 8P-6A    -- NO ORDER YET --      [CALL]       |
 | C106 Pine Crossing 40m 8P-6A     15    5   2    22   28              |
 | C110 Summit        80m 10P-6A*   15    5   2    22   26 10P+         |
 |----------------------------------------------------------------------|
-| SECTOR D  9-12 o'clock                                               |
+| SECTOR D  NW (W to N)                                                |
 | D104 Oak Hill      20m 6A-2P *   14    5   3    22   24 DAYS         |
 | D108 Cedar Park    40m 8P-6A     15    5   2    22   26              |
 |----------------------------------------------------------------------|
