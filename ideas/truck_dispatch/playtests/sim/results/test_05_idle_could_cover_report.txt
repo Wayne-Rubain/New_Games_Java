@@ -135,6 +135,27 @@ D18 Hank start 11:00P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
+| NIGHT GRADE  (draft weights, playtest numbers)                       |
+|----------------------------------------------------------------------|
+| Bucket           Max  Score   Lost points for                        |
+|----------------------------------------------------------------------|
+| Stores served     40      0   5 store(s) short; 5 store(s) missed    |
+| Cost              25     18   1:51 overtime an idle driver could     |
+|     cover                                                            |
+| Freight care      15     15   -                                      |
+| Smooth night      10     10   -                                      |
+| Rules             10     10   -                                      |
+|----------------------------------------------------------------------|
+| Score                 53                                             |
+| Bonus                 +6   beat par on paid hours +4, all cold       |
+|     landed after midnight +2                                         |
+|                            (bonus can't cancel missed stores or      |
+|     write-ups)                                                       |
+| Night grade           53   F                                         |
+| Extra credit           0   (career report / best nights)             |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
 | OVERTIME AN IDLE DRIVER COULD COVER                                  |
 |----------------------------------------------------------------------|
 | D16 Dottie S. R3 (0:18 of overtime): D18 Hank R. was idle inside     |

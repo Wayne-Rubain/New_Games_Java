@@ -227,3 +227,29 @@ Open questions:
 - [decided] (from the proposal) Judged on the plan at average times; a problem that only came
   from the night's delays gets double the free amount.
 - How much a minor or major costs: still to decide (the weights).
+
+## Night grade: points, letter, Pops (Claude draft 2026-12-04; weights NOT decided yet)
+- [maybe] 100 points in five buckets at level 1: Stores served 40, Cost 25, Freight care 15,
+  Smooth night 10 (the barred items), Rules 10 (driver hour limits). A bucket can't go below 0.
+- [maybe] Deductions: short store -4, missed store -10, late delivery -5, Mill Road never called
+  -5, load mistake -3, warm dock -1 per 5 pallet-hours, extra freight refused -1, barred item
+  minor -1 / major -3, driver over hours -5 + write-up, idle on overtime -1 per driver, overtime
+  an idle driver could cover -1 per 15 min (over the 30-min slight), paid hours within 5% of par
+  free then -1 per 2% over.
+- [maybe] Shown as score + letter (A 90+, B 80s, C 70s, D 60s, F under 60) + Pops' comment.
+- [maybe] Par until Pops' plan exists: 8 hrs x roster + overtime (1.5x) for 120% of the
+  estimated work.
+- [maybe] Weekly review = average of the 6 nights; good review = B or better; under C = warning.
+
+## Bonus points (Wayne approved 2026-12-04)
+- [decided] Bonus points can offset some things that went bad. Bonus items:
+  clean sweep (every store complete and on time) +3; beat Pops' plan on paid hours +1 per 2%
+  under (max +5); no overtime on a heavy night +2; late order handled (called, delivered in its
+  window) +2; all cold landed in the ideal window +2; light night used to train a newer driver on
+  a far run +1 per run (max +2); thinking-ahead moves named on the report card +1 to +3 each;
+  handling a night event well +1 to +3 each.
+- [decided] Bonus is capped at +10 a night.
+- [decided] Bonus can't cancel automatic write-ups (driver over hours) or a store missed
+  completely.
+- [decided] The night grade is capped at 100; bonus above that is kept as EXTRA CREDIT toward the
+  career report and best-night records (option B: better game play).

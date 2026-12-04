@@ -615,7 +615,8 @@ def simulate(plan_path, seed, flat):
             "dtable": dtable, "trace": trace, "door_trace": door_trace, "dock_trace": dock_trace,
             "drivers": drivers, "dorder": dorder, "c102": c102, "seed": seed, "flat": flat,
             "warm_total": warm_total, "work_est": estimate_work(orders, R), "refused": refused,
-            "cover_total": cover_total}
+            "cover_total": cover_total, "cold_early": {k: list(v) for k, v in cold_early.items()},
+            "departures": departures}
 
 
 def estimate_work(orders, R):
@@ -807,7 +808,7 @@ def report(res, plan_name, plan_text):
     # store results
     sl = ["DELIVERIES BY STORE (pallets D/C/F)", "-",
           "Store  Ordered    Delivered  Left behind  Status", "-"]
-    shortc = 0
+    shortc = missedc = 0
     for sid in sorted(set(res["orders"]) | {"C102"}, key=lambda x: x):
         o = res["orders"].get(sid, [0, 0, 0])
         dv = res["delivered"].get(sid, [0, 0, 0])
@@ -816,9 +817,11 @@ def report(res, plan_name, plan_text):
         if sid == "C102" and not res["c102"]:
             status = "NO ORDER, never called" + (" (sent a guess)" if sum(dv) else "")
             shortc += 0 if sum(dv) else 1
+            missedc += 0 if sum(dv) else 1
         elif dv == [0, 0, 0] and sum(o):
             status = "NOTHING DELIVERED"
             shortc += 1
+            missedc += 1
         elif all(x == 0 for x in diff):
             rf = res["refused"].get(sid, [0, 0, 0])
             status = "complete" + (" (REFUSED extra " + " ".join(f"{z}{rf[i]}" for i, z in enumerate("DCF") if rf[i]) + ")" if sum(rf) else "")
@@ -910,6 +913,8 @@ def report(res, plan_name, plan_text):
            f"{'Work your plan used':<30} {dur(worked)}  = {100 * worked / guar:.0f}% of 8-hour time" if guar else ""]
     L.append(box(sc))
     L.append("")
+    L.append(box(grade_box(res, shortc - missedc, missedc, tot_ot, tot_paid, worked, guar, est)))
+    L.append("")
     for c in cats + ["Tight"]:
         if f.get(c):
             if c in bars:
@@ -930,6 +935,113 @@ def report(res, plan_name, plan_text):
     L.append("")
     L.append(box(["POPS SAYS", "-"] + pops(res, shortc)))
     return "\n".join(L) + "\n"
+
+
+def grade_box(res, shortc, missedc, tot_ot, tot_paid, worked, guar, est):
+    G = res["night"]["grading"]
+    R = res["night"]["rules"]
+    f = res["flags"]
+    bk = dict(G["buckets"])
+    lose = {k: [] for k in bk}   # bucket -> (points, why)
+    protected = 0                # deductions bonus can't cancel
+
+    # Stores served
+    late = len(f.get("Late deliveries", []))
+    if shortc:
+        lose["Stores served"].append((shortc * G["short_store"], f"{shortc} store(s) short"))
+    if missedc:
+        lose["Stores served"].append((missedc * G["missed_store"], f"{missedc} store(s) missed"))
+        protected += missedc * G["missed_store"]
+    if late:
+        lose["Stores served"].append((late * G["late_delivery"], f"{late} late deliver(ies)"))
+    if not res["c102"]:
+        lose["Stores served"].append((G["c102_never_called"], "Mill Road never called"))
+    # Cost
+    par = guar + 1.5 * max(0, 1.2 * est - guar)
+    over_pct = 100 * (tot_paid - par) / par if par else 0
+    if over_pct > G["cost_free_pct"]:
+        p = int((over_pct - G["cost_free_pct"]) // G["cost_pct_per_point"]) + 1
+        lose["Cost"].append((p, f"paid hours {over_pct:.0f}% over par ({dur(par)})"))
+    idle_ot = len(f.get("Idle over allowance", []))
+    if idle_ot:
+        lose["Cost"].append((idle_ot * G["idle_on_ot"], f"{idle_ot} driver(s) idle on overtime"))
+    pc = res.get("plan_cover_total", res["cover_total"])
+    if pc >= R["coverable_ot_slight_minutes"]:
+        lose["Cost"].append((int(pc // G["cover_ot_minutes_per_point"]),
+                             f"{dur(pc)} overtime an idle driver could cover"))
+    # Freight care
+    lm = len(f.get("Load mistakes", []))
+    if lm:
+        lose["Freight care"].append((lm * G["load_mistake"], f"{lm} load mistake(s)"))
+    wp = int(res["warm_total"] // G["warm_pallet_hours_per_point"])
+    if wp:
+        lose["Freight care"].append((wp, f"warm dock {res['warm_total']:.0f} pallet-hours"))
+    rf = len(f.get("Extra freight refused", []))
+    if rf:
+        lose["Freight care"].append((rf * G["refused"], f"{rf} extra-freight refusal(s)"))
+    # Smooth night (the barred items)
+    mi = ma = 0
+    for c in res["night"].get("bars", {}):
+        if c.startswith("_") or not f.get(c):
+            continue
+        for b, _ in band_events(res, c):
+            mi += b == "MINOR"
+            ma += b == "MAJOR"
+    if mi or ma:
+        lose["Smooth night"].append((mi * G["bar_minor"] + ma * G["bar_major"], f"{mi} minor, {ma} major"))
+    # Rules
+    dh = len(f.get("Driver hours", []))
+    if dh:
+        lose["Rules"].append((dh * G["driver_hours"], f"{dh} driver over hours (write-up)"))
+        protected += min(bk["Rules"], dh * G["driver_hours"])
+
+    lines = ["NIGHT GRADE  (draft weights, playtest numbers)", "-",
+             f"{'Bucket':<16}{'Max':>4}{'Score':>7}   Lost points for", "-"]
+    base = 0
+    for k, mx in bk.items():
+        lost = sum(p for p, _ in lose[k])
+        got = max(0, mx - lost)
+        base += got
+        why = "; ".join(w for _, w in lose[k]) or "-"
+        lines.append(f"{k:<16}{mx:>4}{got:>7}   {why}")
+    lines.append("-")
+
+    # bonus (Wayne 12/4)
+    bonus = []
+    if shortc == 0 and missedc == 0 and late == 0:
+        bonus.append((3, "clean sweep"))
+    if tot_paid < par:
+        bonus.append((min(5, int((100 * (par - tot_paid) / par) // 2)), "beat par on paid hours"))
+    if guar and est / guar > 1.0 and tot_ot == 0:
+        bonus.append((2, "no overtime on a heavy night"))
+    c102_ok = (res["c102"] == "CALL" and res["delivered"].get("C102", [0, 0, 0]) == res["orders"].get("C102")
+               and not any("C102" in t for t in f.get("Late deliveries", [])))
+    if c102_ok:
+        bonus.append((2, "late order handled"))
+    if not any(sum(v) for v in res["cold_early"].values()):
+        bonus.append((2, "all cold landed after midnight"))
+    if guar and est / guar < 1.0:
+        far = {sid for sid, S in STORES.items() if S["distance_group"] == "far"}
+        tr = sum(1 for t, nbr, lab, stores in res["departures"]
+                 if "new" in DRIVERS[nbr]["route_knowledge"].lower() and far & set(stores))
+        if tr:
+            bonus.append((min(2, tr), "trained a newer driver on a far run"))
+    bonus = [(p, w) for p, w in bonus if p > 0]
+    btotal = min(G["bonus_cap"], sum(p for p, _ in bonus))
+    lost_total = 100 - base
+    usable = max(0, lost_total - protected)
+    used = min(btotal, usable)
+    grade = min(100, base + used)
+    extra = btotal - used if protected == 0 else 0
+    letter = next(L_ for cut, L_ in G["letters"] if grade >= cut)
+    lines.append(f"{'Score':<20}{base:>4}")
+    lines.append(f"{'Bonus':<20}{'+' + str(btotal):>4}   " +
+                 (", ".join(f"{w} +{p}" for p, w in bonus) if bonus else "-"))
+    if protected and btotal > used:
+        lines.append(f"{'':<24}   (bonus can't cancel missed stores or write-ups)")
+    lines.append(f"{'Night grade':<20}{grade:>4}   {letter}")
+    lines.append(f"{'Extra credit':<20}{extra:>4}   (career report / best nights)")
+    return lines
 
 
 def pops(res, shortc):

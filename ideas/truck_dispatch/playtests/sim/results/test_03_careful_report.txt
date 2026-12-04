@@ -163,6 +163,26 @@ D18 Hank start 11:30P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
+| NIGHT GRADE  (draft weights, playtest numbers)                       |
+|----------------------------------------------------------------------|
+| Bucket           Max  Score   Lost points for                        |
+|----------------------------------------------------------------------|
+| Stores served     40     40   -                                      |
+| Cost              25     20   paid hours 11% over par (64:56); 1     |
+|     driver(s) idle on overtime                                       |
+| Freight care      15     15   -                                      |
+| Smooth night      10     10   -                                      |
+| Rules             10     10   -                                      |
+|----------------------------------------------------------------------|
+| Score                 95                                             |
+| Bonus                 +9   clean sweep +3, late order handled +2,    |
+|     all cold landed after midnight +2, trained a newer driver on a   |
+|     far run +2                                                       |
+| Night grade          100   A                                         |
+| Extra credit           4   (career report / best nights)             |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
 | DOCK WAITS  (free up to 20, minor up to 45 min)                      |
 |----------------------------------------------------------------------|
 | [FREE] D13 Vernon P. R3 waited 0:16 at C102's dock (D16 Dottie S.    |

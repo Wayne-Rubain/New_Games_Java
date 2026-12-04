@@ -186,6 +186,25 @@ D18 Hank start 9P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
+| NIGHT GRADE  (draft weights, playtest numbers)                       |
+|----------------------------------------------------------------------|
+| Bucket           Max  Score   Lost points for                        |
+|----------------------------------------------------------------------|
+| Stores served     40      0   10 store(s) short; 3 late deliver(ies) |
+| Cost              25     11   paid hours 25% over par (64:56); 3     |
+|     driver(s) idle on overtime                                       |
+| Freight care      15      0   1 load mistake(s); warm dock 102       |
+|     pallet-hours; 2 extra-freight refusal(s)                         |
+| Smooth night      10      0   6 minor, 3 major                       |
+| Rules             10      5   1 driver over hours (write-up)         |
+|----------------------------------------------------------------------|
+| Score                 16                                             |
+| Bonus                 +0   -                                         |
+| Night grade           16   F                                         |
+| Extra credit           0   (career report / best nights)             |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
 | LATE DELIVERIES                                                      |
 |----------------------------------------------------------------------|
 | B101: D15 Gus N. R2 started unloading 8:04A, after the window        |

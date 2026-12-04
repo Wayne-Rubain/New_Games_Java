@@ -127,6 +127,26 @@ D11 Earl start 10:30P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
+| NIGHT GRADE  (draft weights, playtest numbers)                       |
+|----------------------------------------------------------------------|
+| Bucket           Max  Score   Lost points for                        |
+|----------------------------------------------------------------------|
+| Stores served     40      0   1 store(s) short; 8 store(s) missed    |
+| Cost              25     25   -                                      |
+| Freight care      15     14   1 extra-freight refusal(s)             |
+| Smooth night      10     10   -                                      |
+| Rules             10     10   -                                      |
+|----------------------------------------------------------------------|
+| Score                 59                                             |
+| Bonus                 +7   beat par on paid hours +5, all cold       |
+|     landed after midnight +2                                         |
+|                            (bonus can't cancel missed stores or      |
+|     write-ups)                                                       |
+| Night grade           59   F                                         |
+| Extra credit           0   (career report / best nights)             |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
 | EXTRA FREIGHT REFUSED                                                |
 |----------------------------------------------------------------------|
 | B101: D16 Dottie S. R3 brought 4 extra cooler pallets; store had     |

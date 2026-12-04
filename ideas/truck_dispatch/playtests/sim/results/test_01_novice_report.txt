@@ -168,6 +168,26 @@ D18 Hank start 7P
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
+| NIGHT GRADE  (draft weights, playtest numbers)                       |
+|----------------------------------------------------------------------|
+| Bucket           Max  Score   Lost points for                        |
+|----------------------------------------------------------------------|
+| Stores served     40      0   8 store(s) short; 2 store(s) missed;   |
+|     1 late deliver(ies); Mill Road never called                      |
+| Cost              25     13   paid hours 24% over par (59:09); 2     |
+|     driver(s) idle on overtime                                       |
+| Freight care      15      0   9 load mistake(s); warm dock 61        |
+|     pallet-hours                                                     |
+| Smooth night      10      0   2 minor, 4 major                       |
+| Rules             10      5   1 driver over hours (write-up)         |
+|----------------------------------------------------------------------|
+| Score                 18                                             |
+| Bonus                 +0   -                                         |
+| Night grade           18   F                                         |
+| Extra credit           0   (career report / best nights)             |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
 | LATE DELIVERIES                                                      |
 |----------------------------------------------------------------------|
 | B105: D13 Vernon P. R2 started unloading 8:33A, after the window     |
