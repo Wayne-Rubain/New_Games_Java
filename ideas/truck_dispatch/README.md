@@ -35,6 +35,7 @@ Put one tag at the start of each idea:
 | research_2026-12-03_loads_and_hours.md | Mixed loads (multi-temp reefers) and real delivery hours |
 | rules_for_players.md | Things the game's rules/directions must explain to players |
 | estimate_2026-12-03.md | Claude's time/cost estimate to a marketable v1 |
+| review_2026-12-04_first_screens_and_gameplay.md | Claude's deep dive on the first screens and gameplay: gaps and suggestions (not approved) |
 | tech_platform.md | Engine and language: Godot 4 + C# (decided 12/3), with the reasoning |
 | data/*.csv | Number tables (trucks = tractors + trailers, stores, warehouses, travel_times, drivers); open in Excel, save as CSV |
 
