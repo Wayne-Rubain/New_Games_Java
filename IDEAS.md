@@ -97,6 +97,18 @@ Fleshed out in discussion:
 All truck dispatch / stores / warehouses notes now live in `ideas/truck_dispatch/`
 (one game; start with its README.md). Wayne is working on this one now.
 
+## Space game: a modern take on the classic text space games (Wayne, 2026-12-03)
+- [idea] Modernize the old teletype/BASIC space-patrol games Wayne used to play (the 1970s
+  "Star Trek" text games: galaxy grid of quadrants and sectors, hunt enemy ships, manage
+  energy, shields and torpedoes, dock at bases to refuel). Everyone loves space games.
+- [decided] Cannot be called Star Trek or use anything from it (names, ships, races, look):
+  trademark/copyright. Must be fully original: own name, setting, ships, and characters.
+  The general mechanics (grid map, energy management, turn-based combat) are common to the
+  genre and fine to use.
+- Reference: Old_Code/DS923_disk_U/Download/Game_Ideas/Old_Star_Trek (downloaded classic
+  BASIC games, not Wayne's code).
+- Later: after the truck game and card games. No design yet.
+
 ## Second candidate: Bid Whist (researched 2026-12-02)
 
 ### The game

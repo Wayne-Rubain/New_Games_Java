@@ -83,4 +83,7 @@
 - [decided] Ignored memos come back later as problems.
 
 ## Look
+- [maybe] (Claude, Wayne said save for later 2026-12-03) Optional "teletype mode": show every
+  board as plain text, like the screens/ sketches and the old teletype games. Nostalgia for
+  old-timers, and handy for testing.
 - [maybe] (Claude) 1980s dispatch office look: split-flap, chalkboard, or green-screen boards.
