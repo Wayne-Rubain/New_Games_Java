@@ -10,7 +10,7 @@ map_x / map_y columns in data/stores.csv and data/warehouses.csv.
 +----------------------------------------------------------------------+
 |  MAP                    Monday, Night 1          6:12 PM    Week 1   |
 +----------------------------------------------------------------------+
-| SECTOR D                         : 12          growth -->  SECTOR A  |
+| SECTOR D (NW)                    : N      growth -->   SECTOR A (NE) |
 |                                  :                          *A109 75m|
 |                                  :             *A107 40m             |
 |                                  :                                   |
@@ -18,7 +18,7 @@ map_x / map_y columns in data/stores.csv and data/warehouses.csv.
 |                               *D104 20m                              |
 |                *D108 40m         :                                   |
 |                           [FC]   :   [PW]*A103 20m                   |
-| 9                                :                                 3 |
+| W                                :                                 E |
 |..............................[GW]+...................................|
 |                                  :     *B101 15m                     |
 |                                  :                                   |
@@ -28,8 +28,8 @@ map_x / map_y columns in data/stores.csv and data/warehouses.csv.
 |                                  :                                   |
 |                                  :                                   |
 |                                  :                                   |
-| SECTOR C                         :                                   |
-|      *C110 80m                   : 6                        SECTOR B |
+| SECTOR C (SW)                    :                                   |
+|      *C110 80m                   : S                   SECTOR B (SE) |
 +----------------------------------------------------------------------+
 | GW grocery warehouse  PW perishables  FC fleet center  * store       |
 | 15m = drive time from GW.  Tap a store for its times to the others.  |
@@ -44,7 +44,7 @@ Shows the drive times between the stores in that sector, the ones you'd pair on 
 
 ```
 +----------------------------------------------------------------------+
-|  MAP: SECTOR A  (12 to 3 o'clock)                6:13 PM    Week 1   |
+|  MAP: SECTOR A  (northeast, N to E)              6:13 PM    Week 1   |
 +----------------------------------------------------------------------+
 |                                                                      |
 |                                         *A109 Valley Jct             |
@@ -69,7 +69,9 @@ Shows the drive times between the stores in that sector, the ones you'd pair on 
 ```
 
 Notes
-- Clock-face sectors: A 12-3, B 3-6, C 6-9, D 9-12 around the grocery warehouse.
+- Compass sectors around the grocery warehouse: A = northeast (N to E), B = southeast (E to S),
+  C = southwest (S to W), D = northwest (W to N). Same four quadrants as the old clock-face
+  labels (A 12-3, B 3-6, C 6-9, D 9-12); the map now shows N/E/S/W. (Wayne, 2026-12-04)
 - Drive times are averages from data/travel_times.csv; real times vary (rush hour, weather).
 - The sector view also points out a close store just over the line (B101 is 15m from A103),
   so players don't treat sectors as walls.
