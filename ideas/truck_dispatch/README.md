@@ -34,6 +34,7 @@ Put one tag at the start of each idea:
 | research_2026-12-03.md | Claude's deep dive: similar games + what we may be missing (suggestions, not approved) |
 | research_2026-12-03_loads_and_hours.md | Mixed loads (multi-temp reefers) and real delivery hours |
 | research_2026-12-04_driver_hours.md | How Safeway and Giant (DC, Teamsters Local 639) handled driver hours, pay, unloading in the 1980s |
+| research_2026-12-04_scoring_bars.md | Proposed starting bars (free / minor / major) for the shown scoring items, from 120 simulated nights + grocery grace periods |
 | rules_for_players.md | Things the game's rules/directions must explain to players |
 | estimate_2026-12-03.md | Claude's time/cost estimate to a marketable v1 |
 | review_2026-12-04_first_screens_and_gameplay.md | Claude's deep dive on the first screens and gameplay: gaps and suggestions (not approved) |
