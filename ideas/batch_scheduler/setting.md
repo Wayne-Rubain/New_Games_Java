@@ -20,8 +20,14 @@ like. All company names fictional.
 | [maybe] Hospital | Patient billing, morning census and lab reports for the 7 AM shift change | Reports doctors and nurses need at shift change; can't slip |
 | [maybe] Credit card processor | Authorization file refresh, settlement files to member banks, statements | Fraud file must be fresh; holiday shopping volume spikes |
 
-## Open (to discuss)
-- How the choice works: pick one company for a whole career, or start at one and move to
-  others (a job change between levels)?
-- Which sector is first / the tutorial company (bank suggested: the cleanest deadlines).
+## How the choice works (Wayne, 2026-12-05)
+- [decided] The player starts at one company and changes jobs to companies in other sectors
+  as they move up.
+- [decided] For now, focus on ONE sector: the BANK. All design work is bank-only until Wayne
+  says otherwise.
+
+## TO DECIDE LATER
+- **Sector changes: part of the career, or the player's choice?** Does the game move the player
+  to a new sector at set points on the ladder, or does the player decide when (and whether)
+  to change jobs? (Wayne, 2026-12-05: "We will decide later.")
 - How many sectors in v1 (2-3 suggested; more as later content).
