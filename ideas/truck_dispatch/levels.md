@@ -35,6 +35,16 @@
   and cost (stores_and_warehouses.md, Growth). New warehouses bring new sectors.
 - [idea] The player manages the warehouse managers and gives them direction.
 - [idea] The player may have to replace a manager who doesn't work out and find a replacement.
+- [idea] As district manager, the player writes the weekly goals for the managers below them,
+  the same kind of goals they got on the way up (Wayne, 2026-12-05; goals_and_scoring.md,
+  Weekly goals). Which level title is "district manager" to be worked out.
+- Claude suggestions, not decided:
+  - [maybe] The player sees each manager's scorecard and picks their goals from it. Good goals
+    (aimed at a real weak spot, reachable) make the manager improve; goals that are too hard or
+    aimed at the wrong thing make things worse, and morale drops.
+  - [maybe] The AI managers have personalities like the trainers: one responds to a push, one
+    shuts down if pushed too hard, one meets the goal by cutting corners somewhere else.
+  - [maybe] The player's own grade at this level comes partly from how their managers do.
 
 ## What changes as you progress
 - [decided] Low-level players have fewer things to handle (for example, not all the maintenance

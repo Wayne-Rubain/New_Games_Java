@@ -284,6 +284,10 @@ Open questions:
   1. Store changes for the week (new hours, remodels, new stores; ties to the week's notice in
      shift_flow.md).
   2. Performance items that need tightening up, picked from the player's own results.
+- [decided] To start: 2 goals a week from the player's results, plus 1 company goal (Wayne
+  2026-12-05, "we will see how this works out").
+- [idea] When the player becomes the district manager, they write the weekly goals for the
+  managers below them (Wayne 2026-12-05; see levels.md, Upper management level).
 - Claude suggestions, nothing below decided:
   - [maybe] Arrives as a memo before Monday's shift (In box, screen 10), from the distribution
     manager (character to name later).
