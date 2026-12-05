@@ -101,3 +101,29 @@ What it shows:
 - Cost: 3 trailers left at stores overnight (one fewer each for tomorrow), and drivers came back
   bobtail (3:11 of driving with no trailer; the same drive they'd make anyway).
 - A good planning lesson for the game: drop where the dock isn't needed again soon.
+
+## New test: test_09_expert (2026-12-04)
+An expert plan built from test_08 (drops at the one-load stores), cutting overtime with start
+times: Dottie starts 9:35 PM (both B101 dry loads after the 10 PM crew), Vernon 9:40 PM, Walt
+8:45 PM, Hank 1:00 AM; Ray (done inside his 8 hours) takes C102's cooler run off Walt. Five
+drafts, each fixing what the planner warnings showed.
+
+All plans, 20 nights of luck each:
+
+| Plan | Paid hours | Overtime (avg) | Grade |
+|---|---|---|---|
+| test_09 expert | 65:45-68:47 | 7:18 | 85-100 (A, sometimes B) |
+| test_08 drops | 69:28-72:12 | 9:38 | 100 A |
+| test_03 careful | 71:09-73:02 | 10:42 | 100 A |
+| test_07 no holds | 70:36-72:47 | 10:26 | 84-90 (A/B) |
+| test_06 decent | 74:38-77:23 | 13:23 | 66-71 (C/D) |
+| test_02 novice | 80:31-81:58 | 16:51 | 11-12 F |
+| test_01 novice | 72:47-74:04 | 11:30 | 12-15 F |
+
+- The expert plan saves about 5 paid hours and 3.5 hours of overtime a night over the careful
+  plan, but it's tighter: bad-luck nights bring dock waits and late departures, so its grade
+  swings from 85 to 100, while the careful plan gets 100 every night.
+- Question for Wayne: is that the right balance? Right now saving 5 paid hours (about 7%) is
+  worth only a few points, less than the smooth-night problems a tight plan risks. Options:
+  make the cost bucket reward savings below the target, or let "beat the target" bonus start
+  sooner.

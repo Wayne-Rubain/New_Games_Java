@@ -1,0 +1,46 @@
+# Test 9: an expert player (Claude, 2026-12-04). Built from test_08 (drops at the
+# one-load stores) and aimed at cutting overtime with START TIMES:
+# - B101 gets both dry loads after the 10 PM crew starts, so Dottie starts about two
+#   hours later and her 8 hours cover the late cold runs.
+# - Vernon starts at 9:40 instead of 7:10 (he had over 1.5 hours of idle time, and
+#   arriving after Ray clears A107's dock).
+# - Walt starts at 8:45 (B105's first load at 9:25 PM) so his second load is done
+#   before the frozen arrives at midnight.
+# - Ray (done by 3 AM, inside his 8 hours) takes C102's cooler run off Walt.
+# - Hank starts at 1 AM; his D108 cold waits for TR11 anyway.
+# Fifth draft: fixed what the planner warnings showed on the earlier drafts.
+# Follows the drop rules: full trailers only, never where the next truck needs the dock.
+
+C102: CALL
+
+D16 Dottie start 9:35P
+  R1 T01 TR01 dry          ARRIVE 10:05P   B101 D24
+  R2 T01 TR02 dry                          B101 D21
+  R3 T01 TR09 FROZEN       ARRIVE 1:00A    B101 F8 / B105 F8
+  R4 T01 TR09 COOL                         B101 C16
+D11 Earl start 7:25P
+  R1 T02 TR02 dry                          A103 D24
+  R2 T02 TR02 dry          ARRIVE 10:05P   A103 D18
+  R3 T02 TR08 COOL         ARRIVE 12:00A   A103 C19
+  R4 T02 TR08 COOL                         B105 C16
+D13 Vernon start 9:40P
+  R1 T03 TR03 dry                          A107 D24
+  R2 T03 TR11 multi        ARRIVE 12:45A   A107 F10 C2 / A103 F10
+  R3 T03 TR03 dry                          C102 D13
+D12 Ray start 7:45P
+  R1 T04 TR04 dry                          A109 D13 / A107 D11
+  R2 T04 TR12 multi        ARRIVE 12:45A   A109 D13 C6 F3
+  R3 T04 TR12 multi        ARRIVE 3:45A    C102 D11 C8 F3   # took this off Walt
+D17 Walt start 8:45P
+  R1 T05 TR05 dry          ARRIVE 9:25P    B105 D24
+  R2 T05 TR05 dry                          B105 D19
+  R3 T05 TR07 COOL         ARRIVE 2:40A    A107 C24
+D15 Gus start 7:10P
+  R1 T06 TR06 dry                          C106 D24 DROP
+  R2 T06 TR13 dry                          C110 D24 DROP
+  R3 T06 TR10 multi                        C110 F3 C8 / C106 F3 C8
+D18 Hank start 1:00A
+  R1 T07 TR14 dry                          D108 D24 DROP
+  R2 T07 TR11 multi                        D108 F3 C8
+  R3 T07 TR11 multi        ARRIVE 6:00A    D104 D9 C8 F5
+  R4 T07 TR04 dry                          D104 D13
