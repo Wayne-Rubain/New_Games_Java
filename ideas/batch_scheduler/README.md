@@ -17,6 +17,7 @@ Put one tag at the start of each idea:
 | File | What goes there |
 |---|---|
 | 00_inbox.md | Quick thoughts; sort into topic files later |
+| setting.md | The company and its sector (player picks from several sectors) |
 | research_2026-12-05_deep_dive.md | Claude's deep dive: similar games, structure, objective, what the player schedules, info needed, screens, UI/engine reuse from the truck game (suggestions, not approved) |
 
 More topic files (jobs_and_streams.md, people_and_on_call.md, events_and_abends.md,

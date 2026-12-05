@@ -441,7 +441,8 @@ author said scenarios took the most time) and the abend/restart rules. Guess onl
 
 ## Questions for Wayne (one at a time, when he's ready)
 
-1. Setting: a bank (clean deadlines: Fed, ATMs, branches), an insurance company, or something else?
+1. ANSWERED 2026-12-05 (setting.md): a bank works; the player chooses from several companies,
+   each focused on one sector.
 2. Starting role: operator trainee (abends first, scheduling later) or production control
    analyst (scheduling from night 1)?
 3. Plan style: set priorities/holds and let the night flow (recommended), or hand-place every
