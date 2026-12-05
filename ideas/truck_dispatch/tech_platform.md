@@ -56,6 +56,31 @@ The earlier estimate (estimate_2026-12-03.md) assumed jsprit, a Java routing lib
 likely replacement is Google OR-Tools, whose routing solver handles vehicle routing with
 time windows and has a .NET API. To check when the grader is designed.
 
+### Look and feel (Wayne, 2026-12-05)
+- [decided] The look must be polished. An 1980s look is good if it still looks polished; the
+  style will be played with.
+- [decided] Screens should be very functional, stylish, and fun to work with. Same for the
+  memo screens.
+
+### Lessons from the simulator for the build (Claude, Wayne approved 2026-12-05)
+1. **The Python simulator is the spec.** The test plans and saved reports in playtests/sim
+   become golden tests: the C# core runs the same plans with the same seeds and must match
+   the Python reports. The test plans carry straight over.
+2. **The core runs step by step, not a whole night at once.** It advances the clock in small
+   steps (the 1x/2x/4x speeds), accepts plan changes mid-night (breakdowns, reroutes), and
+   takes events as they happen. Built in from the start; the biggest core design decision.
+3. **Same seed + same player moves = same night.** Replay (screen 9b) just reruns the night;
+   save files work the same way. Nothing extra has to be recorded.
+4. **Pops' plan: port the simple search first.** The trial-and-error search in
+   playtests/sim/pops_plan.py found Night 1's plan in seconds. Port it first; bring in
+   OR-Tools (above) only if the bigger levels outgrow it.
+5. **Prototype the planning screen (screen 5), not the fleet board.** It's where the player
+   spends most of the time and the hardest UI (run editing, trailer picker, timeline, live
+   warnings). If it feels good in Godot, the rest will be easy. (Replaces "prototype the
+   fleet board" at the top of this file.)
+6. **PC first, phones later.** The boards are wide and packed; phones need their own layout
+   (swipe panels), so that's a later port.
+
 ### Hearts_2 is staying Java (for context)
 Godot can't run Java directly (it runs GDScript, C#, C++). For Hearts the recommendation is to stay
 all Java (libGDX or JavaFX display): the tuned AI and its Java test tools are the product, and a
