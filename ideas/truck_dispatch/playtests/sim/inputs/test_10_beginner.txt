@@ -1,0 +1,47 @@
+# Test 10: a real beginner on tonight's (x1.6) orders (Claude, 2026-12-05).
+# Read the rules once, then planned it the obvious way:
+# - everyone starts at 7:00P (Hank too, so the day store at 6 AM runs him long)
+# - each driver takes whole stores, in store order: dry first, then the cold right away
+#   (no ARRIVE times, so cold lands before midnight)
+# - frozen put on a reefer set COOL at A107 (the warehouse won't load it)
+# - multi-temp trailers shared between drivers without checking times
+# - B105's cold squeezed onto one multi-temp (24 pallets on a 22)
+# - Mill Road not called: sent last week's order instead
+# Expected: an F, with lots for Pops to say.
+
+C102: LAST WEEK
+
+D16 Dottie start 7:00P
+  R1 T01 TR01 dry      A103 D24
+  R2 T01 TR01 dry      A103 D18
+  R3 T01 TR10 multi    A103 C19 F3
+D11 Earl start 7:00P
+  R1 T02 TR02 dry      A107 D24
+  R2 T02 TR02 dry      A107 D11
+  R3 T02 TR07 COOL     A107 C24 F10
+  R4 T02 TR07 COOL     A107 C2
+D13 Vernon start 7:00P
+  R1 T03 TR03 dry      B101 D24
+  R2 T03 TR03 dry      B101 D21
+  R3 T03 TR08 COOL     B101 C16
+  R4 T03 TR09 FROZEN   B101 F8
+D12 Ray start 7:00P
+  R1 T04 TR04 dry      B105 D24
+  R2 T04 TR04 dry      B105 D19
+  R3 T04 TR11 multi    B105 C16 F8
+D17 Walt start 7:00P
+  R1 T05 TR05 dry      A109 D24
+  R2 T05 TR12 multi    A109 D2 C6 F3
+  R3 T05 TR05 dry      C106 D24
+  R4 T05 TR12 multi    C106 C8 F3
+D15 Gus start 7:00P
+  R1 T06 TR06 dry      C110 D24
+  R2 T06 TR10 multi    C110 C8 F3
+  R3 T06 TR06 dry      D108 D24
+  R4 T06 TR11 multi    D108 C8 F3
+D18 Hank start 7:00P
+  R1 T07 TR13 dry      C102 D24
+  R2 T07 TR13 dry      C102 D2
+  R3 T07 TR12 multi    C102 C8 F3
+  R4 T07 TR14 dry      D104 D22
+  R5 T07 TR10 multi    D104 C8 F5

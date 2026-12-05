@@ -1,0 +1,42 @@
+# Test 12: a solid player with THREE slips on tonight's orders (Claude, 2026-12-05).
+# Knows the job: every store covered, cold held for most stores, drivers inside the start
+# window, Hank as the late starter. Three slips a busy dispatcher makes:
+# - A103's cooler goes out as soon as it's loaded (forgot the ARRIVE): warm dock
+# - B101's second dry load leaves without an ARRIVE, so it lands before the 10 PM crew
+# - Gus grabs TR02 for C110's dry while Earl still has it out at A103
+# Aimed at a B. Result: C or D (61-73 over 6 nights). Gus waits for TR02, two stores land late,
+# three major problems. One trailer grab costs about 27 points (see test_11 for the same plan without it).
+
+C102: CALL
+
+D16 Dottie start 7:30P
+  R1 T01 TR01 dry                          B101 D24
+  R2 T01 TR01 dry                          B101 D21
+  R3 T01 TR09 FROZEN       ARRIVE 12:00A   B101 F8 / B105 F8 / C102 F3
+  R4 T01 TR09 COOL                         B101 C16
+D11 Earl start 7:40P
+  R1 T02 TR02 dry                          A103 D24
+  R2 T02 TR02 dry          ARRIVE 10:05P   A103 D18
+  R3 T02 TR08 COOL                         A103 C19
+  R4 T02 TR08 COOL                         B105 C16
+D13 Vernon start 7:40P
+  R1 T03 TR03 dry                          A107 D24
+  R2 T03 TR11 multi        ARRIVE 12:05A   A107 F10 C2 / A103 F10
+  R3 T03 TR03 dry                          C102 D13
+D12 Ray start 7:45P
+  R1 T04 TR04 dry                          A109 D13 / A107 D11
+  R2 T04 TR12 multi        ARRIVE 12:45A   A109 D13 C6 F3
+D17 Walt start 7:40P
+  R1 T05 TR05 dry                          B105 D24
+  R2 T05 TR05 dry                          B105 D19
+  R3 T05 TR07 COOL         ARRIVE 1:40A    A107 C24
+  R4 T05 TR07 COOL                         C102 D11 C8
+D15 Gus start 7:40P
+  R1 T06 TR06 dry                          C106 D24
+  R2 T06 TR02 dry                          C110 D24        # grabbed Earl's trailer
+  R3 T06 TR10 multi                        C110 F3 C8 / C106 F3 C8
+D18 Hank start 11:30P
+  R1 T07 TR02 dry                          D108 D24
+  R2 T07 TR11 multi                        D108 F3 C8
+  R3 T07 TR12 multi        ARRIVE 6:00A    D104 D9 C8 F5
+  R4 T07 TR04 dry                          D104 D13

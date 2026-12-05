@@ -1,0 +1,38 @@
+# Pops' plan candidate: best of 20 searches (PopsPlan.cs, 6000 tries each, seeds 1-20; seed 13 won).
+# Paid hours 60:26; hard problems 0, small problems 2. NOT the official target yet:
+# night_01.json still says 69:58 (seed 7 alone). Wayne to decide (see README).
+
+C102: CALL
+
+D11 Earl start 9:15P
+  R1 T01 TR05   B105 D24
+  R2 T01 TR09 FROZEN ARRIVE 11:57P   B101 F8 / B105 F8
+  R3 T01 TR11   A109 D2 C6 F3
+D12 Ray start 7:30P
+  R1 T02 TR04   C106 D24
+  R2 T02 TR06   A103 D13 / A107 D11
+  R3 T02 TR10   D108 C8 F3
+  R4 T02 TR08 COOL   B101 D8 C16
+D13 Vernon start 8:15P
+  R1 T03 TR03   A107 D24
+  R2 T03 TR01   A103 D24 DROP
+  R3 T03 TR08 COOL   A107 C2
+  R4 T03 TR12   C102 C8 F3 / C106 C8 F3
+D15 Gus start 9:00P
+  R1 T04 TR13   D108 D24
+  R2 T04 TR03   C110 D24
+  R3 T04 TR09 COOL   B105 D8 C16
+D16 Dottie start 9:30P
+  R1 T05 TR02   A109 D24 DROP
+  R2 T05 TR14   B101 D13 / B105 D11
+  R3 T05 TR08 COOL   A103 D5 C19
+D17 Walt start 8:45P
+  R1 T06 TR01   B101 D24
+  R2 T06 TR04 ARRIVE 11:30P   C102 D24 DROP
+  R3 T06 TR07 FROZEN   A103 F10 / A107 F10
+  R4 T06 TR07 COOL   A107 C24
+D18 Hank start 2:00A
+  R1 T07 TR10   C110 C8 F3
+  R2 T07 TR05   D104 D22
+  R3 T07 TR11   D104 C8 F5
+
