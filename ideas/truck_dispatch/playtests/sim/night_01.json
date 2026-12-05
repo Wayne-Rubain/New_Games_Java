@@ -164,8 +164,9 @@
     "cover_ot_minutes_per_point": 15,
     "cost_free_pct": 5,
     "cost_pct_per_point": 2,
-    "par_note": "Par paid hours until Pops' plan exists: 8 hrs x roster + 1.5 x overtime for 120% of the estimated work",
+    "par_note": "Target (Wayne 12/5): pops_par_minutes = best of 20 Pops searches (60:26, seed 13) + 5% for normal delays = 63:30. Bonus can't give back cost points.",
     "bonus_cap": 10,
+    "bonus_covers_cost": false,
     "letters": [
       [
         90,
@@ -189,5 +190,5 @@
       ]
     ]
   },
-  "pops_par_minutes": 4198
+  "pops_par_minutes": 3810
 }

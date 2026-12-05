@@ -67,3 +67,8 @@ What it shows:
   per driver, cold right after dry, frozen on a COOL reefer, shared trailers, Mill Road guessed).
 - `test_11_two_slips.txt`, `test_12_three_slips.txt`: a solid player with two / three slips.
 - `pops_plan_best_of_20.txt`: the cheapest clean plan the search has found (60:26).
+
+## Decided (Wayne, 2026-12-05, later)
+- Target 63:30 (best of 20 + 5%) and the bonus can't give back cost points. Both in night_01.json
+  (Python and C#), golden reports redone. See goals_and_scoring.md "Target set".
+- Late-delivery penalty checked at -5/-4/-3/-2: moves the C/D plans only 1-2 points. Still -5.

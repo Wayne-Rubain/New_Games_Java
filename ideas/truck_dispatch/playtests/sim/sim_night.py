@@ -1217,6 +1217,8 @@ def grade_box(res, shortc, missedc, tot_ot, tot_paid, worked, guar, est):
     if dh:
         lose["Rules"].append((dh * G["driver_hours"], f"{dh} driver over hours (write-up)"))
         protected += min(bk["Rules"], dh * G["driver_hours"])
+    if not G.get("bonus_covers_cost", True):   # Wayne 12/5: bonus can't give back cost points
+        protected += min(bk["Cost"], sum(p for p, _ in lose["Cost"]))
 
     lines = ["NIGHT GRADE  (draft weights, playtest numbers)", "-",
              f"{'Bucket':<16}{'Max':>4}{'Score':>7}   Lost points for", "-"]
@@ -1261,7 +1263,7 @@ def grade_box(res, shortc, missedc, tot_ot, tot_paid, worked, guar, est):
     lines.append(f"{'Bonus':<20}{'+' + str(btotal):>4}   " +
                  (", ".join(f"{w} +{p}" for p, w in bonus) if bonus else "-"))
     if protected and btotal > used:
-        lines.append(f"{'':<24}   (bonus can't cancel missed stores or write-ups)")
+        lines.append(f"{'':<24}   (bonus can't cancel missed stores, write-ups or cost)")
     lines.append(f"{'Night grade':<20}{grade:>4}   {letter}")
     lines.append(f"{'Extra credit':<20}{extra:>4}   (career report / best nights)")
     return lines

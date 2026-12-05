@@ -261,6 +261,8 @@ Open questions:
 - [decided] Bonus is capped at +10 a night.
 - [decided] Bonus can't cancel automatic write-ups (driver over hours) or a store missed
   completely.
+- [decided] (Wayne, 2026-12-05) Bonus can't give back cost points either. A safe but costly
+  plan now grades a low A (careful plan 93-95) instead of 100.
 - [decided] The night grade is capped at 100; bonus above that is kept as EXTRA CREDIT toward the
   career report and best-night records (option B: better game play).
 
@@ -318,3 +320,14 @@ Open questions:
 - To discuss: par is on average times, but real nights run longer (delays), so even Pops' own
   plan comes in about 4% over on a real night (cost 22-23 of 25). Options: grade cost against the
   plan's average-time hours (what the player planned), or add ~5% to par for normal delays.
+
+## Target set (Wayne, 2026-12-05)
+- [decided] The cost target = the best of 20 Pops searches (60:26, seed 13) + 5% for normal
+  delays = 63:30 for Night 1 (night_01.json pops_par_minutes 3810; was 69:58 from one search).
+- [decided] Bonus can't give back cost points (bonus_covers_cost false).
+- Result, 20 nights each: Pops' best 99 A, expert 97 A, drops 95 A, careful 94 A, two slips 94 A,
+  no holds 86 B, decent 67 D, three slips 66 D, real beginner 41 F.
+- Checked: late delivery -5 vs -4/-3/-2 moves the C/D plans only 1-2 points each; the jump from
+  two slips (A) to three slips (D) comes from one slip setting off several items at once (2 late
+  stores -10, lost clean-sweep bonus -3, major dock waits -9, extra paid hours -8). Kept at -5
+  until Wayne decides.
