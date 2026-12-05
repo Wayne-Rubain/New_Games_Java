@@ -1,38 +1,40 @@
-# Pops' plan for Monday, Night 1 (computed by pops_plan.py, 6000 tries).
-# The cost goal: the cheapest clean plan found. Paid hours 69:58; hard problems 0, small problems 2.
+# Pops' plan for Monday, Night 1 (computed by PopsPlan.cs, 6000 tries).
+# Best of 60 searches (seeds 1-60; seed 38 won): the cheapest clean plan with nobody idle on
+# overtime that also holds up on 20 real nights (avg grade 97, low 94). Wayne 12/5.
+# The cost goal: the cheapest clean plan found. Paid hours 59:59; hard problems 0, small problems 3.
 # 24 trailer loads. Built by the rules: start window + one late starter,
 # cold after midnight, late order picked last, drops only full trailers.
 
 C102: CALL
 
-D11 Earl start 7:45P
-  R1 T01 TR01   A103 D24
-  R2 T01 TR04   D108 D24
-  R3 T01 TR05   C102 D24
-  R4 T01 TR08 COOL   B101 D8 C16
-  R5 T01 TR02   D104 D22
-D12 Ray start 8:00P
-  R1 T02 TR10 ARRIVE 11:55P   A109 D2 C6 F3
-  R2 T02 TR09 FROZEN   A103 F10 / A107 F10
-D13 Vernon start 7:45P
-  R1 T03 TR05   A109 D24
-  R2 T03 TR06   C106 D24
-  R3 T03 TR07 COOL   B105 D8 C16
-D15 Gus start 9:00P
-  R1 T04 TR13   A103 D13 / A107 D11
-  R2 T04 TR07 COOL   A103 D5 C19
-  R3 T04 TR11   C110 C8 F3
-D16 Dottie start 9:30P
-  R1 T05 TR02   B105 D24
-  R2 T05 TR03   A107 D24 DROP
-  R3 T05 TR12   C102 C8 F3 / C106 C8 F3
-  R4 T05 TR10   D108 C8 F3
-D17 Walt start 8:00P
-  R1 T06 TR14 ARRIVE 8:20P   B101 D24
-  R2 T06 TR08 FROZEN ARRIVE 11:52P   B101 F8 / B105 F8
-  R3 T06 TR08 COOL   A107 C2
-  R4 T06 TR09 COOL   A107 C24
-D18 Hank start 10:15P
-  R1 T07 TR14   B101 D13 / B105 D11
-  R2 T07 TR01   C110 D24
+D11 Earl start 9:15P
+  R1 T01 TR04   A109 D24 DROP
+  R2 T01 TR01   D108 D24
+  R3 T01 TR08 FROZEN   B101 F8 / B105 F8
+D12 Ray start 9:30P
+  R1 T02 TR14   A103 D13 / A107 D11
+  R2 T02 TR02   C102 D24 DROP
+  R3 T02 TR09 COOL   B105 D8 C16
+  R4 T02 TR07 COOL   A107 C2
+D13 Vernon start 8:45P
+  R1 T03 TR01   C106 D24
+  R2 T03 TR08 COOL ARRIVE 11:54P   A107 C24
+  R3 T03 TR12   C102 C8 F3 / C106 C8 F3
+D15 Gus start 7:45P
+  R1 T04 TR02   A107 D24
+  R2 T04 TR03   A103 D24 DROP
+  R3 T04 TR07 COOL   B101 D8 C16
+  R4 T04 TR07 COOL   A103 D5 C19
+D16 Dottie start 9:45P
+  R1 T05 TR13   B101 D24
+  R2 T05 TR13   C110 D24
+  R3 T05 TR11   D108 C8 F3
+D17 Walt start 8:45P
+  R1 T06 TR06   B101 D13 / B105 D11
+  R2 T06 TR11   C110 C8 F3
+  R3 T06 TR09 FROZEN   A103 F10 / A107 F10
+D18 Hank start 2:00A
+  R1 T07 TR05   B105 D24 DROP
+  R2 T07 TR10   A109 D2 C6 F3
   R3 T07 TR12   D104 C8 F5
+  R4 T07 TR06   D104 D22

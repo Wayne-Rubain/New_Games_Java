@@ -9,7 +9,7 @@ It is for testing the rules and screens, not the real game (that will be Godot +
 |---|---|
 | sim_night.py | The simulator |
 | night_01.json | Tonight's orders, the C102 options, and the (PT) playtest rule numbers |
-| inputs/*.txt | Plans to run: test_01/02 novice (old smaller orders), test_03 careful (control), test_04 extra-freight rules, test_05 idle-could-cover, test_06 decent but sloppy, test_07 no holds, test_08 drop trailers, test_09 expert, test_10 real beginner, test_11 two slips, test_12 three slips, pops_plan_night_01 (the target), pops_plan_best_of_20 (60:26 candidate) |
+| inputs/*.txt | Plans to run: test_01/02 novice (old smaller orders), test_03 careful (control), test_04 extra-freight rules, test_05 idle-could-cover, test_06 decent but sloppy, test_07 no holds, test_08 drop trailers, test_09 expert, test_10 real beginner, test_11 two slips, test_12 three slips, pops_plan_night_01 (Pops' plan, 59:59), pops_plan_first_69_58 (the first one), pops_plan_best_of_20 (60:26, idle on OT), pops_plan_no_slack (59:45, runs late on real nights) |
 | pops_plan.py | Builds Pops' plan (the cost goal) for a night: `python pops_plan.py --tries 6000` |
 | FINDINGS_2026-12-04_grading.md | Grades across 20 nights of luck for each plan |
 | results/*_report.txt | Shift reports, one per run |

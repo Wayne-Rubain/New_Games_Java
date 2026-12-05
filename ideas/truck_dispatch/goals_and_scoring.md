@@ -331,3 +331,11 @@ Open questions:
   two slips (A) to three slips (D) comes from one slip setting off several items at once (2 late
   stores -10, lost clean-sweep bonus -3, major dock waits -9, extra paid hours -8). Kept at -5
   until Wayne decides.
+- [decided] (Wayne, 2026-12-05) Pops' plan has no driver idle on overtime and no overtime an idle
+  driver could cover. The search ranks those below real problems (100 per real problem, 1 each).
+- Claude, same night: the cheapest clean plan (59:45) had no slack: 2-3 stores late on most real
+  nights (avg 89 B). So Pops' plan is now the cheapest clean plan that also holds up on 20 real
+  nights (avg grade 95+, no night under 90): 59:59 (best of 60 searches, seed 38), real nights
+  avg 97 A. inputs/pops_plan_night_01.txt. Old plans kept as tests: pops_plan_first_69_58,
+  pops_plan_best_of_20 (idle on OT), pops_plan_no_slack.
+- [open] The target stays 63:30. The rule (best + 5%) would now give 62:59. Wayne to decide.

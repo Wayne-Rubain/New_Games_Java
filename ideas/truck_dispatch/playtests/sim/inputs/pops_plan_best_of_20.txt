@@ -1,6 +1,6 @@
 # Pops' plan candidate: best of 20 searches (PopsPlan.cs, 6000 tries each, seeds 1-20; seed 13 won).
-# Paid hours 60:26; hard problems 0, small problems 2. NOT the official target yet:
-# night_01.json still says 69:58 (seed 7 alone). Wayne to decide (see README).
+# Paid hours 60:26; small problems 2. Kept as a test plan: D16 Dottie is idle on overtime, so
+# Pops' plan is now pops_plan_night_01.txt (59:45, best of 60, nobody idle on overtime).
 
 C102: CALL
 

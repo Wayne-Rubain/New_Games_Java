@@ -196,6 +196,10 @@ def evaluate(path, night_file):
     hard = (short + len(f.get("Late deliveries", [])) + len(f.get("Driver hours", []))
             + len(f.get("Load mistakes", [])) + len(f.get("Schedule rule", []))
             + len(f.get("Drop blocks next delivery", [])) + (res["warm_total"] > 0))
+    # Wayne 12/5: no driver idle on overtime, no overtime an idle driver could cover;
+    # ranked below the real problems: 100 per real problem, 1 per idle item
+    idle = len(f.get("Idle over allowance", [])) + (res["cover_total"] >= R["coverable_ot_slight_minutes"])
+    hard = hard * 100 + idle
     soft = (len(f.get("Dock waits", [])) + len(f.get("Double booking", []))
             + len(f.get("Missed leave times", [])) + len(f.get("Early arrivals", [])))
     return paid, hard, soft, res
