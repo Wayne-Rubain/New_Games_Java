@@ -338,4 +338,4 @@ Open questions:
   nights (avg grade 95+, no night under 90): 59:59 (best of 60 searches, seed 38), real nights
   avg 97 A. inputs/pops_plan_night_01.txt. Old plans kept as tests: pops_plan_first_69_58,
   pops_plan_best_of_20 (idle on OT), pops_plan_no_slack.
-- [open] The target stays 63:30. The rule (best + 5%) would now give 62:59. Wayne to decide.
+- [decided] (Wayne, 2026-12-05) Keep the target at 63:30 for now (the rule, best + 5%, would give 62:59).
