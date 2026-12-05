@@ -50,6 +50,12 @@ D18 Hank start 11:30P
 ------------------------------------------------------------------------
 
 +----------------------------------------------------------------------+
+| PLAN CHECKS (found before the night started)                         |
+|----------------------------------------------------------------------|
+| [INFO] Late starter this week: D18 (allowed: one, for the day store) |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
 | PLANNER WARNINGS (what the planning screen shows, on average times)  |
 |----------------------------------------------------------------------|
 | [Double booking] TR11 was still out with D13 Vernon P. until 1:45A;  |
@@ -141,6 +147,7 @@ D18 Hank start 11:30P
 | Trailers left at stores        3                                     |
 | Bobtail runs                   3                                     |
 | Drop blocks next delivery      0                                     |
+| Schedule rule                  0                                     |
 | Double booking                 1  (0 free, 1 minor, 0 major)         |
 | Dock waits                     1  (1 free, 0 minor, 0 major)         |
 | Door waits                     0                                     |

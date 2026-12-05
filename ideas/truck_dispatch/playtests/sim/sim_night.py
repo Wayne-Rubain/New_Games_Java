@@ -276,6 +276,26 @@ def simulate(plan_path, seed, flat, night_file="night_01.json"):
             issues.append(("PLAN", f"{nbr} {name}: start {fmt(d['start'])} is before "
                                    f"{fmt(earliest)}; used {fmt(earliest)}"))
             d["start"] = earliest
+    # Wayne 12/4: start times are the week's union schedule. All drivers start inside a set
+    # 2-hour window (staggered), except one driver who may always start late (the day store).
+    starts = sorted((drivers[n_]["start"], n_) for n_ in dorder
+                    if "name" in drivers[n_] and drivers[n_]["runs"])
+    win = R["start_window_minutes"]
+    best_cover, best_i = 0, 0
+    for i, (st0, _) in enumerate(starts):
+        cnt = sum(1 for s_, _ in starts if st0 <= s_ <= st0 + win)
+        if cnt > best_cover:
+            best_cover, best_i = cnt, i
+    outside = [n_ for s_, n_ in starts if not (starts[best_i][0] <= s_ <= starts[best_i][0] + win)] if starts else []
+    if len(outside) > R["late_start_drivers_allowed"]:
+        issues.append(("SCHEDULE", f"Start times: {len(outside)} drivers start outside the 2-hour window "
+                                   f"({fmt(starts[best_i][0])}-{fmt(starts[best_i][0] + win)}): "
+                                   f"{', '.join(outside)}. Only {R['late_start_drivers_allowed']} late starter is "
+                                   "allowed (the day store); the week's schedule is set"))
+        flags["Schedule rule"].append(f"{len(outside)} drivers outside the start window")
+    elif outside:
+        issues.append(("INFO", f"Late starter this week: {', '.join(outside)} (allowed: one, for the day store)"))
+
     unused = [n for n in DRIVERS if n not in drivers and n not in night["called_in"]
               and ("all" in DRIVERS[n]["difficulty"] or night["difficulty"] in DRIVERS[n]["difficulty"])]
     for n in unused:
@@ -1079,7 +1099,7 @@ def report(res, plan_name, plan_text):
     # scorecard
     f = res["flags"]
     cats = ["Late deliveries", "Load mistakes", "Extra freight refused", "Overtime an idle driver could cover",
-            "Trailers left at stores", "Bobtail runs", "Drop blocks next delivery", "Double booking", "Dock waits", "Door waits",
+            "Trailers left at stores", "Bobtail runs", "Drop blocks next delivery", "Schedule rule", "Double booking", "Dock waits", "Door waits",
             "Early arrivals", "Warm dock (cold too early)", "Store over receiving room",
             "Driver hours", "Idle over allowance", "C102 handling", "Missed leave times"]
     sc = ["SCORECARD", "-"]

@@ -9,6 +9,8 @@
 # - Ray (done by 3 AM, inside his 8 hours) takes C102's cooler run off Walt.
 # - Hank starts at 1 AM; his D108 cold waits for TR11 anyway.
 # Fifth draft: fixed what the planner warnings showed on the earlier drafts.
+# Sixth draft (Wayne's schedule rule): everyone starts inside 7:40-9:40 PM except
+# Hank, the one late starter for the day store; Earl and Gus moved from 7:25/7:10.
 # Follows the drop rules: full trailers only, never where the next truck needs the dock.
 
 C102: CALL
@@ -18,7 +20,7 @@ D16 Dottie start 9:35P
   R2 T01 TR02 dry                          B101 D21
   R3 T01 TR09 FROZEN       ARRIVE 1:00A    B101 F8 / B105 F8
   R4 T01 TR09 COOL                         B101 C16
-D11 Earl start 7:25P
+D11 Earl start 7:40P
   R1 T02 TR02 dry                          A103 D24
   R2 T02 TR02 dry          ARRIVE 10:05P   A103 D18
   R3 T02 TR08 COOL         ARRIVE 12:00A   A103 C19
@@ -35,7 +37,7 @@ D17 Walt start 8:45P
   R1 T05 TR05 dry          ARRIVE 9:25P    B105 D24
   R2 T05 TR05 dry                          B105 D19
   R3 T05 TR07 COOL         ARRIVE 2:40A    A107 C24
-D15 Gus start 7:10P
+D15 Gus start 7:40P
   R1 T06 TR06 dry                          C106 D24 DROP
   R2 T06 TR13 dry                          C110 D24 DROP
   R3 T06 TR10 multi                        C110 F3 C8 / C106 F3 C8

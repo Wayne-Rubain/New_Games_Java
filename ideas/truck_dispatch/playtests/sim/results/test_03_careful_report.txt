@@ -50,6 +50,12 @@ D18 Hank start 11:30P
 ------------------------------------------------------------------------
 
 +----------------------------------------------------------------------+
+| PLAN CHECKS (found before the night started)                         |
+|----------------------------------------------------------------------|
+| [INFO] Late starter this week: D18 (allowed: one, for the day store) |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
 | PLANNER WARNINGS (what the planning screen shows, on average times)  |
 |----------------------------------------------------------------------|
 | [Tight] TR02 is due back from D11 Earl H. at 11:01P, only 0:29       |
@@ -143,6 +149,7 @@ D18 Hank start 11:30P
 | Trailers left at stores        0                                     |
 | Bobtail runs                   0                                     |
 | Drop blocks next delivery      0                                     |
+| Schedule rule                  0                                     |
 | Double booking                 0                                     |
 | Dock waits                     1  (1 free, 0 minor, 0 major)         |
 | Door waits                     0                                     |

@@ -271,3 +271,9 @@ Open questions:
   hours still gets the automatic write-up, which bonus can't cancel. Wayne to confirm.
 - Buckets now: Stores served 40, Cost 25, Freight care 15, Smooth night 15, Rules 5.
 - Re-run (20 nights each): careful 100 A; no holds 84-90 A/B; decent 66-71 C/D; novices F.
+
+## To think about: rewarding a cheaper plan (Wayne, 2026-12-04)
+- Test 9 (expert) saves about 5 paid hours a night over the careful plan but is tighter, so its
+  grade swings 88-100 while the careful plan always gets 100. Two options to think about:
+  1. Cost bucket gives points for coming in under the target, not only takes them for going over.
+  2. Start the "beat the target" bonus sooner.

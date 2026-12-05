@@ -61,3 +61,12 @@
   - Difficulty: novice 45 min, normal 30, expert 20.
 - [decided] The game is turn-like in certain periods (pre-order, planning) and real-time-ish in
   the run phase (pause/1x/2x/4x). (Wayne, 2026-12-03)
+
+## Weekly schedule (Wayne, 2026-12-04)
+- [decided] The week is planned ahead: driver start times and normal store hours are set for the
+  week.
+- [decided] Changes come with notice (about a week), so the player can plan before that week
+  starts. (Ties to "Two kinds of hours changes" in events_and_problems.md: changes with notice;
+  same-day changes are the rare surprise.)
+- [idea] (Claude) A weekly planning screen before Monday night: set each driver's start time
+  inside the window, pick the late starter, see next week's store-hour changes.

@@ -99,9 +99,20 @@
 ## Driver pay and schedules (Wayne, 2026-12-04; from research_2026-12-04_driver_hours.md)
 - [decided] 8-hour guarantee: a driver who reports is paid at least 8 hours.
 - [decided] Overtime at time-and-a-half (1.5x) for hours past 8 in a night.
-- [decided] No seniority: the dispatcher sets each driver's start time.
+- [changed] No seniority: the dispatcher sets each driver's start time. Narrowed 2026-12-04: start
+  times are a weekly schedule (see "Driver start times" below). Still no seniority.
 - [decided] No Saturday premium: every night of the Monday-Saturday week pays the same.
 - [decided] Drivers unload their own trucks (live unload, Safeway style), and drop trailers are
   allowed too (Giant style) at the multi-dock stores (see stores_and_warehouses.md).
 - Ties to the idle rule (goals_and_scoring.md): drivers stay on the clock, so unworked guarantee
   time is idle time. A driver used for 3 hours still costs 8.
+
+## Driver start times: a weekly schedule (Wayne, 2026-12-04)
+- [decided] The player has limited control over start times. Drivers are union, so they keep a
+  set schedule for at least a week. (Game time is accelerated; in real life it would be more
+  like a month or more.)
+- [decided] Drivers start inside a set window and can be staggered within it: about a 2-hour
+  window (e.g. 7:40-9:40 PM).
+- [decided] One driver may always start late, because of the day store (D104).
+- [decided] The start times can be changed "within reason", planned ahead for the next week.
+- Simulator: flags a plan whose start times break the 2-hour window (more than one late starter).

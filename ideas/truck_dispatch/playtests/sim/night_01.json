@@ -109,7 +109,9 @@
     "coverable_ot_slight_minutes": 30,
     "drop_minutes": 15,
     "swap_extra_minutes": 10,
-    "pull_and_park_minutes": 10
+    "pull_and_park_minutes": 10,
+    "start_window_minutes": 120,
+    "late_start_drivers_allowed": 1
   },
   "orders_note": "Scaled x1.6 on 2026-12-04 so the night's work is about 90-100% of 7 drivers x 8 hours (Wayne: 90-120% target).",
   "bars": {
