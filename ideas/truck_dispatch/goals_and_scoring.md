@@ -278,6 +278,28 @@ Open questions:
   1. Cost bucket gives points for coming in under the target, not only takes them for going over.
   2. Start the "beat the target" bonus sooner.
 
+## Weekly goals from upper management (Wayne, 2026-12-05)
+- [decided] Every week the player gets goals from upper management, so there is always something
+  changing. The memo includes:
+  1. Store changes for the week (new hours, remodels, new stores; ties to the week's notice in
+     shift_flow.md).
+  2. Performance items that need tightening up, picked from the player's own results.
+- Claude suggestions, nothing below decided:
+  - [maybe] Arrives as a memo before Monday's shift (In box, screen 10), from the distribution
+    manager (character to name later).
+  - [maybe] How the goals are picked: rank last week's lost points by scorecard item, take the
+    top 2 as goals ("Dock waits: no more than 3 minor all week"; "Overtime under 8:00 a night").
+  - [maybe] One more goal from the company, not from the player: a cost push, a holiday week, a
+    new store opening. Keeps it changing even for a player doing everything well.
+  - [maybe] A player with no weak spots gets stretch goals ("beat Pops' plan by 3% on 4 nights").
+  - [maybe] Week 1 at level 1: Pops writes the goals, easy ones, to teach how goals work.
+  - [maybe] Every goal is something the scorecard already measures, so the game can check it
+    and the week-so-far screen (9c) can show progress: "Dock waits: 2 of 3 used".
+  - [maybe] Met goals add to the weekly review; missed goals are noted and come back next week.
+    The same goal missed 2-3 weeks in a row becomes a warning.
+- To discuss: how much a met goal is worth on the weekly review, how many goals a week (2-3?),
+  and whether goals count toward promotion.
+
 ## Pops' plan built (Claude, 2026-12-05; best guess, to discuss)
 - playtests/sim/pops_plan.py builds Night 1 plans by the rules (24 loads; start window + one late
   starter; cold after midnight; late order picked last; drops only full trailers at one-load
