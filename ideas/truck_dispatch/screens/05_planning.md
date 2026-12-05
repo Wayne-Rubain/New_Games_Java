@@ -1,105 +1,134 @@
 # Screen 5: Planning (build loads and routes)
 
-The heart of the game. The clock is stopped while you plan. You plan driver by driver: each
-driver gets one or more runs; each run = tractor + trailer + stops. The game fills in the
-times from the average numbers (actual times will vary once the night runs).
-
-Two views, switched with a tab: **Driver plan** (build runs) and **Night timeline** (see the
-whole night at once).
+Redone 2026-12-05 (Claude's best guess, to discuss) with the 12/4 decisions: Night 1's bigger
+orders (24 loads), the weekly start-time schedule, Leave at / Arrive by, auto-filled load
+point / reefer setting / bulkheads, drops (full trailers only), smart trailer pickers,
+timeline tabs, planner warnings, and Pops' plan as the cost target. The first version's
+Earl/C102 mix-up is gone: C102's freight now shows as ready at 11:00 PM.
 
 ## In plain words (Wayne, 2026-12-03)
 Go down the driver roster and give each driver their runs (trips), using the tractors and
 trailers that are available, until the whole night is scoped out. Then press Start night.
-A run = one trip: load at a warehouse, drive to the store(s), unload, come back.
+A run = one trip: load at a warehouse, drive to the store(s), unload (or drop), come back.
 
-## View A: Driver plan
-
-```
-+----------------------------------------------------------------------+
-|  PLANNING  (clock stopped)  Monday, Night 1      6:20 PM    Week 1   |
-+----------------------------------------------------------------------+
-| [Driver plan]  [Night timeline]           Loads left: 11 of 14       |
-+----------------------------------------------------------------------+
-| DRIVER  D16 Dottie S.   FAST/FAST   On duty 7:15 PM   Hrs used 4:05  |
-|----------------------------------------------------------------------|
-| RUN 1  T01 + TR10 multi-temp   Load at PW door 1   7:15-7:45 PM      |
-|   Zones:  FRZ 6 | COOL 16 | DRY 0          = 22 of 22 pallets        |
-|   Stop 1  A107 Lakeview  arr 8:25  unload 55m  done 9:20  window OK  |
-|   Back to GW 10:00 PM                                                |
-|----------------------------------------------------------------------|
-| RUN 2  T01 + TR01 dry van      Preloaded at GW door 2                |
-|   Zones:  DRY 24                           = 24 of 24 pallets        |
-|   Stop 1  B101 Elm Street arr 10:20 unload 45m done 11:05 window OK  |
-|   Back to GW 11:20 PM                                                |
-|----------------------------------------------------------------------|
-| [+ Add run]   [Edit run]   [Remove run]        [Next driver >>]      |
-+----------------------------------------------------------------------+
-| UNASSIGNED ORDERS (pallets)        DRY  COOL  FRZ                    |
-|   B101 Elm Street  (rest)           4    10    5                     |
-|   C102 Mill Road                  NO ORDER YET  [CALL] -> send last  |
-|   A103 Harbor Plaza                26    12    6                     |
-|   ...  (tap to see all)                                              |
-+----------------------------------------------------------------------+
-| CHECKS                                                               |
-|  ! B101 Elm Street: 2nd load still unassigned (19 pallets)           |
-|  ! C110 Summit: no truck yet; opens 10 PM                            |
-|  ok Dottie: 4:05 of 15:00 on duty, 2:20 of 10:00 driving             |
-+----------------------------------------------------------------------+
-| Pops' plan: 14 loads, 7 drivers, no OT    [Ask Pops]  [Start night>>]|
-+----------------------------------------------------------------------+
-```
-
-## View B: Night timeline
-
-One row per driver and per loading door, 6 PM to 8 AM. Shows gaps, overlaps, and door
-conflicts at a glance.
+## 5a: Driver plan
 
 ```
 +----------------------------------------------------------------------+
-|  PLANNING  (clock stopped)  Monday, Night 1      6:30 PM    Week 1   |
+| PLANNING  (clock stopped)    Monday, Night 1       6:20 PM   Week 1  |
 +----------------------------------------------------------------------+
-| [Driver plan]  [Night timeline]                                      |
-|          6P   8P   10P  12A  2A   4A   6A   8A                       |
-|          |    |    |    |    |    |    |    |                        |
-| D16 Dot     [==A107==][=B101=][==A103==] .                           |
-| D12 Ray       [=====A109=====][==B105==]                             |
-| D11 Earl         [==C106==][==C102 SLOW==]                           |
-| D13 Vern            ...not planned yet...                            |
-|----------------------------------------------------------------------|
-| GW door 1   ##  ##   ##                                              |
-| GW door 2      ##  ##                                                |
-| PW door 1   ##     ##  !!  <- two trucks want this door at 11 PM     |
-|----------------------------------------------------------------------|
-| Store windows:  D104 Oak Hill 6A-2P  C110 Summit 10P-6A              |
-|----------------------------------------------------------------------|
-| WHAT'S FREE AT  [<]  10:00 PM  [>]     (drag the marker)             |
-|   Drivers: D16 Dottie (11:00 left)   D11 Earl (12:40 left)           |
-|   Trailers empty in yard: TR10 (GW), TR02 (GW)                       |
-|   Doors open: GW 2, GW 4, PW 3                                       |
+| [Driver plan] [Timeline]  [Week schedule]     Loads left: 18 of 24   |
 +----------------------------------------------------------------------+
-| [<< Driver plan]                  [Ask Pops]      [Start night >>]   |
+| DRIVER D16 Dottie S.  FAST/FAST  Starts 9:35P (this week)  Hrs 3:10  |
+|----------------------------------------------------------------------|
+| RUN 1  T01 + TR01 dry van [v]      Loads at GW (auto)                |
+|   Leave at [ 9:50P ]   or Arrive by [ 10:05P ]                       |
+|   Stop 1  B101 Elm Street  D24       arr 10:05P  unload 0:36  OK     |
+|   Back to GW 10:56P                       [ ] DROP (full trailer)    |
+|----------------------------------------------------------------------|
+| RUN 2  T01 + TR02 dry van [v]      Loads at GW (auto)                |
+|   Stop 1  B101 Elm Street  D21       arr 11:12P  unload 0:36  OK     |
+|   Back to GW 12:03A                                                  |
+|----------------------------------------------------------------------|
+| [+ Add run]  [Edit]  [Remove]                    [Next driver >>]    |
++----------------------------------------------------------------------+
+| UNASSIGNED (pallets)               DRY  COOL  FRZ                    |
+|   A103 Harbor Plaza                 18    19   10                    |
+|   C102 Mill Road (late order)       24     8    3  ready 11:00P      |
+|   ...  (tap to see all 18)                                           |
++----------------------------------------------------------------------+
+| PLANNER WARNINGS (average times)                                     |
+|   ! TR07 due back 1:59A; Gus's R2 needs it 2:10A      TIGHT          |
+|   ! B101: cold lands 11:52P (grace period)              TIGHT        |
+|   ok Dottie: 3:10 of 8:00 straight time; 2:16 of 10:00 driving       |
++----------------------------------------------------------------------+
+| Pops' plan: 69:58 paid hrs   Yours so far: 21:40   [Ask Pops]        |
+|                                                 [Start night >>]     |
 +----------------------------------------------------------------------+
 ```
 
-## How building a run works (draft)
-1. Pick a driver (from the fleet board or "Next driver").
-2. Add a run: pick a tractor and a trailer (dry, reefer, multi-temp).
-3. Multi-temp: set the bulkheads (pallets of frozen / cooler / dry).
-4. Add stops in order; pick how many pallets of each zone go to each stop.
-5. The trailer is loaded in reverse stop order automatically at level 1 (the weak warehouse
-   manager reminder comes in at level 2).
-6. The game fills in load time, travel, unload, return, using the averages, and shows the
-   driver's hours used.
-7. Checks update live: windows missed, store over receiving capacity, driver over hours,
-   door conflicts, loads still unassigned, wrong trailer for the zone (frozen on a dry van).
-8. "Start night" is allowed even if the plan isn't finished (stores with no truck). The
-   trainer warns first (Pops: "You've got stores with no truck, kid. You sure?"). Later runs
-   can be planned while the night is running. (Wayne, 2026-12-03)
+Notes
+- **Loads at** is filled in by the game (cold at PW, dry at GW). The reefer setting and the
+  multi-temp bulkheads are filled in too; the player can change the reefer setting.
+- **Leave at / Arrive by**: set one and the game works out the other from the average drive.
+  The warehouse times the loading to finish just before the truck leaves.
+- **DROP** is only offered for a full trailer going to one store, and greys out with a
+  reason when the next truck would need that dock before the stockers can empty it.
+- The driver line shows his start time for the week (set on the Week schedule tab) and how
+  much of his 8 straight-time hours the runs use; over 8 shows in red as overtime.
+- **Pops' plan** is the cost target for the night (computed; see goals_and_scoring.md).
+
+## 5b: Trailer picker (tap [v] next to the trailer)
+
+```
++----------------------------------------------------------------------+
+| PICK A TRAILER for Dottie R2 (leaves about 11:00P)                   |
++----------------------------------------------------------------------+
+| Trailer  Type         Where      Free at   Next use                  |
+|----------------------------------------------------------------------|
+| TR02     dry van      GW yard    now       -                  [Pick] |
+| TR13     dry van      GW yard    now       -                  [Pick] |
+| TR01     dry van      on road    10:56P    Dottie R1 back     [Pick] |
+| TR03     dry van      at A103    ~10:45P   dropped, crew empty       |
+| TR06     dry van      at C106    tomorrow  left at store             |
+|----------------------------------------------------------------------|
+| Greyed: not free in time, or the wrong type for this load.           |
++----------------------------------------------------------------------+
+```
+
+## 5c: Night timeline (tabs)
+
+One row per driver, tractor, trailer, door, or store dock, 6 PM to 8 AM. Same bars on every
+tab. Drag the marker for "What's free at".
+
+```
++----------------------------------------------------------------------+
+| PLANNING  (clock stopped)    Monday, Night 1       6:30 PM   Week 1  |
++----------------------------------------------------------------------+
+| [Drivers] [Tractors] [Trailers] [Doors] [Store docks]                |
+|----------------------------------------------------------------------|
+|           6P  8P  10P 12A 2A  4A  6A  8A                             |
+|           |   |   |   |   |   |   |   |                              |
+| D16 Dot   .......===U=-=U==-.FFF=..CC=......   (8:31 paid)           |
+| D11 Earl  ..==D-..====U==...CC=U=..=CC=......  (9:01 paid)           |
+| D18 Hank  ..........................==D==CCC=  late starter          |
+|----------------------------------------------------------------------|
+| WHAT'S FREE AT  [<]  10:00 PM  [>]                                   |
+|   Drivers: Earl (back 10:20P), Ray (back 10:41P)                     |
+|   Trailers: TR02, TR13 (GW yard)    Doors: GW 2, GW 4, PW 1-3        |
+|----------------------------------------------------------------------|
+| = driving  U unload  D drop  C cold  F frozen  . off/idle            |
++----------------------------------------------------------------------+
+```
+
+## 5d: Week schedule (before Monday night)
+
+Drivers are union and keep the same start time all week (12/4). Start times are staggered
+inside a 2-hour window; one driver may start late for the day store. Store-hour changes
+for the week (given a week ahead) show here too.
+
+```
++----------------------------------------------------------------------+
+| WEEK SCHEDULE                Week 1 (Mon-Sat)   set before Monday    |
++----------------------------------------------------------------------+
+| Start window: [ 7:40P ] to 9:40P  (2 hours)                          |
+|----------------------------------------------------------------------|
+| Driver           Start    Note                                       |
+| D11 Earl H.      7:40P                                               |
+| D15 Gus N.       7:40P                                               |
+| D12 Ray D.       7:45P                                               |
+| D17 Walt B.      8:45P                                               |
+| D16 Dottie S.    9:35P                                               |
+| D13 Vernon P.    9:40P                                               |
+| D18 Hank R.      1:00A    LATE STARTER (day store D104)              |
+|----------------------------------------------------------------------|
+| Store hours this week: no changes                                    |
+| Next week:  C110 Summit opens 11P (road work)        NOTICE          |
++----------------------------------------------------------------------+
+| [Pops' suggestion]                           [Lock the week >>]      |
++----------------------------------------------------------------------+
+```
 
 ## Notes
-- Trainer line at the bottom: the trainer's plan summary as par (level 1 only). "Ask" is free
-  on novice at level 1.
-- A store needing 2 loads shows "(rest)" after the first is assigned.
-- Close stores lend themselves to repeat runs by one driver (Dottie's night above).
-- On a phone, the three parts (driver plan, unassigned, checks) may be three swipe panels
-  instead of one tall screen.
+- On a phone, the driver plan, unassigned list, and warnings may be three swipe panels.
+- Night 1 numbers come from playtests/sim (the expert test plan and Pops' plan).

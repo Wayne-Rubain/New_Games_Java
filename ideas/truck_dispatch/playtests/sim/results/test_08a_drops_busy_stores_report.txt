@@ -51,6 +51,12 @@ D18 Hank start 11:30P
 ------------------------------------------------------------------------
 
 +----------------------------------------------------------------------+
+| PLAN CHECKS (found before the night started)                         |
+|----------------------------------------------------------------------|
+| [INFO] Late starter this week: D18 (allowed: one, for the day store) |
++----------------------------------------------------------------------+
+
++----------------------------------------------------------------------+
 | PLANNER WARNINGS (what the planning screen shows, on average times)  |
 |----------------------------------------------------------------------|
 | [Tight] TR02 is due back from D13 Vernon P. at 9:36P, only 0:20      |
@@ -150,6 +156,7 @@ D18 Hank start 11:30P
 | Trailers left at stores        2                                     |
 | Bobtail runs                   4                                     |
 | Drop blocks next delivery      0                                     |
+| Schedule rule                  0                                     |
 | Double booking                 0                                     |
 | Dock waits                     2  (0 free, 1 minor, 1 major)         |
 | Door waits                     0                                     |
@@ -179,17 +186,17 @@ D18 Hank start 11:30P
 | Bucket           Max  Score   Lost points for                        |
 |----------------------------------------------------------------------|
 | Stores served     40     40   -                                      |
-| Cost              25     16   paid hours 17% over par (64:56); 3     |
-|     driver(s) idle on overtime                                       |
+| Cost              25     20   paid hours 8% over Pops' plan          |
+|     (69:58); 3 driver(s) idle on overtime                            |
 | Freight care      15     15   -                                      |
 | Smooth night      15     11   1 minor, 1 major                       |
 | Rules              5      5   -                                      |
 |----------------------------------------------------------------------|
-| Score                 87                                             |
+| Score                 91                                             |
 | Bonus                 +9   clean sweep +3, late order handled +2,    |
 |     all cold landed after midnight +2, trained a newer driver on a   |
 |     far run +2                                                       |
-| Night grade           96   A                                         |
+| Night grade          100   A                                         |
 | Extra credit           0   (career report / best nights)             |
 +----------------------------------------------------------------------+
 

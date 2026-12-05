@@ -277,3 +277,18 @@ Open questions:
   grade swings 88-100 while the careful plan always gets 100. Two options to think about:
   1. Cost bucket gives points for coming in under the target, not only takes them for going over.
   2. Start the "beat the target" bonus sooner.
+
+## Pops' plan built (Claude, 2026-12-05; best guess, to discuss)
+- playtests/sim/pops_plan.py builds Night 1 plans by the rules (24 loads; start window + one late
+  starter; cold after midnight; late order picked last; drops only full trailers at one-load
+  stores), tries thousands of variations in the simulator on average times, nudges start times,
+  and keeps the cheapest clean plan (all stores complete, on time, no warm dock, no driver over
+  hours, no schedule or drop-rule breaks). Result: 69:58 paid hours = the cost goal ("par") for
+  Night 1, stored in night_01.json. The plan: inputs/pops_plan_night_01.txt.
+- `--also <plan>` lets a known good plan set the target if it beats the computed one.
+- How it compares (paid hours on average times): expert hand plan 62:26, drop plan 67:36,
+  careful 69:27, Pops' computed plan 69:58. So Pops' plan is a solid, safe plan; an expert can
+  beat it (and earns the "beat Pops' plan" bonus). A real solver could set a tighter target later.
+- To discuss: par is on average times, but real nights run longer (delays), so even Pops' own
+  plan comes in about 4% over on a real night (cost 22-23 of 25). Options: grade cost against the
+  plan's average-time hours (what the player planned), or add ~5% to par for normal delays.

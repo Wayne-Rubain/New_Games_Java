@@ -179,18 +179,17 @@ D18 Hank start 11:30P
 | Bucket           Max  Score   Lost points for                        |
 |----------------------------------------------------------------------|
 | Stores served     40     40   -                                      |
-| Cost              25     20   paid hours 11% over par (64:56); 1     |
-|     driver(s) idle on overtime                                       |
+| Cost              25     24   1 driver(s) idle on overtime           |
 | Freight care      15     15   -                                      |
 | Smooth night      15     15   -                                      |
 | Rules              5      5   -                                      |
 |----------------------------------------------------------------------|
-| Score                 95                                             |
+| Score                 99                                             |
 | Bonus                 +9   clean sweep +3, late order handled +2,    |
 |     all cold landed after midnight +2, trained a newer driver on a   |
 |     far run +2                                                       |
 | Night grade          100   A                                         |
-| Extra credit           4   (career report / best nights)             |
+| Extra credit           8   (career report / best nights)             |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+

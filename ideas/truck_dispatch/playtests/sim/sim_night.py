@@ -1179,11 +1179,12 @@ def grade_box(res, shortc, missedc, tot_ot, tot_paid, worked, guar, est):
     if not res["c102"]:
         lose["Stores served"].append((G["c102_never_called"], "Mill Road never called"))
     # Cost
-    par = guar + 1.5 * max(0, 1.2 * est - guar)
+    # cost goal = Pops' plan (pops_plan.py) when it has been computed; else the rough stand-in
+    par = res["night"].get("pops_par_minutes") or guar + 1.5 * max(0, 1.2 * est - guar)
     over_pct = 100 * (tot_paid - par) / par if par else 0
     if over_pct > G["cost_free_pct"]:
         p = int((over_pct - G["cost_free_pct"]) // G["cost_pct_per_point"]) + 1
-        lose["Cost"].append((p, f"paid hours {over_pct:.0f}% over par ({dur(par)})"))
+        lose["Cost"].append((p, f"paid hours {over_pct:.0f}% over Pops' plan ({dur(par)})"))
     idle_ot = len(f.get("Idle over allowance", []))
     if idle_ot:
         lose["Cost"].append((idle_ot * G["idle_on_ot"], f"{idle_ot} driver(s) idle on overtime"))
@@ -1233,7 +1234,7 @@ def grade_box(res, shortc, missedc, tot_ot, tot_paid, worked, guar, est):
     if shortc == 0 and missedc == 0 and late == 0:
         bonus.append((3, "clean sweep"))
     if tot_paid < par:
-        bonus.append((min(5, int((100 * (par - tot_paid) / par) // 2)), "beat par on paid hours"))
+        bonus.append((min(5, int((100 * (par - tot_paid) / par) // 2)), "beat Pops' plan on paid hours"))
     if guar and est / guar > 1.0 and tot_ot == 0:
         bonus.append((2, "no overtime on a heavy night"))
     c102_ok = (res["c102"] == "CALL" and res["delivered"].get("C102", [0, 0, 0]) == res["orders"].get("C102")

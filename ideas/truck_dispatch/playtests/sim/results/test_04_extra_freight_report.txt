@@ -25,6 +25,7 @@ D11 Earl start 10:30P
 +----------------------------------------------------------------------+
 | PLAN CHECKS (found before the night started)                         |
 |----------------------------------------------------------------------|
+| [INFO] Late starter this week: D11 (allowed: one, for the day store) |
 | [INFO] D12 Ray D. has no runs tonight; still paid 8 hours (roster    |
 |     is fixed, every driver is guaranteed 8)                          |
 | [INFO] D13 Vernon P. has no runs tonight; still paid 8 hours         |
@@ -106,6 +107,8 @@ D11 Earl start 10:30P
 | Overtime an idle driver could cover 0                                |
 | Trailers left at stores        0                                     |
 | Bobtail runs                   0                                     |
+| Drop blocks next delivery      0                                     |
+| Schedule rule                  0                                     |
 | Double booking                 0                                     |
 | Dock waits                     0                                     |
 | Door waits                     0                                     |
@@ -141,8 +144,8 @@ D11 Earl start 10:30P
 | Rules              5      5   -                                      |
 |----------------------------------------------------------------------|
 | Score                 59                                             |
-| Bonus                 +7   beat par on paid hours +5, all cold       |
-|     landed after midnight +2                                         |
+| Bonus                 +7   beat Pops' plan on paid hours +5, all     |
+|     cold landed after midnight +2                                    |
 |                            (bonus can't cancel missed stores or      |
 |     write-ups)                                                       |
 | Night grade           59   F                                         |

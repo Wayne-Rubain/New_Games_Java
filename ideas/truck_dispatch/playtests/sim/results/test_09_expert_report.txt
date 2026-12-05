@@ -201,10 +201,10 @@ D18 Hank start 1:00A
 | Rules              5      5   -                                      |
 |----------------------------------------------------------------------|
 | Score                 86                                             |
-| Bonus                 +9   clean sweep +3, late order handled +2,    |
-|     all cold landed after midnight +2, trained a newer driver on a   |
-|     far run +2                                                       |
-| Night grade           95   A                                         |
+| Bonus                +10   clean sweep +3, beat Pops' plan on paid   |
+|     hours +2, late order handled +2, all cold landed after midnight  |
+|     +2, trained a newer driver on a far run +2                       |
+| Night grade           96   A                                         |
 | Extra credit           0   (career report / best nights)             |
 +----------------------------------------------------------------------+
 
