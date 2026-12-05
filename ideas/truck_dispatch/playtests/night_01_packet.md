@@ -33,7 +33,7 @@ You are the new Assistant Transportation Supervisor (level 1), novice difficulty
 |   (PT) Idle time over 1 hour per driver counts against you.          |
 |                                                                      |
 | TRAILERS                                                             |
-|   Dry van (TR01-06) 24 pallets. Dry goods only.                      |
+|   Dry van (TR01-06, TR13-14) 24 pallets. Dry goods only.             |
 |   Reefer (TR07-09) 24 pallets, ONE temperature per run:              |
 |     set COOL: cooler + dry goods.   set FROZEN: frozen only.         |
 |   Multi-temp (TR10-12) 22 pallets, movable bulkheads:                |
@@ -192,7 +192,7 @@ Pallets by zone. Dist = drive time from the grocery warehouse (GW). Recv = how m
 | D18  Hank R.          avg    avg    avg     avg     avg      15:00   |
 |----------------------------------------------------------------------|
 | TRACTORS                          | TRAILERS                         |
-| T01 ready   T05 ready             | TR01-06 dry van  24p   6 ready   |
+| T01 ready   T05 ready             | TR01-06,13-14 dry 24p  8 ready   |
 | T02 ready   T06 ready             | TR07-09 reefer   24p   3 ready   |
 | T03 ready   T07 ready             | TR10-12 multi    22p   3 ready   |
 | T04 ready   T08 SPARE             |   (bulkheads set at the dock)    |
