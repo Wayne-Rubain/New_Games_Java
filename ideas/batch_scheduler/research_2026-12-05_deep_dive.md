@@ -448,7 +448,8 @@ author said scenarios took the most time) and the abend/restart rules. Guess onl
    from Night 1.
 3. ANSWERED 2026-12-05 (scheduling_model.md): priorities and holds, with drag as a shortcut
    or override.
-4. Does the career-as-timeline (1983 to Y2K) appeal, or a fixed era?
+4. ANSWERED 2026-12-05 (era_and_history.md): career as a timeline, 1983 to Y2K; intro gives
+   history of 1984-2000.
 5. Look: green screen + paper, or the truck game's blend?
 6. The Facebook group: how many people, what devices, and would Wayne post a mock-up there
    early (pasted advice: validate before writing much code)?
