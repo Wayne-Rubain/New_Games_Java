@@ -56,10 +56,11 @@
   as the card games.
 
 ## Drop trailers (tractor/trailer swap) (from research #3, Wayne decided 2026-12-03)
-- [decided] Drop trailers ONLY at stores with multiple docks. (Wayne, 2026-12-03)
+- [changed] Drop trailers ONLY at stores with multiple docks. (Wayne, 2026-12-03) Widened
+  2026-12-04: drops can work at one-dock stores too (see "Drops at one-dock stores" below).
 - [decided] 2 docks is the limit for now; new stores might get 3 (to discuss later).
   (Wayne, 2026-12-03)
-- [dropped] One-dock stores: drop at the dock, picked up by the next truck that also drops off.
+- [revived 2026-12-04] One-dock stores: drop at the dock, picked up by the next truck that also drops off.
   (Dropped 2026-12-03: Wayne limited drops to multi-dock stores.)
 - [decided] Unload time is part of the truck's time on its route. A drop trailer takes a much
   shorter time at the store than a live unload. (Wayne, 2026-12-03)
@@ -196,3 +197,15 @@
   trailer is out of the pool until the store crew empties it and it's brought back (swap on the
   next delivery, or a bobtail run; see research_2026-12-04_trailer_retrieval.md). Best on heavy
   nights when driver hours are tight and there are spare trailers.
+
+## Drops at one-dock stores (Wayne, 2026-12-04)
+- [decided] On really busy nights, even a one-dock store can take a dropped trailer: the driver
+  leaves the trailer at the store and heads back to the warehouse for another trailer and
+  another route.
+- [decided] The dropped trailer gets picked up by another truck when it makes a delivery there
+  (swap), by a bobtail run, or the next day.
+- [maybe] (Claude, to confirm) While a dropped trailer sits at a one-dock store, it holds the
+  dock until the store crew empties it; the crew starts at 10 PM. The next truck swaps it out
+  once it's empty, or waits like any dock wait.
+- [maybe] (Claude, to confirm) A trailer picked up "the next day" is missing from tomorrow
+  night's yard (one fewer trailer to plan with).

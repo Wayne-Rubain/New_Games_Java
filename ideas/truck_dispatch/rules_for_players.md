@@ -7,7 +7,8 @@ rulebook itself. Each line points to where the idea is filed.
 - A store can take more than its board capacity when its night stocking crew is working, but
   the unload takes a little longer (stores_and_warehouses.md). (Wayne, 2026-12-03)
 - Drivers unload their own trucks, so deliveries can arrive before the night crew (e.g., 8 PM).
-- Drop trailers only at multi-dock stores; a drop is much quicker than a live unload.
+- Drop trailers: a drop is much quicker than a live unload. Multi-dock stores, and one-dock
+  stores too on busy nights (updated 2026-12-04); someone has to bring the trailer back.
 
 ## Terse labels (Wayne, 2026-12-04)
 - [decided] Screen labels can stay short (Dist, Recv, TOTAL, 75m). The player only needs them
