@@ -444,8 +444,8 @@ author said scenarios took the most time) and the abend/restart rules. Guess onl
 1. ANSWERED 2026-12-05 (setting.md): a bank works; the player chooses from several companies,
    each focused on one sector. Start at one company, change to other sectors moving up
    (career-driven vs player's choice: TO DECIDE LATER). Work is BANK ONLY for now.
-2. Starting role: operator trainee (abends first, scheduling later) or production control
-   analyst (scheduling from night 1)?
+2. ANSWERED 2026-12-05 (levels.md): operator trainee, with a few light scheduling choices
+   from Night 1.
 3. Plan style: set priorities/holds and let the night flow (recommended), or hand-place every
    job on the timeline like Dependency Hell?
 4. Does the career-as-timeline (1983 to Y2K) appeal, or a fixed era?
