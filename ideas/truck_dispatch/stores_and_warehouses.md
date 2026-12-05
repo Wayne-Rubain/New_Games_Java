@@ -188,3 +188,11 @@
   don't bother him.
 - So store trust and complaints come from freight that misses the stocking window (late, short,
   or missed), not from how the trucks got there.
+
+## Why drop trailers (Wayne, 2026-12-04)
+- [decided] The point of drop trailers is to keep drivers moving: at a multi-dock store the driver
+  drops the loaded trailer and leaves, instead of waiting for a dock or doing a live unload.
+- [idea] (Claude) The trade-off: the driver saves the unload time and any dock wait, but the
+  trailer is out of the pool until the store crew empties it and it's brought back (swap on the
+  next delivery, or a bobtail run; see research_2026-12-04_trailer_retrieval.md). Best on heavy
+  nights when driver hours are tight and there are spare trailers.
