@@ -110,6 +110,8 @@ D18 Hank start 11:00P
 | Load mistakes                  0                                     |
 | Extra freight refused          0                                     |
 | Overtime an idle driver could cover 2                                |
+| Trailers left at stores        0                                     |
+| Bobtail runs                   0                                     |
 | Double booking                 0                                     |
 | Dock waits                     0                                     |
 | Door waits                     0                                     |
@@ -124,6 +126,7 @@ D18 Hank start 11:00P
 | Idle on the clock (all)        46:28                                 |
 | Overtime (hours past 8)        2:23                                  |
 | Paid driver hours (OT x1.5)    59:34                                 |
+| Bobtail driving (no trailer)   0:00                                  |
 | OT an idle driver could cover  1:51 on the plan (DOCKED: your plan)  |
 |                                +0:32 more tonight from delays (not   |
 |     your fault)                                                      |

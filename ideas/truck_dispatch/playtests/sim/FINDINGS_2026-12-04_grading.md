@@ -55,3 +55,31 @@ The grade weights are still the draft; nothing here is decided.
 | No holds | 77-83 | 84-90 | B, sometimes A |
 | Decent, sloppy in spots | 64-69 | 66-71 | C or D |
 | Novices | 11-15 | 11-15 | F |
+
+## Drop trailers test (test_08_drops.txt, 2026-12-04)
+The simulator now supports `DROP` on the last stop of a run (the store crew unloads it after
+10 PM; the trailer holds the one dock until it's empty), swaps (a later drop takes the empty
+home), `BOBTAIL` runs to fetch an empty, and `--night night_01_plus2.json` (2 extra dry vans,
+TR13-TR14). Trailers still at a store at the end of the night are listed.
+
+test_08 = the careful plan with the dry loads to B101, A103 and B105 dropped (two drops each;
+the second swaps the first home).
+
+| Run | Trailers | Paid hours | Overtime | Idle | Short stores | Left at stores | Grade |
+|---|---|---|---|---|---|---|---|
+| Careful (no drops) | 12 | 72:07 | 10:44 | 3:44 | 0 | 0 | 100 A |
+| Drops | 14 (+2) | 73:52 | 11:55 | 7:24 | 0 | 3 | 99 A |
+| Drops | 12 | 71:35 | 10:23 | 12:03 | 3 | 3 | 83 B |
+
+What it shows:
+1. **Drops need spare trailers.** With the normal 12, two drop runs had no trailer and a third
+   run's trailer was still sitting at a store: 3 stores came up short. With 2 extra dry vans it
+   worked.
+2. **Just swapping drops into the same plan doesn't save money.** The drops freed about 2 hours
+   of early-evening driver time, but those drivers then waited for the after-midnight cold wave.
+   Overtime comes from the late work, so paid hours stayed about the same (73:52 vs 72:07).
+3. To pay off, the plan has to be built around drops: e.g. start some drivers later (the early
+   dry wave goes faster with drops), or give the freed drivers runs that would otherwise be
+   overtime for someone else.
+4. Three trailers were still at stores at the end of the night (normal for the last drop at a
+   store; picked up tomorrow) and drivers drove about 1:26 with no trailer coming back from drops.

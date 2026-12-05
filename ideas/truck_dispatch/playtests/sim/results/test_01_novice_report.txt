@@ -145,6 +145,8 @@ D18 Hank start 7P
 | Load mistakes                  9                                     |
 | Extra freight refused          0                                     |
 | Overtime an idle driver could cover 0                                |
+| Trailers left at stores        0                                     |
+| Bobtail runs                   0                                     |
 | Double booking                 3  (0 free, 1 minor, 2 major)         |
 | Dock waits                     1  (0 free, 0 minor, 1 major)         |
 | Door waits                     0                                     |
@@ -159,6 +161,7 @@ D18 Hank start 7P
 | Idle on the clock (all)        40:23                                 |
 | Overtime (hours past 8)        11:31                                 |
 | Paid driver hours (OT x1.5)    73:16                                 |
+| Bobtail driving (no trailer)   0:00                                  |
 | OT an idle driver could cover  0:00 on the plan (none)               |
 |----------------------------------------------------------------------|
 | NIGHT LOAD (target: work = 90% to 120% of the drivers' 8 hours)      |

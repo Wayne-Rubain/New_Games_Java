@@ -1,0 +1,202 @@
+{
+  "name": "Monday, Night 1 (+2 dry vans)",
+  "difficulty": "novice",
+  "called_in": [
+    "D14"
+  ],
+  "orders": {
+    "A103": [
+      42,
+      19,
+      10
+    ],
+    "A107": [
+      35,
+      26,
+      10
+    ],
+    "A109": [
+      26,
+      6,
+      3
+    ],
+    "B101": [
+      45,
+      16,
+      8
+    ],
+    "B105": [
+      43,
+      16,
+      8
+    ],
+    "C106": [
+      24,
+      8,
+      3
+    ],
+    "C110": [
+      24,
+      8,
+      3
+    ],
+    "D104": [
+      22,
+      8,
+      5
+    ],
+    "D108": [
+      24,
+      8,
+      3
+    ]
+  },
+  "late_order": {
+    "store": "C102",
+    "call_arrives": "7:30P",
+    "CALL": [
+      24,
+      8,
+      3
+    ],
+    "LAST WEEK": [
+      26,
+      8,
+      3
+    ],
+    "MINIMUM": [
+      6,
+      2,
+      1
+    ],
+    "freight_ready": "11:00P"
+  },
+  "trailer_start": {
+    "dry van": "GW",
+    "reefer": "PW",
+    "multi-temp reefer": "PW"
+  },
+  "rules": {
+    "doors_open": "6:30P",
+    "earliest_driver_start": "6:30P",
+    "load_minutes": 30,
+    "hook_minutes": 10,
+    "topoff_minutes": 15,
+    "yard_move_minutes": 10,
+    "crew_start": "10:00P",
+    "cold_ok_after": "12:00A",
+    "stores_open": "7:00A",
+    "over_recv_extra_minutes": 15,
+    "half_unload_max_pallets": 12,
+    "new_driver_extra_minutes": 10,
+    "drive_factor": {
+      "fast": 0.9,
+      "average": 1.0,
+      "slow": 1.1
+    },
+    "unload_factor": {
+      "fast": 0.8,
+      "average": 1.0,
+      "slow": 1.2
+    },
+    "max_driving_minutes": 600,
+    "max_on_duty_minutes": 900,
+    "straight_time_minutes": 480,
+    "cold_grace_minutes": 15,
+    "idle_allowance_minutes": 60,
+    "trailer_slack_minutes": 30,
+    "tight_minutes": 15,
+    "coverable_ot_slight_minutes": 30,
+    "drop_minutes": 15,
+    "swap_extra_minutes": 10,
+    "pull_and_park_minutes": 10
+  },
+  "orders_note": "Scaled x1.6 on 2026-12-04 so the night's work is about 90-100% of 7 drivers x 8 hours (Wayne: 90-120% target).",
+  "bars": {
+    "_note": "free up to / minor up to (above = major), per event. Minutes, except pallets for receiving room. Problems that only show up from the night's delays get double the free amount.",
+    "Dock waits": [
+      20,
+      45
+    ],
+    "Door waits": [
+      15,
+      30
+    ],
+    "Early arrivals": [
+      30,
+      90
+    ],
+    "Store over receiving room": [
+      2,
+      5
+    ],
+    "Missed leave times": [
+      30,
+      60
+    ],
+    "Double booking": [
+      15,
+      60
+    ]
+  },
+  "grading": {
+    "_note": "Draft weights (PT), see goals_and_scoring.md. Bonus decided by Wayne 12/4.",
+    "buckets": {
+      "Stores served": 40,
+      "Cost": 25,
+      "Freight care": 15,
+      "Smooth night": 15,
+      "Rules": 5
+    },
+    "short_store": 4,
+    "missed_store": 10,
+    "late_delivery": 5,
+    "c102_never_called": 5,
+    "load_mistake": 3,
+    "warm_pallet_hours_per_point": 2,
+    "refused": 1,
+    "bar_minor": 1,
+    "bar_major": 3,
+    "driver_hours": 5,
+    "idle_on_ot": 1,
+    "cover_ot_minutes_per_point": 15,
+    "cost_free_pct": 5,
+    "cost_pct_per_point": 2,
+    "par_note": "Par paid hours until Pops' plan exists: 8 hrs x roster + 1.5 x overtime for 120% of the estimated work",
+    "bonus_cap": 10,
+    "letters": [
+      [
+        90,
+        "A"
+      ],
+      [
+        80,
+        "B"
+      ],
+      [
+        70,
+        "C"
+      ],
+      [
+        60,
+        "D"
+      ],
+      [
+        0,
+        "F"
+      ]
+    ]
+  },
+  "extra_trailers": [
+    [
+      "TR13",
+      "dry van",
+      24
+    ],
+    [
+      "TR14",
+      "dry van",
+      24
+    ]
+  ]
+}

@@ -9,7 +9,7 @@ It is for testing the rules and screens, not the real game (that will be Godot +
 |---|---|
 | sim_night.py | The simulator |
 | night_01.json | Tonight's orders, the C102 options, and the (PT) playtest rule numbers |
-| inputs/*.txt | Plans to run: test_01/02 novice, test_03 careful (control), test_04 extra-freight rules, test_05 idle-could-cover, test_06 decent but sloppy, test_07 no holds |
+| inputs/*.txt | Plans to run: test_01/02 novice, test_03 careful (control), test_04 extra-freight rules, test_05 idle-could-cover, test_06 decent but sloppy, test_07 no holds, test_08 drop trailers |
 | FINDINGS_2026-12-04_grading.md | Grades across 20 nights of luck for each plan |
 | results/*_report.txt | Shift reports, one per run |
 | FINDINGS_2026-12-04.md | What the first test runs turned up |
@@ -49,6 +49,9 @@ D16 Dottie start 7:35P                       driver number, name, start time
 - Pallets: D = dry, C = cooler, F = frozen.
 - `LEAVE 11:45P` = hold the loaded truck until that time. Or `ARRIVE 12:15A` = when it should
   get to the first stop; the leave time is worked out from the average drive.
+- `DROP` after the last stop's pallets (e.g. `B101 D24 DROP`) leaves the trailer at the store;
+  a later drop there swaps the empty home. `R3 T01 BOBTAIL B101` = tractor alone fetches an empty.
+- `--night night_01_plus2.json` runs the night with 2 extra dry vans (TR13, TR14).
 - PW / GW / PW+GW and COOL / FROZEN are optional: the game works them out from the freight.
 - The report opens with PLANNER WARNINGS: what the planning screen would show, worked out on
   plain average times before the night runs.

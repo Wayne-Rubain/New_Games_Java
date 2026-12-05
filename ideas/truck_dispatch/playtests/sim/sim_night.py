@@ -69,6 +69,7 @@ def read_csv(name):
 STORES = {r["store_id"]: r for r in read_csv("stores.csv")}
 DRIVERS = {r["driver_nbr"]: r for r in read_csv("drivers.csv")}
 UNITS = {r["unit_id"]: r for r in read_csv("trucks.csv")}
+BASE_UNITS = dict(UNITS)
 TT = {}
 for r in read_csv("travel_times.csv"):
     TT[(r["from"], r["to"])] = TT[(r["to"], r["from"])] = int(r["minutes"])
@@ -131,7 +132,7 @@ def parse_plan(path, issues):
 
 def parse_run(text, n, issues):
     run = {"tractor": None, "trailer": None, "temp": None, "load": None, "typeword": None,
-           "leave": None, "arrive": None, "stops": [], "line": n}
+           "leave": None, "arrive": None, "bobtail": False, "stops": [], "line": n}
     head, _, tail = text.partition("/")
     toks = head.split()
     stop_toks, i = [], 0
@@ -157,6 +158,8 @@ def parse_run(text, n, issues):
             run["load"] = t
         elif t in ("DRY", "REEFER", "MULTI", "MULTI-TEMP", "VAN"):
             run["typeword"] = t
+        elif t == "BOBTAIL":
+            run["bobtail"] = True
         else:
             issues.append(("PLAN", f"line {n}: didn't understand '{t}'"))
         i += 1
@@ -168,10 +171,12 @@ def parse_run(text, n, issues):
         if not re.fullmatch(r"[ABCD]\d{3}", p[0]):
             issues.append(("PLAN", f"line {n}: stop '{ch.strip()}' doesn't start with a store number"))
             continue
-        stop = {"store": p[0], "D": 0, "C": 0, "F": 0}
+        stop = {"store": p[0], "D": 0, "C": 0, "F": 0, "drop": False}
         for q in p[1:]:
             mm = re.fullmatch(r"([DCF])(\d{1,2})", q)
-            if mm:
+            if q == "DROP":
+                stop["drop"] = True
+            elif mm:
                 stop[mm.group(1)] += int(mm.group(2))
             else:
                 issues.append(("PLAN", f"line {n}: didn't understand '{q}' at {p[0]}"))
@@ -179,6 +184,14 @@ def parse_run(text, n, issues):
     if not run["stops"]:
         issues.append(("PLAN", f"line {n}: run has no stops; skipped"))
         return None
+    for st_ in run["stops"][:-1]:
+        if st_["drop"]:
+            issues.append(("PLAN", f"line {n}: DROP at {st_['store']} isn't the last stop; the "
+                                   "trailer stays at the store, so only the last stop can be a drop. "
+                                   "Treated as a live unload"))
+            st_["drop"] = False
+    if run["bobtail"]:
+        run["stops"] = run["stops"][:1]
     return run
 
 
@@ -203,8 +216,13 @@ class Slots:
 
 
 # ------------------------------------------------------------------ simulation
-def simulate(plan_path, seed, flat):
-    night = json.load(open(os.path.join(HERE, "night_01.json"), encoding="utf-8"))
+def simulate(plan_path, seed, flat, night_file="night_01.json"):
+    night = json.load(open(os.path.join(HERE, night_file), encoding="utf-8"))
+    UNITS.clear()
+    UNITS.update(BASE_UNITS)
+    for uid, typ, cap in night.get("extra_trailers", []):
+        UNITS[uid] = {"unit_id": uid, "type": typ, "capacity_pallets": str(cap),
+                      "refrigerated": "no" if typ == "dry van" else "yes", "notes": "extra"}
     R = night["rules"]
     rnd = random.Random(seed)
     issues = []   # (kind, text) before the night
@@ -291,6 +309,9 @@ def simulate(plan_path, seed, flat):
     departures = []   # (time, driver, run, stores)
     dstate = {}
     run_spans = defaultdict(list)   # driver -> (start of work, back, run label)
+    dropped = defaultdict(list)      # store -> [{tr, empty_at, at_dock, by, got}]
+    bobtail_min = []                 # (driver run, minutes driven with no trailer)
+    INF = 10 ** 9
     for nbr in dorder:
         d = drivers[nbr]
         if "name" not in d or nbr in night["called_in"]:
@@ -315,6 +336,122 @@ def simulate(plan_path, seed, flat):
     def wait(nbr, t0, t1):
         if t1 > t0:
             trace[nbr].append((t0, t1, "w"))
+
+    def crew_unload(S, pallets):
+        um = float(S["unload_minutes_live"])
+        return um / 2 if pallets <= R["half_unload_max_pallets"] else um
+
+    def do_drop(nbr, run, s, sid, S, tag, who, t, o, c):
+        """Leave the loaded trailer at the store. It holds the dock until the store's night crew
+        (from 10 PM) empties it. If an empty dropped trailer is there, take it home (swap)."""
+        pallets = s["Dg"] + s["Cg"] + s["Fg"]
+        cu = crew_unload(S, pallets)
+        took = next((x for x in dropped[sid] if not x["got"]), None)
+        extra = R["swap_extra_minutes"] if took else 0
+        ds = t
+        for _ in range(4):  # the booking length depends on the start time
+            dd = ds + R["drop_minutes"] + extra
+            empty_at = max(dd, crew) + cu
+            ds2 = docks[sid].earliest(t, empty_at - ds)
+            if ds2 == ds:
+                break
+            ds = ds2
+        took = next((x for x in dropped[sid] if not x["got"]), None)
+        if took and took["empty_at"] > ds:
+            # the trailer there isn't empty yet: wait for it, so the swap can happen
+            ds = max(ds, took["empty_at"])
+        extra = R["swap_extra_minutes"] if took else 0
+        dd = ds + R["drop_minutes"] + extra
+        empty_at = max(dd, crew) + cu
+        if ds > t:
+            msg = f"{tag} waited {dur(ds - t)} at {sid}'s dock (dropped trailer / truck ahead)"
+            flags["Dock waits"].append(msg)
+            events.append((t, msg))
+            wait(nbr, t, ds)
+            dock_trace[sid].append((t, ds, "w"))
+        docks[sid].book(ds, empty_at - ds, tag + " drop")
+        dock_trace[sid].append((dd, empty_at, "U"))
+        trace[nbr].append((ds, dd, "#"))
+        if took:
+            took["got"] = True
+            events.append((ds, f"{tag} swaps at {sid}: drops {run['trailer']}, takes the empty {took['tr']}"))
+        else:
+            events.append((ds, f"{tag} drops {run['trailer']} at {sid} ({pallets} pallets); store crew "
+                               f"unloads it, empty about {fmt(empty_at)}"))
+        dropped[sid].append({"tr": run["trailer"], "empty_at": empty_at, "at_dock": True,
+                             "by": tag, "got": False})
+        trailer_free[run["trailer"]] = (INF, who)
+        trailer_where[run["trailer"]] = sid
+        if ds > c:
+            flags["Late deliveries"].append(f"{sid}: {tag} dropped at {fmt(ds)}, after the window closed ({fmt(c)})")
+        elif c <= opens + 60 and empty_at > opens:
+            flags["Late deliveries"].append(f"{sid}: dropped trailer not unloaded until {fmt(empty_at)}, "
+                                            "after the store opened (7:00A)")
+        # cold rides in the running reefer until the crew unloads it
+        cs = empty_at - cu
+        cold_line = cold_ok - R["cold_grace_minutes"]
+        if cs < cold_line and s["Cg"] + s["Fg"]:
+            S_c, S_f = int(S["cooler_pallets"]), int(S["freezer_pallets"])
+            bc, bf = cold_early[sid]
+            cold_early[sid][0] += s["Cg"]
+            cold_early[sid][1] += s["Fg"]
+            over = (max(0, bc + s["Cg"] - S_c) - max(0, bc - S_c)) + (max(0, bf + s["Fg"] - S_f) - max(0, bf - S_f))
+            if over:
+                warm[sid].append((over, cold_ok - cs, over * (cold_ok - cs) / 60, tag))
+        for z, key in enumerate(("Dg", "Cg", "Fg")):
+            delivered[sid][z] += s[key]
+        for z, key in enumerate(("Dx", "Cx", "Fx")):
+            rejected[sid][z] += s.get(key, 0)
+        return dd, (took["tr"] if took else None)
+
+    def bobtail_run(nbr, d, run, tag, who, t):
+        """Tractor alone goes out, hooks a dropped empty, brings it back."""
+        st = dstate[nbr]
+        sid = run["stops"][0]["store"]
+        tf, tw = tractor_free[run["tractor"]]
+        if tf > t and tw and tw != who:
+            flags["Double booking"].append(f"{run['tractor']} was still out with {tw} until {fmt(tf)}; "
+                                           f"{tag} was ready at {fmt(t)} and waited {dur(tf - t)} for it")
+            wait(nbr, t, tf)
+            t = tf
+        if run.get("leave") and t < run["leave"]:
+            trace[nbr].append((t, run["leave"], "h"))
+            t = run["leave"]
+        t0 = t
+        t = drive(nbr, st["where"], sid, t)
+        bobtail_min.append((tag, t - t0))
+        took = next((x for x in dropped[sid] if not x["got"]), None)
+        if not took:
+            msg = f"{tag}: bobtailed to {sid} but there was no dropped trailer to bring back"
+            flags["Bobtail runs"].append(msg)
+            events.append((t, msg))
+            tr_ = None
+        else:
+            if took["empty_at"] > t:
+                msg = f"{tag} waited {dur(took['empty_at'] - t)} at {sid} for {took['tr']} to be emptied"
+                flags["Dock waits"].append(msg)
+                events.append((t, msg))
+                wait(nbr, t, took["empty_at"])
+                t = took["empty_at"]
+            trace[nbr].append((t, t + R["hook_minutes"], "#"))
+            t += R["hook_minutes"]
+            took["got"] = True
+            tr_ = took["tr"]
+            events.append((t, f"{tag} hooks the empty {tr_} at {sid} (bobtail run)"))
+        nxt = next((r for r in d["runs"][st["i"]:] if not r.get("skip")), None)
+        home = nxt["wh"][0] if nxt else "GW"
+        t = drive(nbr, sid, home, t)
+        st["where"] = home
+        if tr_:
+            trailer_free[tr_] = (t, who)
+            trailer_where[tr_] = home
+        tractor_free[run["tractor"]] = (t, who)
+        events.append((t, f"{tag} back at {home}" + (f" with {tr_}" if tr_ else "")))
+        run_spans[nbr].append((t0, t, run["label"]))
+        st["t"] = st["last"] = t
+        if st["first"] is None:
+            st["first"] = t0
+        return t
 
     heap = [(dstate[n]["t"], i, n) for i, n in enumerate(dstate)]
     heapq.heapify(heap)
@@ -354,9 +491,19 @@ def simulate(plan_path, seed, flat):
             events.append((t, f"{tag}: tractor {run['tractor']} is still out with {tw}; waiting"))
             wait(nbr, t, tf)
             t = tf
+        if run.get("bobtail"):
+            t = bobtail_run(nbr, d, run, tag, who, t)
+            heapq.heappush(heap, (t, st["i"], nbr))
+            continue
         # trailer
         tr = run["trailer"]
         rf, rw = trailer_free[tr]
+        if rf >= INF:
+            flags["Double booking"].append(f"{tr} is still sitting at {trailer_where[tr]} (dropped there); "
+                                           f"{tag} can't use it; run skipped (never came back: waited 9:59 for it)")
+            events.append((t, f"{tag}: {tr} is still at {trailer_where[tr]}; run skipped"))
+            heapq.heappush(heap, (t, st["i"], nbr))
+            continue
         avail = rf
         if trailer_where[tr] != wh_first:
             avail = max(rf, doors_open) + R["yard_move_minutes"]
@@ -417,6 +564,7 @@ def simulate(plan_path, seed, flat):
         if st["first"] is None:
             st["first"] = t
         stores = [s["store"] for s in run["stops"]]
+        swap_tr = None
         departures.append((t, nbr, run["label"], stores))
         events.append((t, f"{tag} leaves {st['where']} with {tr} ({run['ttype']}) for "
                           f"{' / '.join(stores)}"))
@@ -439,6 +587,10 @@ def simulate(plan_path, seed, flat):
                 events.append((arrive, msg))
                 t = o
             pallets = s["Dg"] + s["Cg"] + s["Fg"]
+            if s.get("drop"):
+                t, took = do_drop(nbr, run, s, sid, S, tag, who, t, o, c)
+                swap_tr = took
+                continue
             um = float(S["unload_minutes_live"])
             if pallets <= R["half_unload_max_pallets"]:
                 um /= 2
@@ -458,6 +610,12 @@ def simulate(plan_path, seed, flat):
                 events.append((t, msg))
                 wait(nbr, t, ds)
                 dock_trace[sid].append((t, ds, "w"))
+            for dt_ in dropped[sid]:
+                if dt_["at_dock"] and not dt_["got"] and dt_["empty_at"] <= ds:
+                    dt_["at_dock"] = False
+                    trace[nbr].append((ds, ds + R["pull_and_park_minutes"], "#"))
+                    events.append((ds, f"{tag} pulls the empty {dt_['tr']} off {sid}'s dock and parks it"))
+                    ds += R["pull_and_park_minutes"]
             docks[sid].book(ds, um, tag)
             dock_trace[sid].append((ds, ds + um, "U"))
             trace[nbr].append((ds, ds + um, "U"))
@@ -521,12 +679,22 @@ def simulate(plan_path, seed, flat):
         # back to the next run's warehouse, or GW at the end
         nxt = next((r for r in d["runs"][st["i"]:] if not r.get("skip")), None)
         home = nxt["wh"][0] if nxt else "GW"
+        t0 = t
         t = drive(nbr, pos, home, t)
+        last_drop = run["stops"][-1].get("drop")
+        if last_drop and swap_tr is None:
+            bobtail_min.append((tag, t - t0))
+            events.append((t0, f"{tag} heads back bobtail (no trailer)"))
         st["where"] = home
         events.append((t, f"{tag} back at {home}" + ("" if nxt else ", done for the night")))
         tractor_free[run["tractor"]] = (t, who)
-        trailer_free[tr] = (t, who)
-        trailer_where[tr] = home
+        if not last_drop:
+            trailer_free[tr] = (t, who)
+            trailer_where[tr] = home
+        elif swap_tr:
+            trailer_free[swap_tr] = (t, who)
+            trailer_where[swap_tr] = home
+            events.append((t, f"{tag} brings the empty {swap_tr} home"))
         work = [a for a, b, ch in trace[nbr][trace_mark:] if ch in "-#U"]
         run_spans[nbr].append((min(work) if work else t, t, run["label"]))
         st["t"] = t
@@ -534,6 +702,14 @@ def simulate(plan_path, seed, flat):
         heapq.heappush(heap, (t, st["i"], nbr))
 
     # ---- after the night
+    for sid, lst in dropped.items():
+        for x in lst:
+            if not x["got"]:
+                flags["Trailers left at stores"].append(
+                    f"{x['tr']} still at {sid} (dropped by {x['by']}, empty about {fmt(x['empty_at'])}); "
+                    "picked up tomorrow, one fewer trailer for the next night")
+    for tag_, m in bobtail_min:
+        flags["Bobtail runs"].append(f"{tag_}: {dur(m)} driving with no trailer")
     warm_total = 0.0
     for sid, items in warm.items():
         for over, em, ph, who in items:
@@ -616,7 +792,7 @@ def simulate(plan_path, seed, flat):
             "drivers": drivers, "dorder": dorder, "c102": c102, "seed": seed, "flat": flat,
             "warm_total": warm_total, "work_est": estimate_work(orders, R), "refused": refused,
             "cover_total": cover_total, "cold_early": {k: list(v) for k, v in cold_early.items()},
-            "departures": departures}
+            "departures": departures, "bobtail_total": sum(m for _, m in bobtail_min)}
 
 
 def estimate_work(orders, R):
@@ -646,6 +822,14 @@ def check_run(nbr, run, issues, flags):
         return
     if run["tractor"] == "T08":
         issues.append(("INFO", f"{tag}: using the spare tractor T08"))
+    if run.get("bobtail"):
+        run["ttype"] = "bobtail"
+        run["wh"] = ["GW"]
+        run["trailer"] = None
+        for st_ in run["stops"]:
+            for z in "DCF":
+                st_[z + "g"] = st_[z + "x"] = 0
+        return
     tr = run["trailer"]
     if tr is None or tr not in UNITS or UNITS[tr]["type"] == "tractor":
         issues.append(("PLAN", f"{tag}: no valid trailer ({tr}); run skipped"))
@@ -878,7 +1062,8 @@ def report(res, plan_name, plan_text):
 
     # scorecard
     f = res["flags"]
-    cats = ["Late deliveries", "Load mistakes", "Extra freight refused", "Overtime an idle driver could cover", "Double booking", "Dock waits", "Door waits",
+    cats = ["Late deliveries", "Load mistakes", "Extra freight refused", "Overtime an idle driver could cover",
+            "Trailers left at stores", "Bobtail runs", "Double booking", "Dock waits", "Door waits",
             "Early arrivals", "Warm dock (cold too early)", "Store over receiving room",
             "Driver hours", "Idle over allowance", "C102 handling", "Missed leave times"]
     sc = ["SCORECARD", "-"]
@@ -895,6 +1080,7 @@ def report(res, plan_name, plan_text):
     sc.append(f"{'Idle on the clock (all)':<30} {dur(tot_idle)}")
     sc.append(f"{'Overtime (hours past 8)':<30} {dur(tot_ot)}")
     sc.append(f"{'Paid driver hours (OT x1.5)':<30} {dur(tot_paid)}")
+    sc.append(f"{'Bobtail driving (no trailer)':<30} {dur(res['bobtail_total'])}")
     slight = night["rules"]["coverable_ot_slight_minutes"]
     plan_cov = res.get("plan_cover_total", res["cover_total"])
     verdict = ("none" if plan_cov == 0 else
@@ -1082,9 +1268,10 @@ def main():
     ap.add_argument("plan")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--flat", action="store_true")
+    ap.add_argument("--night", default="night_01.json")
     a = ap.parse_args()
-    res = simulate(a.plan, a.seed, a.flat)
-    avg = simulate(a.plan, 1, True)
+    res = simulate(a.plan, a.seed, a.flat, a.night)
+    avg = simulate(a.plan, 1, True, a.night)
     res["planner"] = [f"[{c}] {t}" for c in PLANNER_CATS for t in avg["flags"].get(c, [])]
     res["plan_cover_total"] = avg["cover_total"]
     res["plan_flags"] = avg["flags"]
@@ -1094,6 +1281,8 @@ def main():
     out = report(res, os.path.basename(a.plan), text)
     os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
     suffix = "_flat" if a.flat else ("" if a.seed == 1 else f"_seed{a.seed}")
+    if a.night != "night_01.json":
+        suffix += "_" + os.path.splitext(a.night)[0].replace("night_01_", "")
     path = os.path.join(HERE, "results", f"{name}{suffix}_report.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(out)
