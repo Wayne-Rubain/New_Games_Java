@@ -51,7 +51,7 @@ Numbers live in data/*.csv (open in Excel). Normal difficulty:
 - 10 stores, all one dock: 4 close (10-20 min), 4 middle (30-45 min), 2 far (60-80 min).
   Store D104 day-window only (noise rule); store C110 no night crew before 10 PM; store C102 slow
   dock crew. ~14 loads a night (1-2 per store).
-- 7 drivers, 8 tractors (one spare for shop days), 12 trailers (6 dry vans, 3 reefers,
+- 7 drivers, 8 tractors (one spare for shop days), 14 trailers (8 dry vans, 3 reefers,
   3 multi-temp reefers). Warehouse preloads the next trailer while trucks are out.
 - Loading doors: grocery 4, perishables 3. Crew panel on the warehouse board (view only at L1).
 - Difficulty changes the numbers too: novice 8 drivers and fewer surprises; expert 6 drivers

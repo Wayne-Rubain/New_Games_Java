@@ -20,7 +20,7 @@ so the miles/trips-left columns are shown greyed out (view only).
 | D18  Hank R.          avg    avg    avg     avg     avg      15:00   |
 |----------------------------------------------------------------------|
 | TRACTORS                          | TRAILERS                         |
-| T01 ready   T05 ready             | TR01-06 dry van  24p   6 ready   |
+| T01 ready   T05 ready             | TR01-06,13-14 dry 24p  8 ready   |
 | T02 ready   T06 ready             | TR07-09 reefer   24p   3 ready   |
 | T03 ready   T07 ready             | TR10-12 multi    22p   3 ready   |
 | T04 ready   T08 SPARE             |   (bulkheads set at the dock)    |

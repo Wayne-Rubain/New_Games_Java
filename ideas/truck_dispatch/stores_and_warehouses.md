@@ -209,3 +209,11 @@
   once it's empty, or waits like any dock wait.
 - [maybe] (Claude, to confirm) A trailer picked up "the next day" is missing from tomorrow
   night's yard (one fewer trailer to plan with).
+- [decided] Only a FULL trailer going to one store gets dropped. A multi-stop run's last stop is
+  a small unload, and the route already has the earlier unloads in its time. (Wayne, 2026-12-04)
+- [decided] Fleet grows by 2 dry vans (TR13, TR14) to make drops workable: 14 trailers at
+  level 1. (Wayne, 2026-12-04)
+- [idea] (Claude, from test_08) At a one-dock store the dropped trailer holds the dock until the
+  crew empties it after 10 PM, so drops work best at stores that get only one dry load before the
+  cold arrives after midnight; at stores with a second dry load, the drop pushes that delivery
+  later.

@@ -19,3 +19,5 @@ TR09,reefer,24,yes,"48 ft, one temperature"
 TR10,multi-temp reefer,22,yes,"48 ft, movable bulkheads: frozen nose / cooler middle / dry rear"
 TR11,multi-temp reefer,22,yes,"48 ft, movable bulkheads: frozen nose / cooler middle / dry rear"
 TR12,multi-temp reefer,22,yes,"48 ft, movable bulkheads: frozen nose / cooler middle / dry rear"
+TR13,dry van,24,no,48 ft; added 2026-12-04 for drop trailers
+TR14,dry van,24,no,48 ft; added 2026-12-04 for drop trailers

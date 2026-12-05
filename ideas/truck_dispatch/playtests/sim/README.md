@@ -51,7 +51,8 @@ D16 Dottie start 7:35P                       driver number, name, start time
   get to the first stop; the leave time is worked out from the average drive.
 - `DROP` after the last stop's pallets (e.g. `B101 D24 DROP`) leaves the trailer at the store;
   a later drop there swaps the empty home. `R3 T01 BOBTAIL B101` = tractor alone fetches an empty.
-- `--night night_01_plus2.json` runs the night with 2 extra dry vans (TR13, TR14).
+- Only a full trailer going to one store can be dropped (Wayne 12/4).
+- `--night <file>` runs a different night file (default night_01.json).
 - PW / GW / PW+GW and COOL / FROZEN are optional: the game works them out from the freight.
 - The report opens with PLANNER WARNINGS: what the planning screen would show, worked out on
   plain average times before the night runs.

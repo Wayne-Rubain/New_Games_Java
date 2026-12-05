@@ -83,3 +83,21 @@ What it shows:
    overtime for someone else.
 4. Three trailers were still at stores at the end of the night (normal for the last drop at a
    store; picked up tomorrow) and drivers drove about 1:26 with no trailer coming back from drops.
+
+
+### Redo with Wayne's rule: full trailers only, fleet now 14 trailers
+| Run | Paid hours | Overtime | Idle | Left at stores | Grade |
+|---|---|---|---|---|---|
+| Careful (no drops) | 72:07 | 10:44 | 3:44 | 0 | 100 A |
+| 8a: drops at the busy two-load stores (B101, A103, B105) | 75:53 | 13:15 | 7:12 | 2 | 96 A |
+| 8: drops at the one-load stores (C106, C110, D108) | 70:39 | 9:46 | 4:07 | 3 | 100 A |
+
+- **Where you drop matters.** At a one-dock store the dropped trailer holds the dock until the
+  crew empties it after 10 PM. At the busy stores that pushed the second dry delivery later and
+  caused a cascade (a 1-hour dock wait at A103): worse than no drops.
+- **At the one-load stores drops paid off:** about 1:30 fewer paid hours and an hour less
+  overtime than the careful plan (Gus's overtime 3:06 -> 2:15). The cold still arrives after
+  midnight, after the crew has emptied the trailer.
+- Cost: 3 trailers left at stores overnight (one fewer each for tomorrow), and drivers came back
+  bobtail (3:11 of driving with no trailer; the same drive they'd make anyway).
+- A good planning lesson for the game: drop where the dock isn't needed again soon.

@@ -891,6 +891,16 @@ def check_run(nbr, run, issues, flags):
     need_pw, need_gw = good["C"] + good["F"] > 0, good["D"] > 0
     want = ["PW"] * need_pw + ["GW"] * need_gw or ["GW"]
     run["wh"] = want  # the game works out where it loads (Wayne 12/4); anything typed is ignored
+    # Wayne 12/4: only a FULL trailer going to one store gets dropped. On a multi-stop run the
+    # last stop is a small unload, and the route already has the earlier unloads in its time.
+    last = run["stops"][-1]
+    if last.get("drop"):
+        loaded = sum(last[z + "g"] for z in "DCF")
+        if len(run["stops"]) > 1 or loaded < cap:
+            issues.append(("PLAN", f"{tag}: DROP only for a full trailer going to one store "
+                                   f"({loaded} of {cap} pallets{', multi-stop run' if len(run['stops']) > 1 else ''}); "
+                                   "treated as a live unload"))
+            last["drop"] = False
 
 
 # ------------------------------------------------------------------ report

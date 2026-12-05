@@ -1,44 +1,42 @@
 +----------------------------------------------------------------------+
-| SHIFT REPORT     Monday, Night 1 (+2 dry vans)     (novice)          |
-| Plan: test_08_drops.txt                                              |
+| SHIFT REPORT     Monday, Night 1     (novice)                        |
+| Plan: test_08a_drops_busy_stores.txt                                 |
 | Times: normal ups and downs, seed 1                                  |
 +----------------------------------------------------------------------+
 
 YOUR PLAN (as typed)
 ------------------------------------------------------------------------
-# Test 8: drop trailers at one-dock stores (Claude, 2026-12-04).
-# The careful plan, but the dry loads to the three busiest close stores (B101, A103,
-# B105) are DROPPED instead of unloaded by the driver. The store crew empties each one
-# after 10 PM. The second drop at each store swaps: it takes the first (empty) trailer
-# home. The second trailer stays at the store until someone brings it back.
-# Run it with the normal 12 trailers, and with --night night_01_plus2.json (2 extra
-# dry vans) to see if drops need more trailers.
-# Drops tie trailers up for hours, so this plan needs 14 trailers: it uses TR13 and
-# TR14, which only exist with --night night_01_plus2.json. With the normal 12, those
-# runs are skipped (shows what happens without spare trailers).
+# Test 8a: FIRST TRY (kept for comparison): drops at the busy two-load stores.
+# rule: only a FULL trailer going to one store gets dropped).
+# The careful plan, but the first full dry load to B101, A103 and B105 is DROPPED
+# (24 of 24 pallets). The store crew empties it after 10 PM. The second, partial dry
+# load to each of those stores is a live unload; that driver pulls the empty off the
+# dock and parks it. Ray fetches one empty with a BOBTAIL run; the other two stay at
+# the stores until tomorrow. Fleet is now 14 trailers (TR13, TR14 added 12/4).
 
 C102: CALL
 
 D16 Dottie start 7:30P
   R1 T01 TR01 dry                          B101 D24 DROP
-  R2 T01 TR02 dry          ARRIVE 10:50P   B101 D21 DROP
+  R2 T01 TR02 dry          ARRIVE 10:50P   B101 D21
   R3 T01 TR09 FROZEN       ARRIVE 12:00A   B101 F8 / B105 F8 / C102 F3
   R4 T01 TR09 COOL                         B101 C16
 D11 Earl start 7:25P
   R1 T02 TR03 dry                          A103 D24 DROP
-  R2 T02 TR13 dry          ARRIVE 10:50P   A103 D18 DROP
+  R2 T02 TR13 dry          ARRIVE 10:50P   A103 D18
   R3 T02 TR08 COOL         ARRIVE 12:00A   A103 C19
   R4 T02 TR08 COOL                         B105 C16
 D13 Vernon start 7:10P
   R1 T03 TR02 dry                          A107 D24
   R2 T03 TR11 multi        ARRIVE 12:05A   A107 F10 C2 / A103 F10
-  R3 T03 TR03 dry                          C102 D13
+  R3 T03 TR13 dry                          C102 D13
 D12 Ray start 7:45P
   R1 T04 TR04 dry                          A109 D13 / A107 D11
   R2 T04 TR12 multi        ARRIVE 12:45A   A109 D13 C6 F3
+  R3 T04 BOBTAIL                           B101          # fetch the empty TR01
 D17 Walt start 7:05P
   R1 T05 TR05 dry                          B105 D24 DROP
-  R2 T05 TR14 dry          ARRIVE 10:55P   B105 D19 DROP
+  R2 T05 TR14 dry          ARRIVE 10:55P   B105 D19
   R3 T05 TR07 COOL         ARRIVE 1:40A    A107 C24
   R4 T05 TR07 COOL                         C102 D11 C8
 D15 Gus start 7:10P
@@ -46,7 +44,7 @@ D15 Gus start 7:10P
   R2 T06 TR06 dry                          C110 D24
   R3 T06 TR10 multi                        C110 F3 C8 / C106 F3 C8
 D18 Hank start 11:30P
-  R1 T07 TR01 dry                          D108 D24
+  R1 T07 TR04 dry                          D108 D24
   R2 T07 TR11 multi                        D108 F3 C8
   R3 T07 TR12 multi        ARRIVE 6:00A    D104 D9 C8 F5
   R4 T07 TR04 dry                          D104 D13
@@ -57,10 +55,16 @@ D18 Hank start 11:30P
 |----------------------------------------------------------------------|
 | [Tight] TR02 is due back from D13 Vernon P. at 9:36P, only 0:20      |
 |     before D16 Dottie S. R2 needs it                                 |
-| [Tight] TR01 is due back from D16 Dottie S. at 11:28P, only 0:02     |
+| [Tight] TR04 is due back from D12 Ray D. at 11:12P, only 0:18        |
 |     before D18 Hank R. R1 needs it                                   |
-| [Dock waits] D13 Vernon P. R3 waited 0:16 at C102's dock (D16        |
+| [Tight] TR11 is due back from D13 Vernon P. at 1:45A, only 0:26      |
+|     before D18 Hank R. R2 needs it                                   |
+| [Dock waits] D11 Earl H. R3 waited 1:08 at A103's dock (D13 Vernon   |
+|     P. R2 unloading)                                                 |
+| [Dock waits] D13 Vernon P. R3 waited 0:18 at C102's dock (D16        |
 |     Dottie S. R3 unloading)                                          |
+| [Missed leave times] D11 Earl H. R3: planned to leave 11:49P,        |
+|     couldn't leave until 12:06A                                      |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -85,13 +89,13 @@ D18 Hank start 11:30P
 |----------------------------------------------------------------------|
 | Driver         Start   Done  OnDty Drive  Idle    OT  Paid Runs      |
 |----------------------------------------------------------------------|
-| D16 Dottie S.   7:30P  4:57A  9:27  3:30  1:52  1:27 10:11  4        |
-| D11 Earl H.     7:25P  4:05A  8:40  3:10  1:36  0:40  9:00  4        |
-| D13 Vernon P.   7:10P  4:42A  9:32  2:58  1:52  1:32 10:19  3        |
-| D12 Ray D.      7:45P  2:58A  7:13  4:48  0:47  0:00  8:00  2        |
-| D17 Walt B.     7:05P  6:36A 11:31  5:05  1:04  3:31 13:16  4        |
-| D15 Gus N.      7:10P  6:14A 11:04  7:24  0:00  3:04 12:36  3        |
-| D18 Hank R.    11:30P  9:10A  9:40  5:09  0:13  1:40 10:31  4        |
+| D16 Dottie S.   7:30P  4:51A  9:21  3:25  1:42  1:21 10:01  4        |
+| D11 Earl H.     7:25P  5:21A  9:56  3:10  2:28  1:56 10:54  4        |
+| D13 Vernon P.   7:10P  4:43A  9:33  3:02  2:02  1:33 10:20  3        |
+| D12 Ray D.      7:45P  3:43A  7:58  5:18  0:02  0:00  8:00  3        |
+| D17 Walt B.     7:05P  6:50A 11:45  5:05  0:47  3:45 13:37  4        |
+| D15 Gus N.      7:10P  6:07A 10:57  7:17  0:00  2:57 12:26  3        |
+| D18 Hank R.    11:30P  9:14A  9:44  5:11  0:12  1:44 10:36  4        |
 |----------------------------------------------------------------------|
 | Paid = at least 8 hours (guarantee) + overtime past 8 at 1.5x.       |
 | Idle counts against you only for drivers on overtime (allowance      |
@@ -103,33 +107,33 @@ D18 Hank start 11:30P
 |----------------------------------------------------------------------|
 |            6P  7P  8P  9P 10P 11P 12A  1A  2A  3A  4A  5A  6A  7A    |
 |           |   |   |   |   |   |   |   |   |   |   |   |   |   |      |
-| D16 Dotti ......#w#wwwwwww##-####-wU-#UU---UUU-###UUU-............   |
-| D11 Earl  .....##w#-wwwwww##-####UUUUU###--UUUU----...............   |
-| D13 Verno ....##--UUUUU-wwwwww##--UUU#UUU##wwwUUUUUU-.............   |
-| D12 Ray D .......#----UUUU-UUU-###----UUUU----....................   |
-| D17 Walt  ....#--w#---www##--###--ww##---UUUUU--####-UUUUUUU-.....   |
-| D15 Gus N ....##--UUUU--###-----UUUU------#-----UUUU--UUU--.......   |
-| D18 Hank  ......................w##--UUUUU---#---UUU--####UUUUU-#-   |
-| GW1 door  ..####.........###....##................##....##........   |
+| D16 Dotti ......#w#wwwwwww##-#UUU##UU-UU---UUU-###UUU-............   |
+| D11 Earl  .....##w#-wwwwww##-UUUUU#wwwwwUUUU##--UUUUU---..........   |
+| D13 Verno ....##--UUUUU-wwwwww##--UUUUUU-#wwwwUUUUUU-.............   |
+| D12 Ray D .......#----UUUU-UUU-###----UUUU-----#-.................   |
+| D17 Walt  ....#--w#---www##--#UUUUU--#--UUUUUUU-#####UUUUUUUU-....   |
+| D15 Gus N ....##--UUUU--###----UUUUU-----##-----UUU--UUU---.......   |
+| D18 Hank  ......................w##--UUUU---#---UUU---##--UUUUU##U   |
+| GW1 door  ..####.........###....#####.......###....##.##..........   |
 | GW2 door  ..####.........###....###...............................   |
-| GW3 door  ..##..........###.....###...............................   |
-| GW4 door  ..##..........###.....###...............................   |
-| PW1 door  ..##...............###...######.###..###..###...........   |
-| PW2 door  ..................#####...............###...............   |
+| GW3 door  ..##..........###.......................................   |
+| GW4 door  ..##..........###.......................................   |
+| PW1 door  ..##...............###...###.....###.###..###...........   |
+| PW2 door  ..................#####........###....###...............   |
 | PW3 door  ....................###.................................   |
-| A103 dock .........UUUUUUUUUU.UUUUUUUUUUU.........................   |
-| A107 dock ........UUUUU....UUU....UUU....UUUUU....................   |
+| A103 dock .........UUUUUUUUUUUUUUU.wwwwwUUUU......................   |
+| A107 dock ........UUUUU....UUU....UUU...UUUUUUU...................   |
 | A109 dock ............UUUU............UUUU........................   |
-| B101 dock .........UUUUUUUUUU..UUUwU..............UUU.............   |
-| B105 dock .........UUUUUUUUUUU.UUUU...UU...UUUU...................   |
-| C102 dock .................................wwwUUUUUU.UUUUUUU......   |
-| C106 dock ........UUUU................................UUU.........   |
-| C110 dock ......................UUUU............UUUU..............   |
-| D104 dock ................................................UUUUU...   |
-| D108 dock ...........................UUUUU.......UUU..............   |
+| B101 dock .........UUUUUUUUUU.UUU..UU.............UUU.............   |
+| B105 dock .........UUUUUUUUUUUUUUUU...UU........UUUUU.............   |
+| C102 dock ................................wwwwUUUUUU.UUUUUUUU.....   |
+| C106 dock ........UUUU...............................UUU..........   |
+| C110 dock .....................UUUUU............UUU...............   |
+| D104 dock ................................................UUUUU..U   |
+| D108 dock ...........................UUUU.......UUU...............   |
 |----------------------------------------------------------------------|
 | Past the right edge (8:00A):                                         |
-|   D18 Hank R. works until 9:10A                                      |
+|   D18 Hank R. works until 9:14A                                      |
 |----------------------------------------------------------------------|
 | # load/hook  - driving  U unloading  w waiting  h holding (planned)  |
 | . idle/off                                                           |
@@ -143,29 +147,29 @@ D18 Hank start 11:30P
 | Load mistakes                  0                                     |
 | Extra freight refused          0                                     |
 | Overtime an idle driver could cover 0                                |
-| Trailers left at stores        3                                     |
-| Bobtail runs                   3                                     |
-| Double booking                 1  (1 free, 0 minor, 0 major)         |
-| Dock waits                     2  (1 free, 1 minor, 0 major)         |
+| Trailers left at stores        2                                     |
+| Bobtail runs                   4                                     |
+| Double booking                 0                                     |
+| Dock waits                     2  (0 free, 1 minor, 1 major)         |
 | Door waits                     0                                     |
 | Early arrivals                 0                                     |
 | Warm dock (cold too early)     0                                     |
 | Store over receiving room      0                                     |
 | Driver hours                   0                                     |
-| Idle over allowance            4                                     |
+| Idle over allowance            3                                     |
 | C102 handling                  0                                     |
-| Missed leave times             1  (1 free, 0 minor, 0 major)         |
+| Missed leave times             3  (3 free, 0 minor, 0 major)         |
 | Warm dock pallet-hours         0.0                                   |
-| Idle on the clock (all)        7:24                                  |
-| Overtime (hours past 8)        11:55                                 |
-| Paid driver hours (OT x1.5)    73:52                                 |
-| Bobtail driving (no trailer)   1:26                                  |
+| Idle on the clock (all)        7:12                                  |
+| Overtime (hours past 8)        13:15                                 |
+| Paid driver hours (OT x1.5)    75:53                                 |
+| Bobtail driving (no trailer)   1:41                                  |
 | OT an idle driver could cover  0:00 on the plan (none)               |
 |----------------------------------------------------------------------|
 | NIGHT LOAD (target: work = 90% to 120% of the drivers' 8 hours)      |
 | Drivers on the roster          7  x 8:00 = 56:00                     |
 | Work the orders need (est.)    51:38  = 92% of 8-hour time           |
-| Work your plan used            60:31  = 108% of 8-hour time          |
+| Work your plan used            62:04  = 111% of 8-hour time          |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -174,30 +178,27 @@ D18 Hank start 11:30P
 | Bucket           Max  Score   Lost points for                        |
 |----------------------------------------------------------------------|
 | Stores served     40     40   -                                      |
-| Cost              25     16   paid hours 14% over par (64:56); 4     |
+| Cost              25     16   paid hours 17% over par (64:56); 3     |
 |     driver(s) idle on overtime                                       |
 | Freight care      15     15   -                                      |
-| Smooth night      15     14   1 minor, 0 major                       |
+| Smooth night      15     11   1 minor, 1 major                       |
 | Rules              5      5   -                                      |
 |----------------------------------------------------------------------|
-| Score                 90                                             |
+| Score                 87                                             |
 | Bonus                 +9   clean sweep +3, late order handled +2,    |
 |     all cold landed after midnight +2, trained a newer driver on a   |
 |     far run +2                                                       |
-| Night grade           99   A                                         |
+| Night grade           96   A                                         |
 | Extra credit           0   (career report / best nights)             |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
 | TRAILERS LEFT AT STORES                                              |
 |----------------------------------------------------------------------|
-| TR14 still at B105 (dropped by D17 Walt B. R2, empty about 12:14A);  |
+| TR05 still at B105 (dropped by D17 Walt B. R1, empty about 10:50P);  |
 |     picked up tomorrow, one fewer trailer for the next night         |
-| TR13 still at A103 (dropped by D11 Earl H. R2, empty about 11:59P);  |
+| TR03 still at A103 (dropped by D11 Earl H. R1, empty about 10:45P);  |
 |     picked up tomorrow, one fewer trailer for the next night         |
-| TR02 still at B101 (dropped by D16 Dottie S. R2, empty about         |
-|     12:03A); picked up tomorrow, one fewer trailer for the next      |
-|     night                                                            |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -206,35 +207,27 @@ D18 Hank start 11:30P
 | D17 Walt B. R1: 0:51 driving with no trailer                         |
 | D11 Earl H. R1: 0:21 driving with no trailer                         |
 | D16 Dottie S. R1: 0:14 driving with no trailer                       |
-+----------------------------------------------------------------------+
-
-+----------------------------------------------------------------------+
-| DOUBLE BOOKING  (free up to 15, minor up to 60 min)                  |
-|----------------------------------------------------------------------|
-| [FREE] (delay) TR01 was still out with D16 Dottie S. until 11:33P;   |
-|     D18 Hank R. R1 was ready at 11:30P and waited 0:03 for it        |
+| D12 Ray D. R3: 0:15 driving with no trailer                          |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
 | DOCK WAITS  (free up to 20, minor up to 45 min)                      |
 |----------------------------------------------------------------------|
-| [FREE] (delay) D16 Dottie S. R3 waited 0:00 at B101's dock (D16      |
-|     Dottie S. R2 drop unloading)                                     |
-| [MINOR] D13 Vernon P. R3 waited 0:30 at C102's dock (D16 Dottie S.   |
+| [MAJOR] D11 Earl H. R3 waited 1:03 at A103's dock (D13 Vernon P. R2  |
+|     unloading)                                                       |
+| [MINOR] D13 Vernon P. R3 waited 0:39 at C102's dock (D16 Dottie S.   |
 |     R3 unloading)                                                    |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
 | IDLE OVER ALLOWANCE                                                  |
 |----------------------------------------------------------------------|
-| D16 Dottie S.: on overtime (1:27) with 1:52 idle on the clock        |
-|     (allowance 1:00), 0:52 over                                      |
-| D11 Earl H.: on overtime (0:40) with 1:36 idle on the clock          |
-|     (allowance 1:00), 0:36 over                                      |
-| D13 Vernon P.: on overtime (1:32) with 1:52 idle on the clock        |
-|     (allowance 1:00), 0:52 over                                      |
-| D17 Walt B.: on overtime (3:31) with 1:04 idle on the clock          |
-|     (allowance 1:00), 0:04 over                                      |
+| D16 Dottie S.: on overtime (1:21) with 1:42 idle on the clock        |
+|     (allowance 1:00), 0:42 over                                      |
+| D11 Earl H.: on overtime (1:56) with 2:28 idle on the clock          |
+|     (allowance 1:00), 1:28 over                                      |
+| D13 Vernon P.: on overtime (1:33) with 2:02 idle on the clock        |
+|     (allowance 1:00), 1:02 over                                      |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -242,6 +235,10 @@ D18 Hank start 11:30P
 |----------------------------------------------------------------------|
 | [FREE] (delay) D12 Ray D. R2: planned to leave 11:38P, couldn't      |
 |     leave until 11:56P                                               |
+| [FREE] (delay) D16 Dottie S. R3: planned to leave 11:46P, couldn't   |
+|     leave until 12:08A                                               |
+| [FREE] D11 Earl H. R3: planned to leave 11:49P, couldn't leave       |
+|     until 12:10A                                                     |
 +----------------------------------------------------------------------+
 
 +----------------------------------------------------------------------+
@@ -249,8 +246,8 @@ D18 Hank start 11:30P
 |----------------------------------------------------------------------|
 | TR02 is due back from D13 Vernon P. at 9:42P, only 0:14 before D16   |
 |     Dottie S. R2 needs it                                            |
-| A103: D11 Earl H. R3's cold lands 12:00A, inside the grace period    |
-|     before midnight                                                  |
+| TR04 is due back from D12 Ray D. at 11:22P, only 0:08 before D18     |
+|     Hank R. R1 needs it                                              |
 +----------------------------------------------------------------------+
 
 NIGHT LOG
@@ -307,104 +304,100 @@ NIGHT LOG
  10:28P  D11 Earl H. R2 leaves GW with TR13 (dry van) for A103
  10:30P  D12 Ray D. R1 unloading at A107 Lakeview: D11 C0 F0 (0:25)
  10:36P  D16 Dottie S. R2 leaves GW with TR02 (dry van) for B101
- 10:49P  D11 Earl H. R2 swaps at A103: drops TR13, takes the empty TR03
- 10:53P  D16 Dottie S. R2 swaps at B101: drops TR02, takes the empty TR01
+ 10:49P  D11 Earl H. R2 pulls the empty TR03 off A103's dock and parks it
+ 10:53P  D16 Dottie S. R2 pulls the empty TR01 off B101's dock and parks it
  10:55P  D13 Vernon P. R2: loading TR11 at PW door 1
- 10:59P  D17 Walt B. R2 swaps at B105: drops TR14, takes the empty TR05
+ 10:57P  D17 Walt B. R2 pulls the empty TR05 off B105's dock and parks it
+ 10:59P  D11 Earl H. R2 unloading at A103 Harbor Plaza: D18 C0 F0 (0:48)
  11:00P  C102's freight is picked (late orders are picked last); ready to load
+ 11:03P  D16 Dottie S. R2 unloading at B101 Elm Street: D21 C0 F0 (0:42)
+ 11:07P  D17 Walt B. R2 unloading at B105 Riverside: D19 C0 F0 (0:58)
  11:22P  D12 Ray D. R1 back at PW
  11:22P  D12 Ray D. R2: to arrive A109 by 12:45A, plan to leave 11:38P
  11:22P  D12 Ray D. R2: TR12 preloaded at PW door 2; hooks up with T04
- 11:25P  D11 Earl H. R2 back at PW
- 11:25P  D11 Earl H. R2 brings the empty TR03 home
- 11:25P  D11 Earl H. R3: to arrive A103 by 12:00A, plan to leave 11:49P
- 11:25P  D11 Earl H. R3: loading TR08 at PW door 2
  11:25P  D13 Vernon P. R2: loaded, holding until 11:35P as planned
+ 11:29P  D15 Gus N. R2 unloading at C110 Summit: D24 C0 F0 (0:53)
  11:30P  D18 Hank R. signs in
- 11:30P  D18 Hank R. R1: trailer TR01 is still out with D16 Dottie S.
- 11:33P  D16 Dottie S. R2 back at PW
- 11:33P  D16 Dottie S. R2 brings the empty TR01 home
- 11:33P  D16 Dottie S. R3: to arrive B101 by 12:00A, plan to leave 11:46P
- 11:33P  D16 Dottie S. R3: loading TR09 at PW door 3
+ 11:32P  D18 Hank R. R1: loading TR04 at GW door 2
  11:35P  D13 Vernon P. R2 leaves PW with TR11 (multi-temp reefer) for A107 / A103
- 11:36P  D15 Gus N. R2 unloading at C110 Summit: D24 C0 F0 (0:52)
- 11:36P  D16 Dottie S. R3: loaded, holding until 11:46P as planned
- 11:39P  D11 Earl H. R3: loaded, holding until 11:49P as planned
  11:41P  D12 Ray D. R2: topping off dry at GW door 1
- 11:43P  D18 Hank R. R1: loading TR01 at GW door 2
- 11:46P  D16 Dottie S. R3 leaves PW with TR09 (reefer) for B101 / B105 / C102
- 11:49P  D11 Earl H. R3 leaves PW with TR08 (reefer) for A103
  11:56P  D12 Ray D. R2 leaves GW with TR12 (multi-temp reefer) for A109
- 12:00A  D11 Earl H. R3 unloading at A103 Harbor Plaza: D0 C19 F0 (0:52)
- 12:02A  D16 Dottie S. R3 waited 0:00 at B101's dock (D16 Dottie S. R2 drop unloading)
- 12:03A  D16 Dottie S. R3 pulls the empty TR02 off B101's dock and parks it
- 12:04A  D13 Vernon P. R2 unloading at A107 Lakeview: D0 C2 F10 (0:32)
- 12:09A  D17 Walt B. R2 back at PW
- 12:09A  D17 Walt B. R2 brings the empty TR05 home
- 12:09A  D17 Walt B. R3: to arrive A107 by 1:40A, plan to leave 1:07A
- 12:13A  D16 Dottie S. R3 unloading at B101 Elm Street: D0 C0 F8 (0:17)
- 12:13A  D18 Hank R. R1 leaves GW with TR01 (dry van) for D108
- 12:27A  D17 Walt B. R3: loading TR07 at PW door 1
- 12:53A  D16 Dottie S. R3 pulls the empty TR14 off B105's dock and parks it
- 12:57A  D13 Vernon P. R2 pulls the empty TR13 off A103's dock and parks it
+ 11:58P  D16 Dottie S. R2 back at PW
+ 11:58P  D16 Dottie S. R3: to arrive B101 by 12:00A, plan to leave 11:46P
+ 11:58P  D16 Dottie S. R3: TR09 preloaded at PW door 2; hooks up with T01
+ 12:00A  D11 Earl H. R2 back at PW
+ 12:00A  D11 Earl H. R3: to arrive A103 by 12:00A, plan to leave 11:49P
+ 12:00A  D11 Earl H. R3: TR08 preloaded at PW door 3; hooks up with T02
+ 12:02A  D18 Hank R. R1 leaves GW with TR04 (dry van) for D108
+ 12:07A  D13 Vernon P. R2 unloading at A107 Lakeview: D0 C2 F10 (0:32)
+ 12:08A  D16 Dottie S. R3 leaves PW with TR09 (reefer) for B101 / B105 / C102
+ 12:10A  D11 Earl H. R3 leaves PW with TR08 (reefer) for A103
+ 12:23A  D11 Earl H. R3 waited 1:03 at A103's dock (D13 Vernon P. R2 unloading)
+ 12:23A  D16 Dottie S. R3 unloading at B101 Elm Street: D0 C0 F8 (0:17)
+ 12:46A  D17 Walt B. R2 back at PW
+ 12:46A  D17 Walt B. R3: to arrive A107 by 1:40A, plan to leave 1:07A
+ 12:46A  D17 Walt B. R3: loading TR07 at PW door 1
+ 12:46A  D18 Hank R. R1 unloading at D108 Cedar Park: D24 C0 F0 (0:48)
  12:57A  D17 Walt B. R3: loaded, holding until 1:07A as planned
- 12:58A  D18 Hank R. R1 unloading at D108 Cedar Park: D24 C0 F0 (0:48)
+ 12:59A  D13 Vernon P. R2 unloading at A103 Harbor Plaza: D0 C0 F10 (0:26)
+  1:00A  D12 Ray D. R2 unloading at A109 Valley Junction: D13 C6 F3 (0:51)
   1:03A  D16 Dottie S. R3 unloading at B105 Riverside: D0 C0 F8 (0:22)
-  1:03A  D11 Earl H. R3 back at PW
-  1:03A  D11 Earl H. R4: loading TR08 at PW door 1
-  1:03A  D12 Ray D. R2 unloading at A109 Valley Junction: D13 C6 F3 (0:46)
-  1:07A  D13 Vernon P. R2 unloading at A103 Harbor Plaza: D0 C0 F10 (0:28)
   1:07A  D17 Walt B. R3 leaves PW with TR07 (reefer) for A107
-  1:33A  D11 Earl H. R4 leaves PW with TR08 (reefer) for B105
-  1:45A  D17 Walt B. R3 unloading at A107 Lakeview: D0 C24 F0 (1:13)
-  1:55A  D13 Vernon P. R2 back at GW
-  1:55A  D13 Vernon P. R3: TR03 preloaded at GW door 3; hooks up with T03
-  2:03A  D15 Gus N. R2 back at PW
-  2:03A  D15 Gus N. R3: TR10 preloaded at PW door 1; hooks up with T06
-  2:05A  D13 Vernon P. R3 leaves GW with TR03 (dry van) for C102
-  2:13A  D15 Gus N. R3 leaves PW with TR10 (multi-temp reefer) for C110 / C106
-  2:16A  D11 Earl H. R4 unloading at B105 Riverside: D0 C16 F0 (0:58)
+  1:25A  D11 Earl H. R3 unloading at A103 Harbor Plaza: D0 C19 F0 (0:50)
+  1:43A  D17 Walt B. R3 unloading at A107 Lakeview: D0 C24 F0 (1:17)
+  1:47A  D13 Vernon P. R2 back at GW
+  1:47A  D13 Vernon P. R3: TR13 preloaded at GW door 1; hooks up with T03
+  1:57A  D15 Gus N. R2 back at PW
+  1:57A  D15 Gus N. R3: TR10 preloaded at PW door 1; hooks up with T06
+  1:57A  D13 Vernon P. R3 leaves GW with TR13 (dry van) for C102
+  2:07A  D15 Gus N. R3 leaves PW with TR10 (multi-temp reefer) for C110 / C106
+  2:13A  D13 Vernon P. R3 waited 0:39 at C102's dock (D16 Dottie S. R3 unloading)
   2:16A  D16 Dottie S. R3 unloading at C102 Mill Road: D0 C0 F3 (0:35)
-  2:21A  D13 Vernon P. R3 waited 0:30 at C102's dock (D16 Dottie S. R3 unloading)
-  2:46A  D18 Hank R. R1 back at PW
-  2:46A  D18 Hank R. R2: TR11 preloaded at PW door 1; hooks up with T07
-  2:51A  D13 Vernon P. R3 unloading at C102 Mill Road: D13 C0 F0 (1:37)
-  2:56A  D18 Hank R. R2 leaves PW with TR11 (multi-temp reefer) for D108
-  2:58A  D12 Ray D. R2 back at GW, done for the night
+  2:26A  D11 Earl H. R3 back at PW
+  2:26A  D11 Earl H. R4: loading TR08 at PW door 1
+  2:34A  D18 Hank R. R1 back at PW
+  2:34A  D18 Hank R. R2: TR11 preloaded at PW door 2; hooks up with T07
+  2:44A  D18 Hank R. R2 leaves PW with TR11 (multi-temp reefer) for D108
+  2:52A  D13 Vernon P. R3 unloading at C102 Mill Road: D13 C0 F0 (1:37)
+  2:56A  D11 Earl H. R4 leaves PW with TR08 (reefer) for B105
+  3:04A  D12 Ray D. R2 back at GW
   3:20A  D16 Dottie S. R3 back at PW
   3:20A  D16 Dottie S. R4: loading TR09 at PW door 1
-  3:32A  D17 Walt B. R3 back at PW
-  3:32A  D17 Walt B. R4: loading TR07 at PW door 2
-  3:44A  D15 Gus N. R3 unloading at C110 Summit: D0 C8 F3 (0:35)
+  3:29A  D12 Ray D. R3 hooks the empty TR01 at B101 (bobtail run)
+  3:37A  D18 Hank R. R2 unloading at D108 Cedar Park: D0 C8 F3 (0:26)
+  3:38A  D15 Gus N. R3 unloading at C110 Summit: D0 C8 F3 (0:35)
+  3:38A  D17 Walt B. R3 back at PW
+  3:38A  D17 Walt B. R4: loading TR07 at PW door 2
+  3:40A  D11 Earl H. R4 unloading at B105 Riverside: D0 C16 F0 (0:55)
+  3:43A  D12 Ray D. R3 back at GW with TR01
   3:50A  D16 Dottie S. R4 leaves PW with TR09 (reefer) for B101
-  3:52A  D18 Hank R. R2 unloading at D108 Cedar Park: D0 C8 F3 (0:28)
-  4:04A  D16 Dottie S. R4 unloading at B101 Elm Street: D0 C16 F0 (0:38)
-  4:05A  D11 Earl H. R4 back at GW, done for the night
-  4:14A  D17 Walt B. R4: topping off dry at GW door 1
-  4:29A  D17 Walt B. R4 leaves GW with TR07 (reefer) for C102
-  4:42A  D13 Vernon P. R3 back at GW, done for the night
-  4:46A  D17 Walt B. R4 unloading at C102 Mill Road: D11 C8 F0 (1:34)
-  4:57A  D16 Dottie S. R4 back at GW, done for the night
-  5:01A  D15 Gus N. R3 unloading at C106 Pine Crossing: D0 C8 F3 (0:29)
-  5:12A  D18 Hank R. R2 back at PW
-  5:12A  D18 Hank R. R3: to arrive D104 by 6:00A, plan to leave 5:40A
-  5:12A  D18 Hank R. R3: TR12 preloaded at PW door 1; hooks up with T07
-  5:31A  D18 Hank R. R3: topping off dry at GW door 1
-  5:46A  D18 Hank R. R3 leaves GW with TR12 (multi-temp reefer) for D104
-  6:09A  D18 Hank R. R3 unloading at D104 Oak Hill: D9 C8 F5 (1:00)
-  6:14A  D15 Gus N. R3 back at GW, done for the night
-  6:36A  D17 Walt B. R4 back at GW, done for the night
-  7:30A  D18 Hank R. R3 back at GW
-  7:30A  D18 Hank R. R4: TR04 preloaded at GW door 4; hooks up with T07
-  7:40A  D18 Hank R. R4 leaves GW with TR04 (dry van) for D104
-  8:01A  D18 Hank R. R4 unloading at D104 Oak Hill: D13 C0 F0 (0:48)
-  9:10A  D18 Hank R. R4 back at GW, done for the night
+  4:05A  D16 Dottie S. R4 unloading at B101 Elm Street: D0 C16 F0 (0:33)
+  4:21A  D17 Walt B. R4: topping off dry at GW door 1
+  4:36A  D17 Walt B. R4 leaves GW with TR07 (reefer) for C102
+  4:43A  D13 Vernon P. R3 back at GW, done for the night
+  4:51A  D16 Dottie S. R4 back at GW, done for the night
+  4:55A  D15 Gus N. R3 unloading at C106 Pine Crossing: D0 C8 F3 (0:29)
+  4:56A  D17 Walt B. R4 unloading at C102 Mill Road: D11 C8 F0 (1:37)
+  5:00A  D18 Hank R. R2 back at PW
+  5:00A  D18 Hank R. R3: to arrive D104 by 6:00A, plan to leave 5:40A
+  5:00A  D18 Hank R. R3: loading TR12 at PW door 1
+  5:15A  D18 Hank R. R3: topping off dry at GW door 1
+  5:21A  D11 Earl H. R4 back at GW, done for the night
+  5:30A  D18 Hank R. R3: loaded, holding until 5:40A as planned
+  5:40A  D18 Hank R. R3 leaves GW with TR12 (multi-temp reefer) for D104
+  6:02A  D18 Hank R. R3 unloading at D104 Oak Hill: D9 C8 F5 (1:00)
+  6:07A  D15 Gus N. R3 back at GW, done for the night
+  6:50A  D17 Walt B. R4 back at GW, done for the night
+  7:24A  D18 Hank R. R3 back at GW
+  7:24A  D18 Hank R. R4: TR04 preloaded at GW door 1; hooks up with T07
+  7:34A  D18 Hank R. R4 leaves GW with TR04 (dry van) for D104
+  7:56A  D18 Hank R. R4 unloading at D104 Oak Hill: D13 C0 F0 (0:58)
+  9:14A  D18 Hank R. R4 back at GW, done for the night
 ------------------------------------------------------------------------
 
 +----------------------------------------------------------------------+
 | POPS SAYS                                                            |
 |----------------------------------------------------------------------|
-| You gave the same rig to two drivers. One of 'em sat around waiting. |
 | Trucks stacked up at a one-dock store. Space 'em out.                |
 | Drivers standing around on the clock. I pay 'em to drive, not to     |
 |     drink coffee.                                                    |

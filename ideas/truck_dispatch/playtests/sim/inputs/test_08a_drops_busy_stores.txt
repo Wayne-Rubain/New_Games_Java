@@ -1,0 +1,42 @@
+# Test 8a: FIRST TRY (kept for comparison): drops at the busy two-load stores.
+# rule: only a FULL trailer going to one store gets dropped).
+# The careful plan, but the first full dry load to B101, A103 and B105 is DROPPED
+# (24 of 24 pallets). The store crew empties it after 10 PM. The second, partial dry
+# load to each of those stores is a live unload; that driver pulls the empty off the
+# dock and parks it. Ray fetches one empty with a BOBTAIL run; the other two stay at
+# the stores until tomorrow. Fleet is now 14 trailers (TR13, TR14 added 12/4).
+
+C102: CALL
+
+D16 Dottie start 7:30P
+  R1 T01 TR01 dry                          B101 D24 DROP
+  R2 T01 TR02 dry          ARRIVE 10:50P   B101 D21
+  R3 T01 TR09 FROZEN       ARRIVE 12:00A   B101 F8 / B105 F8 / C102 F3
+  R4 T01 TR09 COOL                         B101 C16
+D11 Earl start 7:25P
+  R1 T02 TR03 dry                          A103 D24 DROP
+  R2 T02 TR13 dry          ARRIVE 10:50P   A103 D18
+  R3 T02 TR08 COOL         ARRIVE 12:00A   A103 C19
+  R4 T02 TR08 COOL                         B105 C16
+D13 Vernon start 7:10P
+  R1 T03 TR02 dry                          A107 D24
+  R2 T03 TR11 multi        ARRIVE 12:05A   A107 F10 C2 / A103 F10
+  R3 T03 TR13 dry                          C102 D13
+D12 Ray start 7:45P
+  R1 T04 TR04 dry                          A109 D13 / A107 D11
+  R2 T04 TR12 multi        ARRIVE 12:45A   A109 D13 C6 F3
+  R3 T04 BOBTAIL                           B101          # fetch the empty TR01
+D17 Walt start 7:05P
+  R1 T05 TR05 dry                          B105 D24 DROP
+  R2 T05 TR14 dry          ARRIVE 10:55P   B105 D19
+  R3 T05 TR07 COOL         ARRIVE 1:40A    A107 C24
+  R4 T05 TR07 COOL                         C102 D11 C8
+D15 Gus start 7:10P
+  R1 T06 TR06 dry                          C106 D24
+  R2 T06 TR06 dry                          C110 D24
+  R3 T06 TR10 multi                        C110 F3 C8 / C106 F3 C8
+D18 Hank start 11:30P
+  R1 T07 TR04 dry                          D108 D24
+  R2 T07 TR11 multi                        D108 F3 C8
+  R3 T07 TR12 multi        ARRIVE 6:00A    D104 D9 C8 F5
+  R4 T07 TR04 dry                          D104 D13
