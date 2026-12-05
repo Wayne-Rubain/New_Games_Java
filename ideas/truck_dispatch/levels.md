@@ -37,7 +37,8 @@
 - [idea] The player may have to replace a manager who doesn't work out and find a replacement.
 - [idea] As district manager, the player writes the weekly goals for the managers below them,
   the same kind of goals they got on the way up (Wayne, 2026-12-05; goals_and_scoring.md,
-  Weekly goals). Which level title is "district manager" to be worked out.
+  Weekly goals). The ladder titles stay as they are; goal writing gets added at the right level,
+  to be decided (Wayne, 2026-12-05).
 - Claude suggestions, not decided:
   - [maybe] The player sees each manager's scorecard and picks their goals from it. Good goals
     (aimed at a real weak spot, reachable) make the manager improve; goals that are too hard or
