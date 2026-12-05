@@ -446,8 +446,8 @@ author said scenarios took the most time) and the abend/restart rules. Guess onl
    (career-driven vs player's choice: TO DECIDE LATER). Work is BANK ONLY for now.
 2. ANSWERED 2026-12-05 (levels.md): operator trainee, with a few light scheduling choices
    from Night 1.
-3. Plan style: set priorities/holds and let the night flow (recommended), or hand-place every
-   job on the timeline like Dependency Hell?
+3. ANSWERED 2026-12-05 (scheduling_model.md): priorities and holds, with drag as a shortcut
+   or override.
 4. Does the career-as-timeline (1983 to Y2K) appeal, or a fixed era?
 5. Look: green screen + paper, or the truck game's blend?
 6. The Facebook group: how many people, what devices, and would Wayne post a mock-up there
