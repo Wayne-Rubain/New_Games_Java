@@ -1,0 +1,33 @@
+# Batch Scheduler (working title): idea notes
+
+A night-shift batch scheduling game set in a mainframe data center. Same note system as
+ideas/truck_dispatch: Wayne's ideas collected as he thinks of them; Claude's suggestions marked
+"(Claude)" until Wayne approves them.
+
+## Tags
+
+Put one tag at the start of each idea:
+- `[idea]` new, not settled
+- `[maybe]` interesting, unsure
+- `[decided]` Wayne has settled it
+- `[dropped]` decided against (keep it, with the reason)
+
+## Files
+
+| File | What goes there |
+|---|---|
+| 00_inbox.md | Quick thoughts; sort into topic files later |
+| research_2026-12-05_deep_dive.md | Claude's deep dive: similar games, structure, objective, what the player schedules, info needed, screens, UI/engine reuse from the truck game (suggestions, not approved) |
+
+More topic files (jobs_and_streams.md, people_and_on_call.md, events_and_abends.md,
+goals_and_scoring.md, levels.md, screens/) get added as Wayne decides things, the same way
+the truck game grew.
+
+## Background
+
+- First noted in IDEAS.md (2026-12-02): batch scheduling puzzle plus Wayne's on-call team
+  mechanic (page on-call people of varying skill to fix abends and JCL errors).
+- 2026-12-05: Wayne asked for a deep dive and wants the game to follow the truck game's
+  approach where it makes sense.
+- Character rule carries over from the truck game: normal American first name + last initial;
+  positive nicknames only.

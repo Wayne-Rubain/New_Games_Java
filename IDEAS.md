@@ -61,6 +61,9 @@ nil handling, grudge memory that lasts between games.
 
 ## Batch scheduler puzzle: on-call team mechanic (Wayne's idea, 2026-12-02)
 
+Notes now live in `ideas/batch_scheduler/` (started 2026-12-05); see
+research_2026-12-05_deep_dive.md there.
+
 When a job abends or has a JCL error, you page the on-call person to fix it.
 You know the on-call schedule ahead of time, and the people range from really
 good down to just OK. You schedule the nightly run around who is on call.
