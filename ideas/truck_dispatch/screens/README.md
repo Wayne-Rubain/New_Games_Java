@@ -13,7 +13,7 @@ draft to change.
 | 5 | Planning: driver plan, trailer picker, timeline tabs, week schedule | 05_planning.md | redone 12/5 (Claude guess, to discuss) |
 | 6 | Warehouse board: trucks, doors, crew panel | 06_warehouse_board.md | draft 12/5 (Claude guess, to discuss) |
 | 7 | Store board: all stores + one store | 07_store_board.md | draft 12/5 (Claude guess, to discuss) |
-| 8 | Run phase (1x / 2x / 4x) | 08_run_phase.md | to do |
+| 8 | Run phase (1x / 2x / 4x) | built in Godot (NightScreen.cs), first pass 12/5; no text sketch | watch + events; decisions next |
 | 9 | After-shift report: grade, time lost, Pops, replay, week so far | 09_after_shift.md | draft 12/5 (Claude guess, to discuss) |
 | 10 | In box | 10_in_box.md | to do |
 | 11 | Yard list (every trailer, where it is) | 11_yard_list.md | draft |
