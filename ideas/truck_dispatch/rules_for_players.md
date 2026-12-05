@@ -24,3 +24,5 @@ rulebook itself. Each line points to where the idea is filed.
   sliding scale unless it fits the store's cooler/freezer room. (Wayne, 2026-12-04)
 - [decided] Drivers stay on the clock all night; idle time over the allowance counts against
   you. (Wayne, 2026-12-04)
+- [decided] Drop only a full trailer going to one store, and only where the stockers can
+  unload it before the next truck needs that dock. (Wayne, 2026-12-04)

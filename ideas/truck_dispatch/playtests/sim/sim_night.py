@@ -607,6 +607,12 @@ def simulate(plan_path, seed, flat, night_file="night_01.json"):
                 ahead = [w for a, b, w in docks[sid].busy if a < ds and b > t]
                 msg = f"{tag} waited {dur(ds - t)} at {sid}'s dock ({', '.join(ahead)} unloading)"
                 flags["Dock waits"].append(msg)
+                for w_ in ahead:
+                    if w_.endswith(" drop"):
+                        flags["Drop blocks next delivery"].append(
+                            f"{sid}: {w_[:-5]}'s dropped trailer wasn't unloaded by the stockers before "
+                            f"{tag} arrived; it waited {dur(ds - t)}. Don't drop where the next truck "
+                            "needs the dock")
                 events.append((t, msg))
                 wait(nbr, t, ds)
                 dock_trace[sid].append((t, ds, "w"))
@@ -1073,7 +1079,7 @@ def report(res, plan_name, plan_text):
     # scorecard
     f = res["flags"]
     cats = ["Late deliveries", "Load mistakes", "Extra freight refused", "Overtime an idle driver could cover",
-            "Trailers left at stores", "Bobtail runs", "Double booking", "Dock waits", "Door waits",
+            "Trailers left at stores", "Bobtail runs", "Drop blocks next delivery", "Double booking", "Dock waits", "Door waits",
             "Early arrivals", "Warm dock (cold too early)", "Store over receiving room",
             "Driver hours", "Idle over allowance", "C102 handling", "Missed leave times"]
     sc = ["SCORECARD", "-"]
@@ -1270,7 +1276,8 @@ def pops(res, shortc):
 
 
 PLANNER_CATS = ["Double booking", "Tight", "Late deliveries", "Warm dock (cold too early)",
-                "Dock waits", "Missed leave times", "Driver hours", "Overtime an idle driver could cover"]
+                "Dock waits", "Missed leave times", "Driver hours", "Overtime an idle driver could cover",
+                "Drop blocks next delivery"]
 
 
 def main():

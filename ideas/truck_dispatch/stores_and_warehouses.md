@@ -217,3 +217,7 @@
   crew empties it after 10 PM, so drops work best at stores that get only one dry load before the
   cold arrives after midnight; at stores with a second dry load, the drop pushes that delivery
   later.
+- [decided] Plan drops accordingly: don't leave a trailer at a store where it would block the
+  next delivery, because the stockers couldn't unload it before the next truck arrives.
+  (Wayne, 2026-12-04) The planning screen warns "Drop blocks next delivery" when it would
+  (simulator: test_08b_drop_blocks_dock.txt shows the warning).

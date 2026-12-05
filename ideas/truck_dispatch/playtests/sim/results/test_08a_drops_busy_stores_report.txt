@@ -149,6 +149,7 @@ D18 Hank start 11:30P
 | Overtime an idle driver could cover 0                                |
 | Trailers left at stores        2                                     |
 | Bobtail runs                   4                                     |
+| Drop blocks next delivery      0                                     |
 | Double booking                 0                                     |
 | Dock waits                     2  (0 free, 1 minor, 1 major)         |
 | Door waits                     0                                     |
