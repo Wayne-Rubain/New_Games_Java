@@ -1,7 +1,10 @@
 # Research: how big a factor was fuel in the 1980s? (Claude, 2026-12-05)
 
 Wayne asked: we account for travel distance (fuel); how big a factor was it back in the 80s?
-Nothing here is decided.
+
+**[decided] (Wayne, 2026-12-05): don't model fuel.** The game should be fun and challenging, not
+totally scientific. Cost stays paid driver hours. The notes below are kept for reference only.
+(Wayne worked in the stores 1981-84, then at Safeway HQ from 1984.)
 
 ## What the game does today
 - Cost = paid driver hours only (8-hour guarantee, overtime at 1.5x). There is no fuel cost.
