@@ -61,6 +61,11 @@ time windows and has a .NET API. To check when the grader is designed.
   style will be played with.
 - [decided] Screens should be very functional, stylish, and fun to work with. Same for the
   memo screens.
+- [decided] The style direction is the blend (Wayne, 2026-12-05): a clean, modern layout with
+  80s stripes (look C) plus paper touches from look A: typewriter labels and folder tabs,
+  rubber-stamp TIGHT/OK marks, Pops on a yellow sticky note, red START NIGHT. Mock-ups of all
+  four looks (A paper, B amber terminal, C modern, D the blend) are on a Claude design canvas:
+  https://claude.ai/artifact/ETV11w11V4DBhU2rXvepPJ (private to Wayne's claude.ai account).
 
 ### Lessons from the simulator for the build (Claude, Wayne approved 2026-12-05)
 1. **The Python simulator is the spec.** The test plans and saved reports in playtests/sim
