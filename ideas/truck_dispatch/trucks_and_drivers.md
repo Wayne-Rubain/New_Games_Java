@@ -129,6 +129,10 @@
   runs, stop order, trailers and warehouse, with the pallets refilled from tonight's orders. A
   store that ordered more shows the extra as unassigned; an overloaded run is flagged; a store
   with no order drops off the run. Copy for everyone, or pull up yesterday's runs for one driver.
+- [decided] (Wayne, 2026-12-05) Yesterday's routes are only a skeleton to use or change. A smart
+  dispatcher knows when to scrap some or all of them; maybe only the start times carry over and
+  tonight goes to a whole new list of stores. So each night can start from yesterday's routes or
+  from the start times only, and any driver's runs can be cleared with one click.
 - [decided] Pops' target for Tuesday to Saturday uses the player's locked start times, so the
   player is graded on what they can still change. Monday is where start times are judged.
 - [decided] The end-of-week review shows what the start times cost (overtime, idle) next to what
