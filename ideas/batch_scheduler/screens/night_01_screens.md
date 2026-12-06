@@ -9,7 +9,7 @@ All choices below are Claude's; Wayne can change any of them.
   Monday, March 7, 1983. One CPU. 27 jobs (data/night_01_jobs.csv).
 - Trainer shown: **Doris M.** (novice trainer: 25 years on the console, patient, a story with every
   tip). Normal and expert trainers keep placeholder names Ken T. and Lyle B.
-- Operators: 2nd shift (3-11 PM) **Bev T.** on the console, **Marv K.** on tapes and the printer;
+- Operators: 2nd shift (3-11 PM) **Linda S.** on the console, **Marv K.** on tapes and the printer;
   3rd shift (11 PM-7 AM) **Sal R.** console, **Joyce W.** tapes and printer.
 - On call (1983, no DBA yet): **Gary F.** Deposits/Checks, **Lena W.** ACH/Loans, **Al D.** systems
   programmer.
@@ -32,7 +32,7 @@ All choices below are Claude's; Wayne can change any of them.
   4. Restart DDA020 with BIG space, then watch it finish. She explains why a sort is safe to rerun
      and a posting job is not ("never DDA030 from the top without the restore").
 - Mock-up timeline: abend 10:24 PM, restarted 10:29 PM, DDA020 ends ~11:08 PM, so posting starts
-  after the 11:00 PM shift change and Sal R. inherits it (Bev's turnover log warns him).
+  after the 11:00 PM shift change and Sal R. inherits it (Linda's turnover log warns him).
 - Scoring on Night 1: the abend can't cost more than a few points; the lesson is the point.
   Fixed per the run book in under 15 minutes = a GOOD CALL bonus on the morning report.
 
@@ -48,7 +48,7 @@ All choices below are Claude's; Wayne can change any of them.
 | 05 | Planning: Doris's plan + your choices | Blend | Planning | Night 1's 3 light choices: print order, housekeeping tonight or later, tape staging. Then START BATCH |
 | 06 | Console | Green screen + paper | Run phase | Watches queues and the log, answers mounts, opens tickets; speed control |
 | 07 | Abend ticket + walkthrough | Paper ticket + run book, Doris steps | 10:24 PM | Follows Doris's 4 steps; restarts DDA020 or pages Gary |
-| 08 | Shift change | Paper turnover log | 11:00 PM | Reads Bev's handoff notes, meets Sal and Joyce |
+| 08 | Shift change | Paper turnover log | 11:00 PM | Reads Linda's handoff notes, meets Sal and Joyce |
 | 09 | Print room | Blend | When reports are ready (~midnight on) | Orders the print queue, schedules forms changes |
 | 10 | Morning report | Blend + green-bar | 7:00 AM | Grade, deadlines met, what cost you, good calls, Doris's comments, replay |
 
@@ -95,7 +95,7 @@ on-call schedule, change control, budget, the In box as its own screen (on the d
 - Right: Doris's 4 steps as a checklist, current step highlighted; actions at the bottom.
 
 ### 08 Shift change
-- Bev's turnover log (handwritten-style notes on a form), what's running, what's next, warnings;
+- Linda's turnover log (handwritten-style notes on a form), what's running, what's next, warnings;
   Sal and Joyce arrive. One button: "Take the console."
 
 ### 09 Print room
