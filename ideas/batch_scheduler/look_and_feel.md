@@ -25,5 +25,11 @@ Console (run phase) mock-ups added 2026-12-05 (Wayne asked to see the console), 
   live deadlines, tape mounts, on-call; trainer sticky.
 - Console, blend with a green-screen log: the truck blend layout, only the log stays green screen.
 
-## To decide
-- Which look (or a mix: e.g. the blend for the layout, green screen only on the console screen).
+## Look picked (Wayne, 2026-12-05)
+- [decided] The truck game's blend for the planning screen (and the other boards).
+- [decided] The console (run phase) uses the GREEN SCREEN + paper version (the first console mock-up).
+- [decided] Chart text must be easy to read. Wayne had a hard time reading the text in the shaded
+  timeline bars on the blend. Fixed in the mock-up 12/5: taller bars, 13px bold text, darker
+  fills with strong contrast, solid (not striped) hold bars, white gaps between bars, labels only
+  where they fit (the real game shows the job name on hover/tap for narrow bars).
+- [idea] The high-contrast option still applies to every screen (accessibility setting).
