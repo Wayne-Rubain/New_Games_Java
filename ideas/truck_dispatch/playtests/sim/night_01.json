@@ -191,5 +191,10 @@
       ]
     ]
   },
+  "week_starts": {
+    "_note": "This week's sign-in sheet (set before Monday): 2-hour window 7:30P-9:30P, staggered, plus one late starter (Hank) for the day store D104. Start from scratch begins here; the planner can change them (Claude 12/5).",
+    "D11": "7:30P", "D12": "7:40P", "D13": "8:00P", "D15": "8:20P",
+    "D16": "8:45P", "D17": "9:15P", "D18": "1:00A"
+  },
   "pops_par_minutes": 3810
 }
