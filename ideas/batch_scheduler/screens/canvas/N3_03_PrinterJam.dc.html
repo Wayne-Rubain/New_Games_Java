@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Printer jam</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #f3efe4; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Print room</h1>
+      <span style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #ff8f80; border: 2px solid #ff8f80; padding: 1px 8px; transform: rotate(-3deg)">PRINTER JAMMED</span>
+    </div>
+    <div style="font-size: 14px; color: #d4d9e1">Wednesday &#183; 1:42 AM &#183; Joyce W. is clearing it</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="flex: 1; display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 18px; padding: 16px 24px 18px 24px; min-height: 0">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="background: #fbe9e4; border: 2px solid #a8201a; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #a8201a; letter-spacing: 1px">PRINTER NOT READY &#183; 1:40 AM</div>
+        <div style="font-size: 14px; line-height: 1.45">Paper jam in the tractor feed, page 214 of the branch reports. Joyce: about <b>15 min</b> to clear, then reprint the last ~5 min of pages.</div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>Time lost</span><span style="font-family: 'JetBrains Mono', monospace">~0:20</span></div>
+        <div style="height: 10px; background: #f1d3cc; border-radius: 5px; overflow: hidden"><div style="width: 15%; height: 10px; background: #a8201a"></div></div>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">PRINT QUEUE &#183; DRAG TO REORDER</div>
+        <sc-for list="{{ queue }}" as="q" hint-placeholder-count="6">
+          <div style="{{ q.box }}"><span style="color: #8a8f98">{{ q.grip }}</span><div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 700; font-size: 14px">{{ q.name }}</span><span style="font-size: 12px; color: #5b6472">{{ q.sub }}</span></div><span style="{{ q.tag }}">{{ q.state }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+      <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">WHEN EACH ONE FINISHES (WITH THE JAM)</div>
+        <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5b6472"><span></span><div style="display: flex; justify-content: space-between"><span>12A</span><span>2A</span><span>4A</span><span>6A</span><span>8A</span></div></div>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; height: 34px">
+            <span style="font-size: 13px; font-weight: 600">{{ r.name }}</span>
+            <div style="position: relative; height: 26px; background: repeating-linear-gradient(90deg, #f6f3ec 0, #f6f3ec 1px, transparent 1px, transparent 25%)">
+              <sc-for list="{{ r.bars }}" as="b" hint-placeholder-count="2"><div style="{{ b }}"></div></sc-for>
+              <div style="{{ r.due }}"></div>
+            </div>
+          </div>
+        </sc-for>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #3c4553; padding-top: 4px; border-top: 1px solid #eeebe4">
+          <span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #2e6b2f"></span>Printing</span>
+          <span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #a8201a"></span>Jam (lost time)</span>
+          <span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #cfc9bd"></span>Forms change</span>
+          <span style="display: flex; align-items: center; gap: 5px"><span style="width: 3px; height: 16px; background: #1d2430"></span>Deadline</span>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+        <div style="background: #eef3ee; border: 1px solid #cfe0cf; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45; color: #1f4a20"><b>Still on time.</b> Branch reports now finish about 2:25 AM, 2:35 before the 5:00 cutoff. Statements about 4:35, well before the mail room.</div>
+        <div style="background: #fff59d; padding: 10px 12px; transform: rotate(1deg); box-shadow: 1px 3px 5px rgba(0,0,0,0.3); font-family: 'Kalam', cursive; font-size: 16px; line-height: 1.3; color: #1f1f1f">Nothing to fix but the paper, hon. This is why we print the branch reports first: a jam costs us coffee time, not the courier.<span style="display: block; text-align: right">Doris</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tag = (c, b) => `font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; color: ${c}; background: ${b}; border-radius: 4px; padding: 2px 6px; white-space: nowrap`;
+    const box = (k) => `display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; border: 1px solid ${k === 2 ? '#a8201a' : '#cfc9bd'}; background: ${k === 2 ? '#fbe9e4' : '#ffffff'}`;
+    const q = [
+      ['DDA050 Overdraft list', 'notice forms · officers 8A', 'DONE', '#5b6472', '#eeebe4', 0],
+      ['DDA060 Branch reports', 'plain · courier 5:30A', 'JAMMED', '#ffffff', '#a8201a', 2],
+      ['GL030 Trial balance', 'plain · accounting 7A', 'WAITING', '#7a5a10', '#fdf3dc', 0],
+      ['LN020 Past-due notices', 'notice forms · mail 8A', 'WAITING', '#7a5a10', '#fdf3dc', 0],
+      ['DDA070 Statements', 'statement forms · mail 8A', 'WAITING', '#7a5a10', '#fdf3dc', 0]
+    ];
+    const queue = q.map((x) => ({ name: x[0], sub: x[1], state: x[2], tag: tag(x[3], x[4]), box: box(x[5]), grip: x[2] === 'DONE' ? '' : '⋮⋮' }));
+    const span = 8 * 60, pct = (m) => m / span * 100;
+    const b = (s, e, c) => `position: absolute; top: 0; left: ${pct(s)}%; width: calc(${pct(e) - pct(s)}% - 2px); height: 26px; border-radius: 4px; background: ${c}`;
+    const due = (m) => `position: absolute; top: -4px; left: ${pct(m)}%; width: 3px; height: 34px; background: #1d2430`;
+    const G = '#2e6b2f', R = '#a8201a', F = '#cfc9bd';
+    const rows = [
+      { name: 'Overdraft list', bars: [b(25, 45, G)], due: due(480) },
+      { name: 'Branch reports', bars: [b(55, 65, F), b(65, 100, G), b(100, 120, R), b(120, 145, G)], due: due(300) },
+      { name: 'Trial balance', bars: [b(145, 160, G)], due: due(420) },
+      { name: 'Past-due notices', bars: [b(160, 170, F), b(170, 185, G)], due: due(480) },
+      { name: 'Statements', bars: [b(185, 195, F), b(195, 275, G)], due: due(480) }
+    ];
+    return { queue, rows };
+  }
+}
+</script>
+</body>
+</html>

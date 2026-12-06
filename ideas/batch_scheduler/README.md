@@ -26,6 +26,7 @@ Put one tag at the start of each idea:
 | research_2026-12-05_bank_batch.md | How 1970s-80s banks really ran the night: checks/Transit, ACH tapes, memo posting, ATM stand-in, overdraft list, microfiche |
 | levels/level_02.md + data/night_02_jobs.csv | Night 2 (Tuesday): fog delays the Fed ACH tape, S0C7 in posting, player sets priorities |
 | screens/night_01_screens.md | Night 1 screen spec; mock-ups in screens/canvas/ and on the design canvas |
+| levels/level_03.md + data/night_03_jobs.csv | Night 3 (Wednesday): player sets holds; Ashford Mills payroll tape + cutoff; printer jam |
 | levels.md | Starting role, career ladder, what unlocks when |
 | research_2026-12-05_deep_dive.md | Claude's deep dive: similar games, structure, objective, what the player schedules, info needed, screens, UI/engine reuse from the truck game (suggestions, not approved) |
 
