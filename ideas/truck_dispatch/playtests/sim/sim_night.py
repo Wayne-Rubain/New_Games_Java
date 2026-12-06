@@ -262,12 +262,12 @@ def simulate(plan_path, seed, flat, night_file="night_01.json"):
         d["name"] = name
         if nbr in night["called_in"]:
             issues.append(("DRIVER", f"{nbr} {name} called in tonight but has runs in the plan; "
-                                     "his runs did not go out"))
+                                     "their runs did not go out"))
             d["runs"] = []
         diff = DRIVERS[nbr]["difficulty"]
         if diff != "all" and night["difficulty"] not in diff:
             issues.append(("DRIVER", f"{nbr} {name} isn't on the roster at {night['difficulty']}; "
-                                     "his runs did not go out"))
+                                     "their runs did not go out"))
             d["runs"] = []
         if d["start"] is None:
             d["start"] = earliest
@@ -807,7 +807,7 @@ def simulate(plan_path, seed, flat, night_file="night_01.json"):
     for m, who_, label, helper in cover:
         flags["Overtime an idle driver could cover"].append(
             f"{who_} {label} ({dur(m)} of overtime): {helper} was idle "
-            f"inside his 8 hours and could have run it")
+            f"inside their 8 hours and could have run it")
 
     for n_ in unused:   # fixed roster: unused drivers are still paid their 8 hours
         dtable.append((n_, DRIVERS[n_]["name"], None, None, 0, 0, 0, R["straight_time_minutes"]))
@@ -1292,7 +1292,7 @@ def pops(res, shortc):
     if f.get("C102 handling"):
         out.append("Mill Road. Call 'em next time.")
     if f.get("Driver hours"):
-        out.append("You ran a driver past his hours. That's a write-up, kid.")
+        out.append("You ran a driver past their hours. That's a write-up, kid.")
     if not out:
         out.append("Clean night, kid. Now do it with fewer hours.")
     return out
