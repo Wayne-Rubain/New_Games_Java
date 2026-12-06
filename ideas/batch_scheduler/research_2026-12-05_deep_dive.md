@@ -452,8 +452,8 @@ author said scenarios took the most time) and the abend/restart rules. Guess onl
    history of 1984-2000.
 5. ANSWERED 2026-12-05 (look_and_feel.md): green screen + paper with a high-contrast option;
    also trying the truck blend; mock-ups made, pick pending.
-6. The Facebook group: how many people, what devices, and would Wayne post a mock-up there
-   early (pasted advice: validate before writing much code)?
+6. PENDING (Wayne, 2026-12-05): Wayne will check with the Facebook group first. Some members
+   don't want people selling things there, and a game post might count as selling. Ask again later.
 7. Order: truck first, then batch? (Shared code makes batch cheaper the later it starts.)
 
 ## Sources (searched 2026-12-05)

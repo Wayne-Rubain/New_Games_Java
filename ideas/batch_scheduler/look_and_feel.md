@@ -33,3 +33,7 @@ Console (run phase) mock-ups added 2026-12-05 (Wayne asked to see the console), 
   fills with strong contrast, solid (not striped) hold bars, white gaps between bars, labels only
   where they fit (the real game shows the job name on hover/tap for narrow bars).
 - [idea] The high-contrast option still applies to every screen (accessibility setting).
+
+## Truck game charts (Wayne, 2026-12-05)
+- [decided] The truck game's timeline charts are fine as they are: no text on the bars, and a
+  color legend below. The readability fix above is for the batch game, which puts job names on bars.
