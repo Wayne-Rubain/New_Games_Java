@@ -115,4 +115,24 @@
   window (e.g. 7:40-9:40 PM).
 - [decided] One driver may always start late, because of the day store (D104).
 - [decided] The start times can be changed "within reason", planned ahead for the next week.
+
+## How the week's start times are set (Wayne, 2026-12-05)
+- [decided] Monday's planning sets the week. Monday's orders stand in for the whole week (in real
+  life the schedule was posted the night before or the week before). The player sees which
+  drivers are available and the start window (2 hours, plus one late starter), and the start times
+  chosen are the times each driver reports all week.
+- [decided] The start time is its own box (Week schedule tab), with a "Fit starts to Monday's runs"
+  button that sets each driver's start just before their first load. (The first run doesn't
+  silently decide it.)
+- [decided] No changes midweek, for now: drivers keep the start time picked on Monday all week.
+- [decided] Tuesday to Saturday: each night opens with yesterday's schedule copied: same drivers,
+  runs, stop order, trailers and warehouse, with the pallets refilled from tonight's orders. A
+  store that ordered more shows the extra as unassigned; an overloaded run is flagged; a store
+  with no order drops off the run. Copy for everyone, or pull up yesterday's runs for one driver.
+- [decided] Pops' target for Tuesday to Saturday uses the player's locked start times, so the
+  player is graded on what they can still change. Monday is where start times are judged.
+- [decided] The end-of-week review shows what the start times cost (overtime, idle) next to what
+  Pops would have picked, so Monday's choice visibly matters.
+- [decided] One replacement driver: when a driver calls in midweek, the replacement starts 2 hours
+  after the missing driver's start, with a full clock (8 hours guaranteed, full driving hours).
 - Simulator: flags a plan whose start times break the 2-hour window (more than one late starter).

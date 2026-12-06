@@ -76,6 +76,9 @@
   - Normal: well balanced.
   - Expert: difficult, not helpful.
   (More difficulties/trainers possible.)
+- [decided] (Wayne, 2026-12-05) Order sizes through the week: at the lower levels the nights are
+  fairly normal, no big surges. Expert brings bigger swings night to night (surges and dips) to
+  challenge the player, since Monday's orders set the week's start times.
 
 ## The three trainers (Claude suggestion, Wayne approved 2026-12-03)
 
