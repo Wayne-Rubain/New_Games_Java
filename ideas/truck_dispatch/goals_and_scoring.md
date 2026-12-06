@@ -339,3 +339,11 @@ Open questions:
   avg 97 A. inputs/pops_plan_night_01.txt. Old plans kept as tests: pops_plan_first_69_58,
   pops_plan_best_of_20 (idle on OT), pops_plan_no_slack.
 - [decided] (Wayne, 2026-12-05) Keep the target at 63:30 for now (the rule, best + 5%, would give 62:59).
+
+## Night decisions (Wayne, 2026-12-05)
+- [decided] Decisions 1 and 2 first: a held-up truck (let it ride / swap / give the run) and a
+  worried store calling ("Where's my truck?": pick the ETA or let it ring).
+- [decided] Choice results and ETAs are exact for now (estimates maybe later).
+- [decided] A store call gone wrong costs 1 point under Smooth night: a wrong ETA (the truck
+  comes more than 15 minutes off what you said, early or late) or not picking up. A right ETA
+  costs nothing. night_01.json "store_call": 1.

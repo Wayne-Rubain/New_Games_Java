@@ -159,6 +159,7 @@
     "refused": 1,
     "bar_minor": 1,
     "bar_major": 3,
+    "store_call": 1,
     "driver_hours": 5,
     "idle_on_ot": 1,
     "cover_ot_minutes_per_point": 15,
