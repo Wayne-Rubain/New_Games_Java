@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Restart decision</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #2a2622; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Restart DDA030</h1>
+      <span style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #9de0a0; border: 2px solid #9de0a0; padding: 1px 8px; transform: rotate(-3deg)">GARY: FIXED</span>
+    </div>
+    <div style="font-size: 14px; color: #d4d9e1">Tuesday &#183; 1:16 AM</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="flex: 1; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; padding: 18px 24px; min-height: 0">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="background: #fffdf7; box-shadow: 0 4px 10px rgba(0,0,0,0.45); transform: rotate(-0.5deg); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 14px; letter-spacing: 1px; border-bottom: 1px solid #1d2430; padding-bottom: 4px">PHONE NOTE &#183; GARY F. 1:14 AM</div>
+        <div style="font-family: 'Kalam', cursive; font-size: 18px; line-height: 1.35; color: #1f3a78">"Bad reject card from Transit, letters in the amount. I fixed the record. Restart at POST2. Do NOT start it from the top, you hear me?"</div>
+      </div>
+      <div style="background: #ffffff; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">DDA030 STEPS</div>
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <div style="{{ s.box }}"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">{{ s.n }}</span><span>{{ s.d }}</span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 12px">{{ s.st }}</span></div>
+        </sc-for>
+      </div>
+      <div style="background: #fbe9e4; border: 1px solid #e8b9ae; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #7a1d16"><b>Restart rule (job card):</b> restart at the failing step. NEVER rerun from the top without restoring BKP010. It would post the day twice.</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <div style="background: #ffffff; border: 3px solid #2e6b2f; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #2e6b2f">Restart at step POST2</div>
+          <div style="font-size: 14px; line-height: 1.5">Picks up where it stopped. POST1 is already done and stays done.<br>Remaining run: <b>about 55 min</b>, done ~2:10 AM.</div>
+          <button style="margin-top: auto; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 15px; background: #2e6b2f; color: #ffffff; border: none; border-radius: 8px; min-height: 48px">RESTART AT POST2</button>
+        </div>
+        <div style="background: #ffffff; border: 3px solid #cfc9bd; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Rerun from the top</div>
+          <div style="font-size: 14px; line-height: 1.5">Starts over at POST1. Without a restore first, everything POST1 already posted gets posted <b>again</b>.<br>Run: about 1:30, done ~2:50 AM.</div>
+          <button style="margin-top: auto; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 15px; background: #ffffff; color: #1d2430; border: 2px solid #8a8f98; border-radius: 8px; min-height: 48px">RERUN FROM TOP</button>
+        </div>
+      </div>
+
+      <div style="position: relative; background: rgba(29,36,48,0.92); border-radius: 12px; padding: 18px 20px; display: flex; gap: 18px; align-items: center">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #e8a33d; letter-spacing: 1px; writing-mode: vertical-rl; transform: rotate(180deg)">IF YOU PICK RERUN</div>
+        <div style="flex: 1; background: #fff59d; padding: 14px 16px; transform: rotate(-1deg); box-shadow: 1px 3px 6px rgba(0,0,0,0.5); font-family: 'Kalam', cursive; font-size: 19px; line-height: 1.35; color: #1f1f1f">Hon. Stop. Read me the restart rule again.<br>Every check POST1 already posted would come out of those accounts twice. I'll catch you tonight. After tonight, nobody will.<span style="display: block; text-align: right">Doris (Night 2 only)</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px; width: 220px">
+          <button style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 14px; background: #2e6b2f; color: #ffffff; border: none; border-radius: 8px; min-height: 44px">GO BACK, RESTART AT POST2</button>
+          <button style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: transparent; color: #d4d9e1; border: 1px solid #8a8f98; border-radius: 8px; min-height: 44px">RESTORE BKP010 FIRST, THEN RERUN</button>
+        </div>
+      </div>
+      <div style="font-size: 13px; color: #d4d9e1; line-height: 1.45">Restore then rerun is safe too, but slow: restore ~50 min + full rerun 1:30 puts posting done ~3:40 AM and the branch reports past the 5:00 AM cutoff.</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = [['POST1', 'Post checks and debits', 'DONE', 'done'], ['POST2', 'Post deposits and credits', 'ABENDED', 'bad'], ['POST3', 'Fees and holds', 'NOT RUN', 'next'], ['POST4', 'Write new master', 'NOT RUN', 'next']];
+    const steps = S.map((s) => ({ n: s[0], d: s[1], st: s[2], box: `display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 6px; ${s[3] === 'done' ? 'background: #eef3ee; color: #2e6b2f;' : s[3] === 'bad' ? 'background: #fbe9e4; color: #7a1d16;' : 'background: #f6f3ec; color: #5b6472;'}` }));
+    return { steps };
+  }
+}
+</script>
+</body>
+</html>

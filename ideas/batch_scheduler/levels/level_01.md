@@ -7,9 +7,9 @@ Updated 2026-12-05 after research (research_2026-12-05_bank_batch.md): check pro
 27 jobs.
 
 ## The setting
-- A mid-size regional bank (fictional name TBD), 1983. One CPU.
+- Ashford County Bank (fictional), 1983. One CPU. Names: see screens/night_01_screens.md.
 - Night 1 = Monday night: posts Monday's business. Not month end.
-- The player is the operator trainee. Trainer (name TBD; "Doris" in the mock-ups) is on shift.
+- The player is the operator trainee. Trainer Doris M. is on shift.
 
 ## Resources
 | Resource | Night 1 | Notes |
@@ -96,6 +96,7 @@ ONLINES DOWN 7:00P
 3. DECIDED (Wayne, 2026-12-05): realism isn't the test; we choose whatever makes the game more
    challenging and fun. So Night 1 has ONE printer (print order is a real choice). A second printer
    can come later as an upgrade the player earns or buys (Claude suggestion).
-4. Should Night 1 have an abend, or keep the first night clean and save abends for Night 2?
+4. DECIDED (Wayne, 2026-12-05): one scripted abend with Doris walking the player through it
+   (DDA020 SB37 at 10:24 PM; see screens/night_01_screens.md).
 5. Job naming: these follow a simple stream + number pattern (DDA030). Real shops often used
    8-character names with a system prefix (e.g. a bank code). Want something more authentic?

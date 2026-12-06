@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Night 2 planning with priorities</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #f3efe4; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Tonight's plan</h1>
+      <span style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #ff8f80; border: 2px solid #ff8f80; padding: 1px 8px; transform: rotate(-3deg)">CLOCK STOPPED</span>
+    </div>
+    <div style="font-size: 14px; color: #d4d9e1">Tuesday &#183; Night 2 &#183; NEW: you set the priorities</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="flex: 1; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; padding: 14px 24px 16px 24px; min-height: 0">
+    <div style="display: flex; flex-direction: column; gap: 10px; min-height: 0">
+      <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr) 86px 60px; gap: 6px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; color: #5b6472; padding-bottom: 4px; border-bottom: 1px solid #e2ded5"><span>JOB</span><span>WHAT</span><span>YOUR PRI</span><span>DORIS</span></div>
+        <sc-for list="{{ pri }}" as="p" hint-placeholder-count="10">
+          <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr) 86px 60px; gap: 6px; align-items: center; font-size: 13px; padding: 3px 0; border-bottom: 1px solid #f1eee7">
+            <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">{{ p.j }}</span><span style="color: #3c4553">{{ p.d }}</span>
+            <span style="display: flex; gap: 2px"><sc-for list="{{ p.opts }}" as="o" hint-placeholder-count="3"><span style="{{ o.s }}">{{ o.t }}</span></sc-for></span>
+            <span style="font-family: 'JetBrains Mono', monospace; color: #a39d92">{{ p.doris }}</span>
+          </div>
+        </sc-for>
+        <div style="font-size: 12px; color: #5b6472; padding-top: 4px">HI runs first when an initiator frees up. Holds are still Doris's tonight.</div>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">HOUSEKEEPING</div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>HK030 pack dump <span style="color: #a8201a; font-weight: 600">(skipped Mon)</span></span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #2e6b2f; color: #ffffff; border-radius: 12px; padding: 2px 10px">9:00 PM</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>HK020 reorg</span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #2e6b2f; color: #ffffff; border-radius: 12px; padding: 2px 10px">TONIGHT</span></div>
+      </div>
+      <div style="display: flex; gap: 8px; margin-top: auto">
+        <button style="flex: 1; font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; background: #ffffff; color: #1d2430; border: 2px solid #e8a33d; border-radius: 8px; min-height: 48px">ASK DORIS (3 LEFT)</button>
+        <button style="flex: 1; font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; background: #a8201a; color: #ffffff; border: none; border-radius: 8px; min-height: 48px">START BATCH &#9654;</button>
+      </div>
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; position: relative">
+      <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">EXPECTED NIGHT WITH YOUR PLAN</div>
+      <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5b6472"><span></span><div style="display: flex; justify-content: space-between"><span>7P</span><span>9P</span><span>11P</span><span>1A</span><span>3A</span><span>5A</span><span>7A</span></div></div>
+      <div style="position: relative; display: flex; flex-direction: column">
+        <div style="position: absolute; top: 0; bottom: 0; left: calc(70px + (100% - 70px) * 0.229); width: calc((100% - 70px) * 0.083); background: repeating-linear-gradient(45deg, rgba(232,163,61,0.13) 0, rgba(232,163,61,0.13) 8px, transparent 8px, transparent 16px); border-left: 2px dashed #e8a33d; border-right: 2px dashed #e8a33d"></div>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="7">
+          <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; height: 34px; position: relative">
+            <span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px">{{ r.name }}</span>
+            <div style="position: relative; height: 26px">
+              <sc-for list="{{ r.bars }}" as="b" hint-placeholder-count="3"><div style="{{ b.style }}">{{ b.label }}</div></sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size: 13px; color: #7a5a10; font-weight: 600; padding-left: 70px">&#9650; Waiting on the Fed's ACH tape (fog): about 9:45 to 10:45 PM. Posting can't start.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3c4553; padding-top: 4px; border-top: 1px solid #eeebe4">
+        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="7"><span style="display: flex; align-items: center; gap: 5px"><span style="{{ l.sw }}"></span>{{ l.t }}</span></sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-top: 6px">
+        <sc-for list="{{ slack }}" as="s" hint-placeholder-count="6"><div style="{{ s.style }}"><span>{{ s.t }}</span><b style="font-family: 'JetBrains Mono', monospace">{{ s.v }}</b></div></sc-for>
+      </div>
+      <div style="position: absolute; right: 18px; top: 40px; background: #fff59d; padding: 8px 12px; transform: rotate(2deg); box-shadow: 1px 3px 5px rgba(0,0,0,0.25); font-family: 'Kalam', cursive; font-size: 15px; line-height: 1.3; color: #1f1f1f; width: 210px">Fog means an hour of tape drives with nothing to do. What else needs tape drives this week?<span style="display: block; text-align: right">Doris</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const chip = (t, on) => ({ t, s: `font-family: 'Courier Prime', monospace; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 1px 4px; ${on ? 'background: #1d2430; color: #ffffff;' : 'background: #eeebe4; color: #8a8f98;'}` });
+    const P = [['DDA020','sort','HI','HI'], ['DDA030','POST','HI','HI'], ['DDA040','interest','HI','HI'], ['DDA050','overdrafts','MED','MED'], ['DDA060','branch rpts','HI','HI'], ['ATM010','ATM file','MED','HI'], ['DDA090','online file','MED','MED'], ['GL010-030','ledger','LO','MED'], ['DDA070','statements','LO','LO'], ['LN010','loans','MED','MED']];
+    const pri = P.map((p) => ({ j: p[0], d: p[1], doris: p[3], opts: ['HI', 'MED', 'LO'].map((o) => chip(o, o === p[2])) }));
+    const C = { dda:'#1f6f78', ach:'#b5461a', atm:'#f0b850', gl:'#4a5260', bkp:'#6b2d12', chk:'#5b6472', hk:'#a8201a', prt:'#2e6b2f' };
+    const t0 = 19 * 60, span = 12 * 60, W = 780;
+    const pm = (h, m) => (h + 12) * 60 + m, am = (h, m) => 24 * 60 + h * 60 + m;
+    const bar = (s, e, label, c, dark) => {
+      const w = (e - s) / span * 100, px = w / 100 * W;
+      return { label: label.length * 8 + 12 <= px ? label : '', style: `position: absolute; top: 0; left: ${(s - t0) / span * 100}%; width: calc(${w}% - 2px); height: 26px; background: ${c}; color: ${dark ? '#1d2430' : '#ffffff'}; font-size: 13px; font-weight: 700; display: flex; align-items: center; padding-left: 6px; box-sizing: border-box; border-radius: 4px; overflow: hidden; white-space: nowrap` };
+    };
+    const rows = [
+      { name: 'A1', bars: [bar(pm(7,0), pm(7,25), 'DDA010/015', C.dda), bar(pm(11,20), am(0,0), 'DDA020', C.dda), bar(am(0,0), am(1,30), 'DDA030 POST', C.dda), bar(am(1,30), am(2,0), 'DDA040', C.dda), bar(am(2,0), am(2,25), 'DDA060', C.dda), bar(am(2,25), am(3,15), 'DDA070', C.dda)] },
+      { name: 'A2', bars: [bar(pm(7,25), pm(7,40), 'ACH030', C.ach), bar(pm(10,55), pm(11,20), 'ACH020', C.ach), bar(am(1,30), am(2,0), 'ATM', C.atm, true), bar(am(2,0), am(2,25), 'DDA090', C.dda)] },
+      { name: 'A3', bars: [bar(pm(7,25), pm(7,55), 'LN010/020', C.bkp), bar(pm(9,35), pm(9,50), 'CHK020', C.chk), bar(am(1,30), am(1,45), 'DDA050', C.dda), bar(am(2,25), am(3,0), 'GL', C.gl)] },
+      { name: 'T1', bars: [bar(pm(7,0), pm(7,50), 'BKP010', C.bkp), bar(pm(9,20), pm(9,35), '', C.chk), bar(am(2,0), am(2,50), 'DDA080', C.bkp)] },
+      { name: 'T2', bars: [bar(pm(7,40), pm(7,55), 'ACH040', C.ach), bar(pm(9,0), pm(10,30), 'HK030 dump', C.hk), bar(pm(10,45), pm(10,55), '', C.ach), bar(am(2,50), am(4,5), 'HK020 reorg', C.hk)] },
+      { name: 'PRINT', bars: [bar(am(1,45), am(2,5), 'Overdrafts', C.prt), bar(am(2,5), am(2,15), '', '#cfc9bd'), bar(am(2,25), am(3,25), 'Branch rpts', C.prt), bar(am(3,25), am(4,0), 'Plain', C.prt), bar(am(4,10), am(5,20), 'Statements', C.prt)] }
+    ];
+    const sw = (c) => `width: 14px; height: 14px; border-radius: 3px; background: ${c}`;
+    const legend = [['Deposits', C.dda], ['ACH', C.ach], ['ATM', C.atm], ['Checks', C.chk], ['Backups/Loans', C.bkp], ['GL', C.gl], ['Housekeeping', C.hk], ['Printing', C.prt], ['Forms change', '#cfc9bd']].map((l) => ({ t: l[0], sw: sw(l[1]) }));
+    const sl = (t, v, ok) => ({ t, v, style: `display: flex; justify-content: space-between; font-size: 13px; padding: 5px 8px; border-radius: 6px; background: ${ok === 2 ? '#eef3ee' : '#fdf3dc'}; color: ${ok === 2 ? '#2e6b2f' : '#7a5a10'}` });
+    const slack = [sl('Fed courier 1:30A', '+5:35', 2), sl('Branch courier 5:00A', '+1:35', 1), sl('ATMs 5:30A', '+3:30', 2), sl('Onlines up 6:00A', '+1:55', 1), sl('Officers 8:00A', '+5:55', 2), sl('Statements 8:00A', '+2:40', 2)];
+    return { pri, rows, legend, slack };
+  }
+}
+</script>
+</body>
+</html>
