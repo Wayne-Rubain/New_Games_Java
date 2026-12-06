@@ -44,3 +44,14 @@ Console (run phase) mock-ups added 2026-12-05 (Wayne asked to see the console), 
   bigger tick and legend text. A bar shows its full label only if it fits, else just the job name,
   else no text (the legend explains the color, like the truck charts).
 - RULE for every chart in every theme: text on a bar is 13px+ bold and only drawn when it fits.
+
+## Switching the look during the game (Claude decision, 2026-12-06; Wayne asked)
+- [decided] Players can switch the look any time from Settings (pause menu): standard (blend + green
+  console), high contrast, plus text size (normal / large). The change applies at once; no restart.
+- Rule that keeps it from making the game harder: every look shows the SAME information in the SAME
+  place. Only colors, fonts and sizes change. No look hides a number, a warning or a deadline.
+- Color is never the only signal: late/tight/OK also have a word or stamp, critical path also has a
+  thicker line, abends also say ABEND. Then color-blind players and high contrast lose nothing.
+- Build cost: every screen draws from one theme table (as the canvas mock-ups already do with
+  theme=green/contrast), and every screen is checked in every look before it ships.
+- Scores are the same in every look; no bonus or penalty.
