@@ -79,6 +79,9 @@
 - [decided] (Wayne, 2026-12-05) Order sizes through the week: at the lower levels the nights are
   fairly normal, no big surges. Expert brings bigger swings night to night (surges and dips) to
   challenge the player, since Monday's orders set the week's start times.
+- [built 12/6] A Normal / Expert switch on the Week schedule tab (Monday only): expert = orders
+  swing up to 30% a night, one heavy night (+25%), about twice the call-ins. The roster and
+  trainer stay the same for now (the expert trainer, Dale P., is not in the game yet).
 
 ## The three trainers (Claude suggestion, Wayne approved 2026-12-03)
 

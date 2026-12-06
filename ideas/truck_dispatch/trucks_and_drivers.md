@@ -139,4 +139,11 @@
   Pops would have picked, so Monday's choice visibly matters.
 - [decided] One replacement driver: when a driver calls in midweek, the replacement starts 2 hours
   after the missing driver's start, with a full clock (8 hours guaranteed, full driving hours).
+- [built 12/6, Claude's picks, to review] The relief driver is **Curtis J. (D19)**, on the roster
+  only on a call-in night. The missing driver's runs move to Curtis with their times taken off
+  (he starts 2 hours later, so the old times rarely fit); the next night they go back. Lonnie's
+  Monday call-in (Night 1) has no relief, as Night 1 was tuned that way, and Lonnie is back
+  Tuesday with the start time from the sign-in sheet (8:10P). Call-in odds a night, Tuesday to
+  Saturday: shaky driver 10%, average 4%, solid 1.5% (at most one a night); expert doubles them.
+  Week 1 on normal has one: Ray on Wednesday. Expert week 1 has three.
 - Simulator: flags a plan whose start times break the 2-hour window (more than one late starter).

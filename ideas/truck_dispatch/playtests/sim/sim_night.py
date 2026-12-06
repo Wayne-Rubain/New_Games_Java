@@ -261,8 +261,11 @@ def simulate(plan_path, seed, flat, night_file="night_01.json"):
         name = DRIVERS[nbr]["name"]
         d["name"] = name
         if nbr in night["called_in"]:
-            issues.append(("DRIVER", f"{nbr} {name} called in tonight but has runs in the plan; "
-                                     "their runs did not go out"))
+            if d["runs"]:
+                issues.append(("DRIVER", f"{nbr} {name} called in tonight but has runs in the plan; "
+                                         "their runs did not go out"))
+            else:
+                issues.append(("INFO", f"{nbr} {name} called in tonight (not paid); start time kept for the week"))
             d["runs"] = []
         diff = DRIVERS[nbr]["difficulty"]
         if diff != "all" and night["difficulty"] not in diff:
