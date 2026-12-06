@@ -454,7 +454,8 @@ author said scenarios took the most time) and the abend/restart rules. Guess onl
    also trying the truck blend; mock-ups made, pick pending.
 6. PENDING (Wayne, 2026-12-05): Wayne will check with the Facebook group first. Some members
    don't want people selling things there, and a game post might count as selling. Ask again later.
-7. Order: truck first, then batch? (Shared code makes batch cheaper the later it starts.)
+7. ANSWERED 2026-12-05: truck first, then batch. Wayne may jump back and forth between the truck
+   game, the batch game and Hearts, e.g. working on another project while Claude does long coding.
 
 ## Sources (searched 2026-12-05)
 

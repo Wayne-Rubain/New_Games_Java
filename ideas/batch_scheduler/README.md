@@ -36,3 +36,9 @@ the truck game grew.
   approach where it makes sense.
 - Character rule carries over from the truck game: normal American first name + last initial;
   positive nicknames only.
+
+## Build order (Wayne, 2026-12-05)
+- [decided] Truck game first, then the batch game. Batch design notes and mock-ups continue in the
+  meantime; building starts after the truck game is playable.
+- [decided] Wayne may jump back and forth between the truck game, the batch game and Hearts,
+  especially while Claude is doing long coding work.
