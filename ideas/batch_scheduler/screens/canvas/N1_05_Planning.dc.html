@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Planning</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #f3efe4; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Tonight's plan</h1>
+      <span style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #ff8f80; border: 2px solid #ff8f80; padding: 1px 8px; transform: rotate(-3deg)">CLOCK STOPPED</span>
+    </div>
+    <div style="font-size: 14px; color: #d4d9e1">Doris set the priorities and holds &#183; you make 3 calls</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; padding: 14px 24px 16px 24px; min-height: 0">
+    <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">EXPECTED NIGHT (AVERAGE RUN TIMES)</div>
+        <div style="font-size: 13px; color: #5b6472">&#128274; Doris's priorities and holds (locked on Night 1)</div>
+      </div>
+      <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr); font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5b6472">
+        <span></span>
+        <div style="display: flex; justify-content: space-between"><span>7P</span><span>9P</span><span>11P</span><span>1A</span><span>3A</span><span>5A</span><span>7A</span></div>
+      </div>
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+        <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; height: 32px">
+          <span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px">{{ r.name }}</span>
+          <div style="position: relative; height: 26px; background: repeating-linear-gradient(90deg, #f6f3ec 0, #f6f3ec 1px, transparent 1px, transparent 16.66%)">
+            <sc-for list="{{ r.bars }}" as="b" hint-placeholder-count="3">
+              <div style="{{ b.style }}">{{ b.label }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3c4553; padding-top: 4px; border-top: 1px solid #eeebe4">
+        <sc-for list="{{ legend }}" as="l" hint-placeholder-count="6"><span style="display: flex; align-items: center; gap: 5px"><span style="{{ l.sw }}"></span>{{ l.t }}</span></sc-for>
+      </div>
+      <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px; padding-top: 6px">DEADLINE SLACK</div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{ slack }}" as="s" hint-placeholder-count="6">
+          <div style="{{ s.style }}"><span>{{ s.t }}</span><b style="font-family: 'JetBrains Mono', monospace">{{ s.v }}</b></div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; min-height: 0">
+      <div style="background: #fffdf7; border: 1px solid #e2ded5; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">CALL 1 &#183; PRINT ORDER (DRAG)</div>
+        <sc-for list="{{ prints }}" as="p" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: 16px 64px minmax(0, 1fr) 40px; gap: 4px; align-items: center; font-size: 13px; background: #ffffff; border: 1px solid #cfc9bd; border-radius: 6px; padding: 4px 6px"><span style="color: #8a8f98">&#8942;&#8942;</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">{{ p.j }}</span><span>{{ p.d }}</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right; color: #5b6472">{{ p.m }}</span></div>
+        </sc-for>
+        <div style="font-size: 12px; color: #5b6472">2 forms changes, about 20 min</div>
+      </div>
+      <div style="background: #fffdf7; border: 1px solid #e2ded5; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">CALL 2 &#183; HOUSEKEEPING TONIGHT?</div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>HK020 reorg (1:15)</span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #2e6b2f; color: #ffffff; border-radius: 12px; padding: 2px 10px">TONIGHT</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>HK030 pack dump (1:30)</span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #e2ded5; color: #3c4553; border-radius: 12px; padding: 2px 10px">LATER THIS WEEK</span></div>
+      </div>
+      <div style="background: #fffdf7; border: 1px solid #e2ded5; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">CALL 3 &#183; STAGE TAPES (MARV, BEFORE 11P)</div>
+        <div style="font-size: 14px">&#9745; BKP010 scratch tape</div>
+        <div style="font-size: 14px">&#9745; ACH040 outbound tape</div>
+        <div style="font-size: 14px">&#9744; DDA080 scratch tape</div>
+      </div>
+      <div style="background: #fff59d; padding: 8px 12px; transform: rotate(-1deg); box-shadow: 1px 3px 5px rgba(0,0,0,0.25); font-family: 'Kalam', cursive; font-size: 15px; line-height: 1.3; color: #1f1f1f">Overdrafts and branch reports first, hon. Statements can finish while the mail room drinks coffee.<span style="display: block; text-align: right">Doris</span></div>
+      <button style="margin-top: auto; font-family: 'Courier Prime', monospace; font-size: 16px; font-weight: 700; letter-spacing: 1px; background: #a8201a; color: #ffffff; border: none; border-radius: 8px; padding: 10px 16px; min-height: 48px">START BATCH &#9654;</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = { dda:'#1f6f78', ach:'#b5461a', atm:'#f0b850', gl:'#4a5260', bkp:'#6b2d12', chk:'#5b6472', hk:'#a8201a', prt:'#2e6b2f' };
+    const t0 = 19 * 60, span = 12 * 60;
+    const W = 830;
+    const bar = (s, e, label, c, dark) => {
+      const left = (s - t0) / span * 100, width = (e - s) / span * 100, px = width / 100 * W;
+      const show = label.length * 8 + 12 <= px;
+      return { label: show ? label : '', style: `position: absolute; top: 0; left: ${left}%; width: calc(${width}% - 2px); height: 26px; background: ${c}; color: ${dark ? '#1d2430' : '#ffffff'}; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; display: flex; align-items: center; padding-left: 6px; box-sizing: border-box; border-radius: 4px; overflow: hidden; white-space: nowrap` };
+    };
+    const hold = (s, e) => ({ label: '', style: `position: absolute; top: 0; left: ${(s - t0) / span * 100}%; width: ${(e - s) / span * 100}%; height: 26px; background: #e4ddcc; border-radius: 4px` });
+    const pm = (h, m) => (h + 12) * 60 + m, am = (h, m) => 24 * 60 + h * 60 + m;
+    const rows = [
+      { name: 'A1', bars: [bar(pm(7,0), pm(7,25), 'DDA010/015', C.dda), hold(pm(7,25), pm(10,0)), bar(pm(10,0), pm(10,40), 'DDA020', C.dda), bar(pm(10,40), am(0,10), 'DDA030 POST', C.dda), bar(am(0,10), am(0,40), 'DDA040', C.dda), bar(am(0,40), am(1,5), 'DDA060', C.dda), bar(am(1,5), am(2,5), 'DDA070', C.dda)] },
+      { name: 'A2', bars: [bar(pm(7,25), pm(7,40), 'ACH030', C.ach), bar(pm(9,10), pm(9,35), 'ACH020', C.ach), bar(am(0,10), am(0,30), 'ATM010', C.atm, true), bar(am(0,30), am(0,40), '', C.atm), bar(am(0,40), am(1,5), 'DDA090', C.dda), bar(am(1,5), am(1,40), 'GL', C.gl)] },
+      { name: 'A3', bars: [bar(pm(7,25), pm(7,45), 'LN010', C.bkp), bar(pm(7,45), pm(7,55), '', C.bkp), bar(pm(9,45), pm(10,0), 'CHK020', C.chk), bar(am(0,10), am(0,25), 'DDA050', C.dda), bar(am(1,40), am(2,5), 'HK010', C.hk)] },
+      { name: 'T1', bars: [bar(pm(7,0), pm(7,50), 'BKP010', C.bkp), bar(pm(9,45) - 20, pm(9,45), '', C.chk), bar(am(1,5), am(1,55), 'DDA080', C.bkp)] },
+      { name: 'T2', bars: [bar(pm(7,40), pm(7,55), 'ACH040', C.ach), bar(pm(9,0), pm(9,10), '', C.ach), bar(am(2,5), am(3,20), 'HK020 reorg', C.hk)] },
+      { name: 'PRINT', bars: [bar(am(0,25), am(0,45), 'Overdrafts', C.prt), bar(am(0,45), am(0,55), '', '#cfc9bd'), bar(am(1,5), am(2,5), 'Branch reports', C.prt), bar(am(2,5), am(2,45), 'Plain', C.prt), bar(am(2,45), am(2,55), '', '#cfc9bd'), bar(am(2,55), am(4,25), 'Statements', C.prt)] },
+      { name: 'ONLINE', bars: [bar(am(3,20), am(3,30), '', '#2e6b2f'), hold(am(3,30), am(6,0)), bar(am(6,0), am(6,40), 'UP 6A', '#2e6b2f')] }
+    ];
+    const sw = (c) => `width: 14px; height: 14px; border-radius: 3px; background: ${c}`;
+    const legend = [['Deposits', C.dda], ['ACH', C.ach], ['ATM', C.atm], ['Checks', C.chk], ['Backups/Loans', C.bkp], ['GL', C.gl], ['Housekeeping', C.hk], ['Printing', C.prt], ['Forms change', '#cfc9bd'], ['Held (waiting)', '#e4ddcc']].map((l) => ({ t: l[0], sw: sw(l[1]) }));
+    const sl = (t, v, ok) => ({ t, v, style: `display: flex; justify-content: space-between; font-size: 13px; padding: 5px 8px; border-radius: 6px; background: ${ok === 2 ? '#eef3ee' : ok === 1 ? '#fdf3dc' : '#fbe9e4'}; color: ${ok === 2 ? '#2e6b2f' : ok === 1 ? '#7a5a10' : '#7a1d16'}` });
+    const slack = [sl('Fed courier 1:30A', '+5:35', 2), sl('Branch courier 5:30A', '+3:25', 2), sl('ATMs 5:30A', '+4:50', 2), sl('Onlines up 6:00A', '+2:40', 2), sl('Officers 8:00A', '+7:15', 2), sl('Statements 8:00A', '+3:35', 2)];
+    const prints = [['DDA050','Overdrafts','0:20'], ['DDA060','Branch reports','1:00'], ['GL030','Trial balance','0:15'], ['LN020','Past-due notices','0:15'], ['DDA070','Statements','1:30']].map((p) => ({ j: p[0], d: p[1], m: p[2] }));
+    return { rows, legend, slack, prints };
+  }
+}
+</script>
+</body>
+</html>

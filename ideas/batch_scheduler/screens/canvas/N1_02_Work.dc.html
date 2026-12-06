@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tonight's work</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #f3efe4; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Tonight's work</h1>
+      <span style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #ff8f80; border: 2px solid #ff8f80; padding: 1px 8px; transform: rotate(-3deg)">CLOCK STOPPED</span>
+    </div>
+    <div style="font-size: 14px; color: #d4d9e1">Monday &#183; Night 1 &#183; 27 jobs &#183; 7 streams</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="display: flex; gap: 4px; padding: 14px 34px 0 34px; margin-bottom: -1px; position: relative">
+    <button style="font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; background: #ffffff; color: #1d2430; border: 1px solid #e2ded5; border-bottom: 1px solid #ffffff; border-radius: 8px 8px 0 0; padding: 8px 18px; min-height: 40px">Tonight's work</button>
+    <button style="font-family: 'Courier Prime', monospace; font-size: 15px; background: #e9d49f; color: #3d3427; border: 1px solid #d3bd84; border-bottom: none; border-radius: 8px 8px 0 0; padding: 8px 18px; min-height: 40px">Resources</button>
+    <button style="font-family: 'Courier Prime', monospace; font-size: 15px; background: #e9d49f; color: #3d3427; border: 1px solid #d3bd84; border-bottom: none; border-radius: 8px 8px 0 0; padding: 8px 18px; min-height: 40px">Job network</button>
+    <button style="font-family: 'Courier Prime', monospace; font-size: 15px; background: #e9d49f; color: #3d3427; border: 1px solid #d3bd84; border-bottom: none; border-radius: 8px 8px 0 0; padding: 8px 18px; min-height: 40px">Plan</button>
+  </div>
+  <div style="flex: 1; margin: 0 24px 18px 24px; background: #ffffff; border: 1px solid #e2ded5; border-radius: 0 12px 12px 12px; padding: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-content: start; min-height: 0">
+    <sc-for list="{{ streams }}" as="s" hint-placeholder-count="7">
+      <div style="{{ s.box }}">
+        <div style="display: flex; justify-content: space-between; align-items: center"><span style="{{ s.titleStyle }}">{{ s.name }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5b6472">{{ s.count }}</span></div>
+        <sc-if value="{{ s.hasFlag }}" hint-placeholder-val="{{ true }}"><span style="{{ s.flagStyle }}">{{ s.flag }}</span></sc-if>
+        <sc-for list="{{ s.jobs }}" as="j" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 62px minmax(0, 1fr) 36px; gap: 6px; font-size: 13px; padding: 2px 0; border-top: 1px solid #eeebe4"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">{{ j.n }}</span><span style="color: #3c4553">{{ j.d }}</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right; color: #5b6472">{{ j.m }}</span></div>
+        </sc-for>
+        <div style="margin-top: auto; font-size: 13px; font-weight: 600; color: #1d2430; padding-top: 4px">{{ s.due }}</div>
+      </div>
+    </sc-for>
+    <div style="background: #fff59d; padding: 10px 12px; transform: rotate(-1.5deg); box-shadow: 1px 3px 5px rgba(0,0,0,0.25); font-family: 'Kalam', cursive; font-size: 16px; line-height: 1.3; color: #1f1f1f; align-self: start">Posting waits on two things we don't control: Wanda's check tapes and the Fed's ACH tape. Everything else waits on posting.<span style="display: block; text-align: right">Doris</span></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const colors = { Checks:'#5b6472', Deposits:'#1f6f78', ACH:'#b5461a', ATM:'#b07a12', Loans:'#6b2d12', GL:'#4a5260', Housekeeping:'#a8201a' };
+    const data = [
+      ['Checks', 'WAITS ON TRANSIT ~9:30P', 'Feeds posting', [['CHK010','Read check capture tapes','0:20'],['CHK020','Reject cards, balance','0:15']]],
+      ['Deposits', '', 'Officers 8A · Courier 5:30A · Onlines 6A', [['BKP010','Backup before posting','0:50'],['DDA010','Pull teller/online work','0:15'],['DDA015','Edit and balance','0:10'],['DDA020','Sort by account','0:40'],['DDA030','POST the day','1:30'],['DDA040','Accrue interest','0:30'],['DDA050','Overdraft list','0:15'],['DDA060','Branch reports','0:25'],['DDA070','Statements','1:00'],['DDA090','Rebuild online file','0:25'],['DDA080','Backup after posting','0:50']]],
+      ['ACH', 'WAITS ON FED TAPE ~9:00P', 'Outbound tape: Fed courier 1:30A', [['ACH010','Read Fed inbound tape','0:10'],['ACH020','Edit and sort inbound','0:25'],['ACH030','Build outbound','0:15'],['ACH040','Write outbound tape','0:15']]],
+      ['ATM', '', 'ATM network 5:30A', [['ATM010','Build balance file','0:20'],['ATM020','Send to ATM network','0:10']]],
+      ['Loans', '', 'Mail room 8A', [['LN010','Post loan payments','0:20'],['LN020','Past-due notices','0:10']]],
+      ['GL', '', 'Accounting 7A', [['GL010','Collect GL entries','0:10'],['GL020','Post the ledger','0:15'],['GL030','Trial balance','0:10']]],
+      ['Housekeeping', 'CAN WAIT', 'Dump: one night this week', [['HK010','Purge old history','0:25'],['HK020','Reorg DDA master','1:15'],['HK030','Weekly pack dump','1:30']]]
+    ];
+    const streams = data.map((s) => ({
+      name: s[0], flag: s[1], hasFlag: s[1] !== '', due: s[2], count: s[3].length + (s[3].length === 1 ? ' job' : ' jobs'),
+      jobs: s[3].map((j) => ({ n: j[0], d: j[1], m: j[2] })),
+      box: `background: #fffdf7; border: 1px solid #e2ded5; border-top: 5px solid ${colors[s[0]]}; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; ${s[0] === 'Deposits' ? 'grid-row: span 2;' : ''}`,
+      titleStyle: `font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; color: ${colors[s[0]]}`,
+      flagStyle: `align-self: flex-start; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; color: ${s[0] === 'Housekeeping' ? '#2e6b2f' : '#a8201a'}; border: 2px solid ${s[0] === 'Housekeeping' ? '#2e6b2f' : '#a8201a'}; padding: 0 6px; transform: rotate(-2deg); margin: 2px 0 4px 0`
+    }));
+    return { streams };
+  }
+}
+</script>
+</body>
+</html>

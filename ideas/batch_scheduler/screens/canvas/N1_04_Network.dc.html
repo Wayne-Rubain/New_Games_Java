@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job network</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #f3efe4; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Job network</h1>
+      <span style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #ff8f80; border: 2px solid #ff8f80; padding: 1px 8px; transform: rotate(-3deg)">CLOCK STOPPED</span>
+    </div>
+    <div style="font-size: 14px; color: #d4d9e1">Who waits on whom &#183; tap a job for its card</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; padding: 16px 24px 18px 24px; min-height: 0">
+    <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; position: relative; overflow: hidden">
+      <svg width="900" height="640" viewBox="0 0 900 640" style="position: absolute; left: 0; top: 0">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8f98"></path></marker>
+          <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9622b"></path></marker>
+        </defs>
+        <sc-for list="{{ edges }}" as="e" hint-placeholder-count="20">
+          <path d="{{ e.d }}" fill="none" stroke="{{ e.c }}" stroke-width="{{ e.w }}" marker-end="{{ e.m }}"></path>
+        </sc-for>
+      </svg>
+      <sc-for list="{{ nodes }}" as="n" hint-placeholder-count="20">
+        <div style="{{ n.style }}"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px">{{ n.id }}</span><span style="font-size: 11px; color: #3c4553">{{ n.d }}</span></div>
+      </sc-for>
+      <sc-for list="{{ gates }}" as="g" hint-placeholder-count="3">
+        <div style="{{ g.style }}">{{ g.t }}</div>
+      </sc-for>
+      <sc-for list="{{ flags }}" as="f" hint-placeholder-count="6">
+        <div style="{{ f.style }}">&#9873; {{ f.t }}</div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="background: #fffdf7; border: 1px solid #e2ded5; border-top: 5px solid #1f6f78; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">JOB CARD</div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">DDA030 &#183; Post the day</div>
+        <div style="font-size: 14px; line-height: 1.5">Runs <b>1:30</b> (1:15 to 2:15)<br>Needs DDA020 + BKP010<br>Feeds ATM, branch reports, onlines</div>
+        <div style="font-size: 13px; line-height: 1.4; background: #fbe9e4; color: #7a1d16; border-radius: 6px; padding: 6px 8px"><b>Restart rule:</b> restart at the failing step. NEVER rerun from the top without restoring BKP010. It would post the day twice.</div>
+      </div>
+      <div style="background: #fffdf7; border: 1px solid #e2ded5; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">LEGEND</div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 4px; background: #d9622b"></span>Critical path (no slack)</div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 2px; background: #8a8f98"></span>Waits on</div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 16px; border: 2px dashed #a8201a; border-radius: 4px"></span>Waits on something outside</div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 16px; border: 1px dashed #8a8f98; background: #f3efe4; border-radius: 4px"></span>Can wait (housekeeping)</div>
+      </div>
+      <div style="background: #fff59d; padding: 10px 12px; transform: rotate(1.5deg); box-shadow: 1px 3px 5px rgba(0,0,0,0.25); font-family: 'Kalam', cursive; font-size: 16px; line-height: 1.3; color: #1f1f1f">Follow the orange line. If anything on it runs late, the whole morning runs late.<span style="display: block; text-align: right">Doris</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = { CHK:'#5b6472', DDA:'#1f6f78', BKP:'#6b2d12', ACH:'#b5461a', ATM:'#b07a12', LN:'#6b2d12', GL:'#4a5260', HK:'#a8201a', CICS:'#2e6b2f' };
+    // x,y = top-left; node 92x40
+    const N = [
+      ['CHK010','check tapes',150,30,'CHK'], ['CHK020','balance',260,30,'CHK'],
+      ['ACH010','Fed tape',150,110,'ACH'], ['ACH020','edit, sort',260,110,'ACH'],
+      ['DDA010','pull work',40,190,'DDA'], ['DDA015','edit',150,190,'DDA'],
+      ['DDA020','sort',380,110,'DDA'], ['BKP010','backup',260,270,'BKP'],
+      ['DDA030','POST',500,110,'DDA'], ['DDA040','interest',620,110,'DDA'],
+      ['ATM010','ATM file',620,30,'ATM'], ['ATM020','send',740,30,'ATM'],
+      ['DDA050','overdrafts',500,30,'DDA'], ['DDA060','branch rpts',740,110,'DDA'],
+      ['DDA070','statements',740,190,'DDA'], ['DDA090','online file',620,270,'DDA'],
+      ['DDA080','backup',740,270,'BKP'], ['CICSUP','onlines up',740,360,'CICS'],
+      ['ACH030','build out',260,360,'ACH'], ['ACH040','out tape',380,360,'ACH'],
+      ['LN010','loan post',260,440,'LN'], ['LN020','past-due',380,440,'LN'],
+      ['GL010','collect',500,440,'GL'], ['GL020','post GL',620,440,'GL'], ['GL030','trial bal',740,440,'GL'],
+      ['HK010','purge',500,540,'HK'], ['HK020','reorg',620,540,'HK'], ['HK030','pack dump',740,540,'HK']
+    ];
+    const crit = new Set(['CHK010','CHK020','DDA020','DDA030','DDA040','DDA060']);
+    const P = {}; N.forEach((n) => { P[n[0]] = n; });
+    const nodes = N.map((n) => {
+      const hk = n[4] === 'HK', ext = n[0] === 'CHK010' || n[0] === 'ACH010';
+      const border = ext ? 'border: 2px dashed #a8201a;' : hk ? 'border: 1px dashed #8a8f98;' : crit.has(n[0]) ? 'border: 2px solid #d9622b;' : 'border: 1px solid #cfc9bd;';
+      return { id: n[0], d: n[1], style: `position: absolute; left: ${n[2]}px; top: ${n[3]}px; width: 92px; height: 40px; box-sizing: border-box; ${border} border-left: 5px solid ${C[n[4]]}; border-radius: 6px; background: ${hk ? '#f3efe4' : '#fffdf7'}; display: flex; flex-direction: column; justify-content: center; padding: 0 6px; line-height: 1.15` };
+    });
+    const E = [['CHK010','CHK020'],['CHK020','DDA020'],['ACH010','ACH020'],['ACH020','DDA020'],['DDA010','DDA015'],['DDA015','DDA020'],['BKP010','DDA030'],['DDA020','DDA030'],['DDA030','DDA040'],['DDA030','ATM010'],['ATM010','ATM020'],['DDA030','DDA050'],['DDA040','DDA060'],['DDA040','DDA070'],['DDA040','DDA090'],['DDA040','DDA080'],['DDA080','CICSUP'],['DDA090','CICSUP'],['DDA015','ACH030'],['ACH030','ACH040'],['DDA015','LN010'],['LN010','LN020'],['LN010','GL010'],['GL010','GL020'],['GL020','GL030']];
+    const edges = E.map((e) => {
+      const a = P[e[0]], b = P[e[1]];
+      let x1 = a[2] + 92, y1 = a[3] + 20, x2 = b[2], y2 = b[3] + 20;
+      if (b[2] <= a[2]) { x1 = a[2] + 46; y1 = a[3] + (b[3] > a[3] ? 40 : 0); x2 = b[2] + 46; y2 = b[3] + (b[3] > a[3] ? 0 : 40); }
+      const mx = (x1 + x2) / 2;
+      const d = (b[2] <= a[2]) ? `M${x1},${y1} L${x2},${y2}` : `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 2},${y2}`;
+      const c = crit.has(e[0]) && crit.has(e[1]);
+      return { d, c: c ? '#d9622b' : '#8a8f98', w: c ? 4 : 1.6, m: c ? 'url(#ao)' : 'url(#ar)' };
+    });
+    const gate = (t, x, y) => ({ t, style: `position: absolute; left: ${x}px; top: ${y}px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; color: #a8201a; border: 2px solid #a8201a; padding: 0 5px; transform: rotate(-3deg); background: #ffffff` });
+    const gates = [gate('TRANSIT ~9:30P', 20, 38), gate('FED TAPE ~9:00P', 20, 118), gate('ONLINES DOWN 7P', 40, 280)];
+    const flag = (t, x, y) => ({ t, style: `position: absolute; left: ${x}px; top: ${y}px; font-size: 12px; font-weight: 700; color: #1d2430; background: #e8a33d; border-radius: 4px; padding: 1px 6px; white-space: nowrap` });
+    const flags = [flag('Officers 8A', 500, 6), flag('ATMs 5:30A', 740, 6), flag('Courier 5:30A', 840, 118), flag('Mail 8A', 840, 198), flag('Onlines 6A', 840, 368), flag('Accounting 7A', 740, 486), flag('Fed courier 1:30A', 476, 368)];
+    return { nodes, edges, gates, flags };
+  }
+}
+</script>
+</body>
+</html>
