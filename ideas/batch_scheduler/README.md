@@ -31,6 +31,10 @@ More topic files (jobs_and_streams.md, people_and_on_call.md, events_and_abends.
 goals_and_scoring.md, levels.md, screens/) get added as Wayne decides things, the same way
 the truck game grew.
 
+## Design rule (Wayne, 2026-12-05)
+- [decided] This is a game simulation: where real life could go either way, we choose what makes
+  the game more challenging and fun. Research informs; it doesn't decide.
+
 ## Background
 
 - First noted in IDEAS.md (2026-12-02): batch scheduling puzzle plus Wayne's on-call team
