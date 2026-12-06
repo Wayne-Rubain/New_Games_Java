@@ -10,15 +10,15 @@
 - [idea] The career starts about 1983 but the intro history covers 1984-2000. Either start the
   career in 1984, or let the intro open with "where things stood in 1983/84". (Claude)
 
-## Ideas for the intro and history (Claude suggestions, not decided)
-- [maybe] Short intro (a few screens, skippable): what a data center looked like, what an
+## Intro and history (Claude suggestions, Wayne approved ALL of them 2026-12-05: "I think we should use them all")
+- [decided] Short intro (a few screens, skippable): what a data center looked like, what an
   operator did all night, how a bank got its work done overnight, why it all had to be done
   by morning.
-- [maybe] A "year card" at the start of each level (like a newspaper clipping or a memo from
+- [decided] A "year card" at the start of each level (like a newspaper clipping or a memo from
   management): what's new in the shop that year and one or two things going on in the world.
   Keeps the history in small bites instead of one long lecture.
-- [maybe] A glossary/"history" page always available from the menu, for players who want more.
-- [maybe] Real history that can become game nights (facts to verify before use):
+- [decided] A glossary/"history" page always available from the menu, for players who want more.
+- [decided] Real history that can become game nights (facts to verify before use):
   - Cartridge tape drives replace reels in the mid-1980s (faster mounts).
   - DB2 arrives in the mid-1980s (deadlocks, image copies).
   - US daylight saving time start moved earlier in 1987 (time-based jobs at risk).
@@ -28,5 +28,5 @@
   - Automated tape libraries (robots) arrive in the late 1980s.
   - Online and PC banking grow in the late 1990s (the batch window starts to shrink).
   - Y2K remediation in the late 1990s; February 29, 2000 was also a leap-day test.
-- [maybe] Write it in plain words, a bit of humor, no lecture tone. Veterans will spot errors,
+- [decided] Write it in plain words, a bit of humor, no lecture tone. Veterans will spot errors,
   so check every fact.

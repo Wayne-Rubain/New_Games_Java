@@ -20,6 +20,7 @@ Put one tag at the start of each idea:
 | setting.md | The company and its sector (player picks from several sectors) |
 | scheduling_model.md | How the player schedules: priorities, holds, drag shortcut/override |
 | era_and_history.md | 1983-Y2K career timeline, intro history, year cards |
+| look_and_feel.md | Green screen + paper, high contrast, mock-up canvas link |
 | levels.md | Starting role, career ladder, what unlocks when |
 | research_2026-12-05_deep_dive.md | Claude's deep dive: similar games, structure, objective, what the player schedules, info needed, screens, UI/engine reuse from the truck game (suggestions, not approved) |
 

@@ -450,7 +450,8 @@ author said scenarios took the most time) and the abend/restart rules. Guess onl
    or override.
 4. ANSWERED 2026-12-05 (era_and_history.md): career as a timeline, 1983 to Y2K; intro gives
    history of 1984-2000.
-5. Look: green screen + paper, or the truck game's blend?
+5. ANSWERED 2026-12-05 (look_and_feel.md): green screen + paper with a high-contrast option;
+   also trying the truck blend; mock-ups made, pick pending.
 6. The Facebook group: how many people, what devices, and would Wayne post a mock-up there
    early (pasted advice: validate before writing much code)?
 7. Order: truck first, then batch? (Shared code makes batch cheaper the later it starts.)
