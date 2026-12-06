@@ -37,3 +37,10 @@ Console (run phase) mock-ups added 2026-12-05 (Wayne asked to see the console), 
 ## Truck game charts (Wayne, 2026-12-05)
 - [decided] The truck game's timeline charts are fine as they are: no text on the bars, and a
   color legend below. The readability fix above is for the batch game, which puts job names on bars.
+
+## High-contrast timeline fix (Wayne, 2026-12-06)
+- Wayne couldn't read the text on the high-contrast timeline bars (10px text on 18px bars, striped holds).
+- Fixed: 26px bars, 14px bold text, 2px white gap between bars, solid light-gray holds with black text,
+  bigger tick and legend text. A bar shows its full label only if it fits, else just the job name,
+  else no text (the legend explains the color, like the truck charts).
+- RULE for every chart in every theme: text on a bar is 13px+ bold and only drawn when it fits.
