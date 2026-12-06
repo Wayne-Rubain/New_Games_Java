@@ -23,6 +23,7 @@ Put one tag at the start of each idea:
 | look_and_feel.md | Green screen + paper, high contrast, mock-up canvas link |
 | levels/level_01.md | Night 1 for the bank: resources, deadlines, job network, light choices (draft) |
 | data/night_01_jobs.csv | Night 1 job list (draft; open in Excel, save as CSV) |
+| research_2026-12-05_bank_batch.md | How 1970s-80s banks really ran the night: checks/Transit, ACH tapes, memo posting, ATM stand-in, overdraft list, microfiche |
 | levels.md | Starting role, career ladder, what unlocks when |
 | research_2026-12-05_deep_dive.md | Claude's deep dive: similar games, structure, objective, what the player schedules, info needed, screens, UI/engine reuse from the truck game (suggestions, not approved) |
 

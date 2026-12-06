@@ -2,6 +2,9 @@
 
 Everything here is a DRAFT. Numbers are placeholders until a simulator checks them, the same
 way the truck game's Night 1 was tuned. The job list is in data/night_01_jobs.csv (open in Excel).
+Updated 2026-12-05 after research (research_2026-12-05_bank_batch.md): check processing added
+(CHK010/CHK020), online balance file rebuild (DDA090), overdraft list for officers, 11 PM shift change.
+27 jobs.
 
 ## The setting
 - A mid-size regional bank (fictional name TBD), 1983. One CPU.
@@ -15,12 +18,14 @@ way the truck game's Night 1 was tuned. The job list is in data/night_01_jobs.cs
 | Initiators, class T (tape jobs) | 2 | |
 | Tape drives | 4 | Reel tapes; each mount takes an operator 1-3 min |
 | Printer | 1 line printer | Forms change (plain / statement forms / notice forms) takes ~10 min |
-| Operators | 2 | One on tapes and printer, one on the console (names TBD) |
+| Operators | 2 per shift | 2nd shift 3 PM-11 PM, 3rd shift 11 PM-7 AM: a handoff in the middle of the batch (names TBD) |
 | On call | Deposits programmer, ACH/loans programmer, systems programmer | Characters TBD |
 
 ## Batch window and deadlines
 - Onlines (CICS) come down at 7:00 PM; batch can start on anything that needs the files closed.
-- The inbound ACH tape from the Fed arrives about 9:00 PM (8:30-10:00 PM on Night 1).
+- The inbound ACH tape from the Fed arrives about 9:00 PM (8:30-10:00 PM on Night 1), by the Fed's courier.
+- Transit releases the day's check capture tapes once the day's work is proofed and balanced to
+  the penny: about 9:30 PM (8:30-11:00 PM). Posting can't start without BOTH.
 
 | Deadline | Time | What has to be done |
 |---|---|---|
@@ -29,7 +34,8 @@ way the truck game's Night 1 was tuned. The job list is in data/night_01_jobs.cs
 | Branch reports printed and bursted for the courier | 5:00 AM (courier 5:30) | DDA060 + its printing |
 | Onlines back up | 6:00 AM | DDA080 backup done, HK020 reorg done if it ran, CICSUP |
 | Trial balance to Accounting | 7:00 AM | GL030 + its printing |
-| Statements and notices to the mail room | 8:00 AM (soft) | DDA050, DDA070, LN020 + printing |
+| Overdraft list on the officers' desks (pay/return decisions) | 8:00 AM | DDA050 + its printing |
+| Statements and notices to the mail room | 8:00 AM (soft) | DDA070, LN020 + printing |
 
 ## The job network (who feeds whom)
 ```
@@ -39,17 +45,18 @@ ONLINES DOWN 7:00P
  |                                   |-- LN010 loans -- LN020 notices
  |                                   +--------+
  |                                            v
- ACH TAPE ~9:00P -- ACH010 -- ACH020 ----> DDA020 sort -- DDA030 POST <--+ (needs BKP010)
+ TRANSIT ~9:30P -- CHK010 -- CHK020 --+
+ ACH TAPE ~9:00P -- ACH010 -- ACH020 --+--> DDA020 sort -- DDA030 POST <--+ (needs BKP010)
                                                           |
              ATM010 -- ATM020 (ATM network 5:30A) <-------+
-             DDA050 NSF notices <-------------------------+
+             DDA050 overdraft list (officers 8:00A) <-----+
                                                           v
                                                    DDA040 interest
                           +-------------------------------+-----------------+
                           v                               v                 v
                 DDA060 branch reports           DDA070 statements     GL010 -- GL020 -- GL030 (7:00A)
                 (courier 5:30A)                                        (also needs LN010, ACH020)
-                                   DDA080 backup (after DDA040 + LN010)
+                                   DDA080 backup + DDA090 online balance rebuild (after DDA040 + LN010)
                                      |-- HK010 purge (deferrable)
                                      |-- HK020 reorg (deferrable, before 6:00A)
                                      v
@@ -58,12 +65,13 @@ ONLINES DOWN 7:00P
 ```
 
 ## How an average Night 1 goes (average times, hand-checked)
-- DDA posting can't start until the ACH tape is read and sorted: at a 9:00 PM tape, DDA030 runs
-  about 10:15 PM to 11:45 PM. That's the critical path.
+- DDA posting can't start until Transit's check tapes AND the ACH tape are read and sorted: with
+  Transit at 9:30 PM, DDA030 runs about 10:30 PM to midnight. That's the critical path.
+- The operators change shifts at 11:00 PM, usually in the middle of posting.
 - Average night: everything done by about 2:30 AM, printing done about 3:45 AM. Plenty of slack
   on purpose: the trainee's first night.
 - What can go wrong on Night 1 (the trainer warns about some of it):
-  - The ACH tape arrives late (10:00 PM) and DDA030 runs long (2:15): posting ends about 1:30 AM.
+  - Transit is late (11:00 PM) and DDA030 runs long (2:15): posting ends about 2:00 AM.
   - Printer order then matters: printing 90 minutes of statements before the branch reports
     can make the branch reports miss the 5:00 AM courier.
   - Running the weekly dump (2 drives, 1:30) at the wrong time ties up both tape initiators.
@@ -76,14 +84,15 @@ ONLINES DOWN 7:00P
 3. **Tape staging**: tell the tape operator which tapes to pull ahead of time.
 
 ## What the trainer handles in the background on Night 1 (Claude suggestion)
-- Priorities and initiator classes, hold times, change control, ACH-tape-late decisions.
+- Priorities and initiator classes, hold times, change control, late Transit / late ACH tape decisions.
 - The trainer explains a few of them as they happen, so the player learns them before they
   become the player's job.
 
 ## Open questions for Wayne (one at a time)
 1. Is the job list realistic for a 1983 bank night? Anything missing or wrong (names, order,
    run times)?
-2. In 1983, did the inbound ACH come as a tape by courier, or by transmission?
+2. ANSWERED by research: ACH came on tape through the Fed's courier network until the Fed required
+   electronic connections in 1993.
 3. Is a single line printer right for a mid-size bank, or would there be two?
 4. Should Night 1 have an abend, or keep the first night clean and save abends for Night 2?
 5. Job naming: these follow a simple stream + number pattern (DDA030). Real shops often used
