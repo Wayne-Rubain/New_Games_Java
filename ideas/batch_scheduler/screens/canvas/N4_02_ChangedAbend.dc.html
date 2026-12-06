@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abend in a changed job</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #2a2622; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Abend ticket 0004</h1>
+      <span style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #ffd27a; border: 2px solid #ffd27a; padding: 1px 8px; transform: rotate(-3deg)">CHANGED TODAY</span>
+    </div>
+    <div style="font-size: 14px; color: #d4d9e1">Thursday &#183; 1:10 AM &#183; Sal R. on the console &#183; hints cost 1 point</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="flex: 1; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px; padding: 18px 24px; min-height: 0">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="background: #fffdf7; box-shadow: 0 4px 10px rgba(0,0,0,0.45); transform: rotate(-0.6deg); padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; font-family: 'Courier Prime', monospace; font-size: 15px; border-top: 8px solid #a8201a">
+        <div style="font-weight: 700; font-size: 16px; letter-spacing: 1px">PROBLEM TICKET</div>
+        <sc-for list="{{ fields }}" as="f" hint-placeholder-count="7">
+          <div style="display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 6px; border-bottom: 1px dotted #b9b2a3; padding-bottom: 4px"><span style="color: #5b6472">{{ f.k }}</span><span style="font-weight: 700">{{ f.v }}</span></div>
+        </sc-for>
+        <div style="font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.45; background: #fdf3dc; border-radius: 6px; padding: 8px 10px; color: #5c4208"><b>Changed today:</b> new layout installed 3:30 PM by Phil R. Backout: PROD.PRIOR.LOADLIB</div>
+      </div>
+      <div style="background: #fdfcf6; box-shadow: 0 4px 10px rgba(0,0,0,0.45); padding: 12px 16px; font-family: 'Courier Prime', monospace; font-size: 14px; line-height: 1.6">
+        <b>RUN BOOK &#183; FRONT PAGE</b><br><span style="background: #fff3a8">Abend in a job changed today: back out the change and rerun.</span> Report-only jobs are safe to rerun. Tell the programmer in the morning.
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; flex: 1">
+        <sc-for list="{{ choices }}" as="c" hint-placeholder-count="3">
+          <div style="{{ c.box }}">
+            <div style="{{ c.title }}">{{ c.t }}</div>
+            <div style="font-size: 14px; line-height: 1.5">{{ c.d }}</div>
+            <div style="margin-top: auto; display: flex; flex-direction: column; gap: 4px; font-size: 13px; border-top: 1px solid #eeebe4; padding-top: 8px">
+              <span>Branch reports printed by: <b style="font-family: 'JetBrains Mono', monospace">{{ c.done }}</b></span>
+              <span style="{{ c.mstyle }}">Margin to 5:00 AM: {{ c.margin }}</span>
+            </div>
+            <button style="{{ c.btn }}">{{ c.b }}</button>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 14px; align-items: stretch">
+        <div style="flex: 1; background: #ffffff; border-radius: 10px; padding: 10px 14px; font-size: 13px; color: #3c4553; line-height: 1.45">Why it broke (Phil tells you in the morning): the new program keeps a table of 99 new accounts per branch. Elm Street opened 104 this week.</div>
+        <button style="width: 220px; font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; background: #ffffff; color: #1d2430; border: 2px solid #e8a33d; border-radius: 8px; min-height: 48px">ASK DORIS (-1 POINT)</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fields = [['JOB','DDA060 branch rpts'], ['STEP','RPT1'], ['CODE','S0C4'], ['TIME','1:10 AM'], ['FEEDS','Branch courier 5:30A'], ['RERUN','Safe (report only)'], ['CHANGED','TODAY 3:30 PM']].map((f) => ({ k: f[0], v: f[1] }));
+    const C = [
+      ['Back out and rerun', 'Rerun DDA060 with the prior version (STEPLIB=PROD.PRIOR.LOADLIB), as the run book says. Branch reports come out in the old layout tonight.', '2:45 AM', '+2:15', 'BACK OUT + RERUN', 2],
+      ['Page Phil R.', 'Phil answers in about 20 minutes and takes another 25 to decide to back out his own change. Same fix, 45 minutes later.', '3:30 AM', '+1:30', 'PAGE PHIL', 1],
+      ['Rerun as is', 'Same program, same data: it abends again at the same spot. Ten minutes gone, and you still have to choose.', 'Abends again', '-0:10 lost', 'RERUN AS IS', 0]
+    ];
+    const choices = C.map((c) => ({ t: c[0], d: c[1], done: c[2], margin: c[3], b: c[4],
+      box: `background: #ffffff; border: 3px solid ${c[5] === 2 ? '#2e6b2f' : '#cfc9bd'}; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px`,
+      title: `font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: ${c[5] === 2 ? '#2e6b2f' : '#1d2430'}`,
+      mstyle: `font-weight: 700; color: ${c[5] === 2 ? '#2e6b2f' : c[5] === 1 ? '#7a5a10' : '#a8201a'}`,
+      btn: `font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 14px; border-radius: 8px; min-height: 46px; ${c[5] === 2 ? 'background: #2e6b2f; color: #ffffff; border: none;' : 'background: #ffffff; color: #1d2430; border: 2px solid #8a8f98;'}` }));
+    return { fields, choices };
+  }
+}
+</script>
+</body>
+</html>

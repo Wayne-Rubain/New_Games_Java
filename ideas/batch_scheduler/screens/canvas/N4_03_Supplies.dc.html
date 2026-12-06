@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Statement forms out</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #f3efe4; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Out of statement forms</h1>
+      <span style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #ff8f80; border: 2px solid #ff8f80; padding: 1px 8px; transform: rotate(-3deg)">0 BOXES</span>
+    </div>
+    <div style="font-size: 14px; color: #d4d9e1">Thursday &#183; 2:30 AM &#183; Joyce W. checked the closet twice</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 18px 24px; min-height: 0">
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px">
+      <div style="background: #fffdf7; padding: 12px 16px; box-shadow: 0 3px 8px rgba(0,0,0,0.2); display: flex; flex-direction: column; gap: 4px">
+        <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; letter-spacing: 1px">HOW WE GOT HERE</div>
+        <div style="font-size: 14px; line-height: 1.55">Mon: day shift's log said "Statement forms down to 2 boxes. Order more!" &#183; Wed: the last box went into Wednesday's cycle &#183; Tonight: Thursday's cycle needs about 1 box.</div>
+      </div>
+      <div style="background: #fff59d; padding: 10px 12px; transform: rotate(1.5deg); box-shadow: 1px 3px 5px rgba(0,0,0,0.3); font-family: 'Kalam', cursive; font-size: 16px; line-height: 1.3; color: #1f1f1f">Nobody reads the day shift's log until it costs them. Now you'll read it.<span style="display: block; text-align: right">Doris</span></div>
+    </div>
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+      <sc-for list="{{ choices }}" as="c" hint-placeholder-count="3">
+        <div style="{{ c.box }}">
+          <div style="{{ c.title }}">{{ c.t }}</div>
+          <div style="font-size: 15px; line-height: 1.5">{{ c.d }}</div>
+          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 5px; border-top: 1px solid #eeebe4; padding-top: 10px">
+            <sc-for list="{{ c.facts }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{ f.k }}</span><b style="{{ f.s }}">{{ f.v }}</b></div></sc-for>
+          </div>
+          <button style="{{ c.btn }}">{{ c.b }}</button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const G = "font-family: 'JetBrains Mono', monospace; color: #2e6b2f", Y = "font-family: 'JetBrains Mono', monospace; color: #7a5a10", R = "font-family: 'JetBrains Mono', monospace; color: #a8201a";
+    const C = [
+      ['Send a cab to Main Street', 'The Main Street branch keeps a spare box. A cab brings it in about an hour. Statements print 3:40 to 5:05 AM.', [['Cost', '$14 cab', Y], ['Statements', 'on time, +2:55', G], ['Friday', 'normal', G]], 'CALL THE CAB', 2],
+      ['Hold statements to Friday', 'Nothing prints tonight. Friday prints two cycles, about 2:50 of statements, on the busiest night of the week.', [['Cost', '$0', G], ['Statements', '1 day late', Y], ['Friday', 'printer packed', R]], 'HOLD TO FRIDAY', 1],
+      ['Print on plain paper', 'Fast and free. Customers get their statements on plain green-bar. Branch Operations will hear about it by 9 AM.', [['Cost', '$0', G], ['Statements', 'on time', G], ['Procedures', '-3 points', R]], 'PRINT ON PLAIN', 0]
+    ];
+    const choices = C.map((c) => ({ t: c[0], d: c[1], b: c[3], facts: c[2].map((f) => ({ k: f[0], v: f[1], s: f[2] })),
+      box: `background: #ffffff; border: 3px solid ${c[4] === 2 ? '#2e6b2f' : '#cfc9bd'}; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px`,
+      title: `font-family: 'Space Grotesk', sans-serif; font-size: 21px; font-weight: 700; color: ${c[4] === 2 ? '#2e6b2f' : '#1d2430'}`,
+      btn: `font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 15px; border-radius: 8px; min-height: 48px; ${c[4] === 2 ? 'background: #2e6b2f; color: #ffffff; border: none;' : 'background: #ffffff; color: #1d2430; border: 2px solid #8a8f98;'}` }));
+    return { choices };
+  }
+}
+</script>
+</body>
+</html>

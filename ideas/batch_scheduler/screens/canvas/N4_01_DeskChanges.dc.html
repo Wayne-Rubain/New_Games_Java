@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Night 4 desk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #f3efe4; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Pre-batch desk</h1>
+      <span style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #ff8f80; border: 2px solid #ff8f80; padding: 1px 8px; transform: rotate(-3deg)">ONLINES DOWN AT 7:00</span>
+    </div>
+    <div style="font-size: 14px; color: #d4d9e1">Thursday &#183; Night 4 &#183; <span style="font-family: 'JetBrains Mono', monospace">6:44 PM</span> &#183; March 10, 1983</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="flex: 1; display: grid; grid-template-columns: 300px minmax(0, 1fr) 300px; gap: 16px; padding: 16px 24px; min-height: 0">
+    <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+      <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">BEFORE THE ONLINES COME DOWN</div>
+      <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="8">
+        <button style="{{ t.style }}"><span>{{ t.name }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">{{ t.cost }}</span></button>
+      </sc-for>
+      <div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; justify-content: space-between; font-size: 14px"><span>Time left</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">16 of 30 min</span></div>
+        <div style="height: 10px; background: #e2ded5; border-radius: 5px; overflow: hidden"><div style="width: 53%; height: 10px; background: #1f6f78"></div></div>
+      </div>
+    </div>
+
+    <div style="position: relative; background: #d9cfb8; border-radius: 12px; padding: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-content: start">
+      <div style="grid-column: span 2; background: #fffdf7; padding: 14px 16px; box-shadow: 0 3px 8px rgba(0,0,0,0.25); transform: rotate(-0.5deg); display: flex; flex-direction: column; gap: 6px; border-left: 6px solid #d9622b">
+        <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid #1d2430; padding-bottom: 4px">CHANGE LOG &#183; INSTALLED TODAY &#183; 1 CHANGE</div>
+        <div style="display: grid; grid-template-columns: 70px 60px minmax(0, 1fr); gap: 10px; font-family: 'Courier Prime', monospace; font-size: 14px; line-height: 1.45"><b>DDA060</b><span>3:30P</span><span>New branch report layout for Branch Operations. By Phil R.<br><b>BACKOUT:</b> run with STEPLIB=PROD.PRIOR.LOADLIB</span></div>
+      </div>
+      <div style="background: #fffdf7; padding: 14px 16px; box-shadow: 0 3px 8px rgba(0,0,0,0.25); transform: rotate(0.8deg); display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid #1d2430; padding-bottom: 4px">MEMO &#183; ON-CALL CHANGE</div>
+        <div style="font-family: 'Courier Prime', monospace; font-size: 14px; line-height: 1.45">Gary F. on vacation Thu-Fri. Deposits on-call: <b>Phil R.</b> (pager 555-0163).</div>
+      </div>
+      <div style="background: #fffdf7; padding: 14px 16px; box-shadow: 0 3px 8px rgba(0,0,0,0.25); transform: rotate(-0.7deg); display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid #1d2430; padding-bottom: 4px">SUPPLY CLOSET</div>
+        <div style="font-size: 14px; line-height: 1.5">Plain paper 7 boxes<br>Notice forms 3 boxes<br><span style="color: #a8201a; font-weight: 700">Statement forms 0 boxes</span></div>
+      </div>
+      <div style="grid-column: span 2; background: #fffdf7; padding: 12px 16px; box-shadow: 0 3px 8px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 4px">
+        <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; letter-spacing: 1px">STILL OWED THIS WEEK</div>
+        <div style="font-size: 14px">HK030 weekly pack dump: <b>2 nights left</b> (Thu, Fri). Needs 2 tape drives for 1:30.</div>
+      </div>
+      <div style="position: absolute; right: 18px; bottom: 18px; background: #fff59d; padding: 10px 12px; transform: rotate(-2deg); box-shadow: 1px 3px 5px rgba(0,0,0,0.3); font-family: 'Kalam', cursive; font-size: 16px; line-height: 1.3; color: #1f1f1f; width: 260px">First thing I read every night, hon: what changed today. When something breaks, that's usually why.<span style="display: block; text-align: right">Doris</span></div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="background: #fffdf7; border: 1px solid #e2ded5; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">EQUIPMENT</div>
+        <sc-for list="{{ equip }}" as="e" hint-placeholder-count="6">
+          <div style="display: flex; justify-content: space-between; font-size: 14px; padding: 3px 0; border-top: 1px solid #eeebe4"><span>{{ e.n }}</span><span style="{{ e.s }}">{{ e.v }}</span></div>
+        </sc-for>
+        <div style="font-size: 12px; color: #5b6472">Drive 3 has been throwing errors since Tuesday (day shift log).</div>
+      </div>
+      <div style="background: #fffdf7; border: 1px solid #e2ded5; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">ON CALL TONIGHT</div>
+        <div style="font-size: 14px; line-height: 1.5"><b>Phil R.</b> Deposits (for Gary)<br><b>Lena W.</b> ACH + Loans<br><b>Al D.</b> Systems</div>
+      </div>
+      <button style="margin-top: auto; font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; letter-spacing: 1px; background: #1d2430; color: #ffffff; border: none; border-radius: 8px; min-height: 48px">ON TO PLANNING &#8594;</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = "display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-size: 14px; text-align: left; border-radius: 8px; padding: 8px 10px; min-height: 42px;";
+    const tasks = [
+      ['Read the change log', '2 min', 1], ['Day shift’s turnover log', '3 min', 1], ['Check the supply closet', '3 min', 1], ['Read the on-call memo', '2 min', 1],
+      ['Call Transit for an ETA', '5 min', 0], ['Call the Fed courier desk', '5 min', 0], ['Read the In box', '2-5 min', 0], ['Call IBM about drive 3', '5 min', 0]
+    ].map((t) => ({ name: (t[2] ? '✓ ' : '') + t[0], cost: t[1],
+      style: base + (t[2] ? 'background: #eef3ee; color: #2e6b2f; border: 1px solid #cfe0cf;' : 'background: #ffffff; color: #1d2430; border: 1px solid #cfc9bd;') }));
+    const ok = 'color: #2e6b2f; font-weight: 600', warn = 'color: #b07a12; font-weight: 700';
+    const equip = [['CPU', 'OK', ok], ['Printer', 'OK', ok], ['Drive 1', 'OK', ok], ['Drive 2', 'OK', ok], ['Drive 3', 'ERRORS', warn], ['Drive 4', 'OK', ok]].map((e) => ({ n: e[0], v: e[1], s: e[2] }));
+    return { tasks, equip };
+  }
+}
+</script>
+</body>
+</html>
