@@ -6,6 +6,8 @@ the design notes, Wayne's own playtest (start from scratch was very hard), his 1
 ease of play over realism; let things run behind the scenes), and what reviewers and designers
 say about similar games. Everything below is a suggestion until Wayne decides.
 
+**Wayne 12/6: build #1 (tutorial week) and #2 (Pops' draft, no blank page). BUILT the same night.**
+
 ## What the genre says makes these games fun
 - **Optimizing under simple, readable pressure.** Mini Metro's appeal is building an efficient
   network and re-fixing it as new demand arrives; its limits are few and easy to read at a glance.
