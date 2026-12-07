@@ -11,7 +11,7 @@ All choices below are Claude's; Wayne can change any of them.
   tip). Normal and expert trainers keep placeholder names Ken T. and Lyle B.
 - Operators: 2nd shift (3-11 PM) **Linda S.** on the console, **Marv K.** on tapes and the printer;
   3rd shift (11 PM-7 AM) **Sal R.** console, **Joyce W.** tapes and printer.
-- On call (1983, no DBA yet): **Gary F.** Deposits/Checks, **Lena W.** ACH/Loans, **Al D.** systems
+- On call (1983, no DBA yet): **Walt H.** Deposits/Checks, **Lena W.** ACH/Loans, **Al D.** systems
   programmer.
 - Look: the truck blend for every board, desk, plan and report; **green screen** for the console
   and the console side of the abend; paper for the ticket, run book, turnover log, printouts.
@@ -27,7 +27,7 @@ All choices below are Claude's; Wayne can change any of them.
 - **Doris walks the player through it in 4 steps**, and the game waits for each:
   1. Read the console message (she points at it).
   2. Open the ticket and the run book page.
-  3. Decide: fix it yourself (the run book allows it) or page Gary F. Paging works too, but Gary
+  3. Decide: fix it yourself (the run book allows it) or page Walt H. Paging works too, but Walt
      answers in ~10 minutes, says "the run book covers that," and it costs a call-out.
   4. Restart PDDAD020 with BIG space, then watch it finish. She explains why a sort is safe to rerun
      and a posting job is not ("never PDDAD030 from the top without the restore").
@@ -47,7 +47,7 @@ All choices below are Claude's; Wayne can change any of them.
 | 04 | Job network | Blend | Planning | Sees who feeds whom and the critical path; taps a job for its card |
 | 05 | Planning: Doris's plan + your choices | Blend | Planning | Night 1's 3 light choices: print order, housekeeping tonight or later, tape staging. Then START BATCH |
 | 06 | Console | Green screen + paper | Run phase | Watches queues and the log, answers mounts, opens tickets; speed control |
-| 07 | Abend ticket + walkthrough | Paper ticket + run book, Doris steps | 10:24 PM | Follows Doris's 4 steps; restarts PDDAD020 or pages Gary |
+| 07 | Abend ticket + walkthrough | Paper ticket + run book, Doris steps | 10:24 PM | Follows Doris's 4 steps; restarts PDDAD020 or pages Walt |
 | 08 | Shift change | Paper turnover log | 11:00 PM | Reads Linda's handoff notes, meets Sal and Joyce |
 | 09 | Print room | Blend | When reports are ready (~midnight on) | Orders the print queue, schedules forms changes |
 | 10 | Morning report | Blend + green-bar | 7:00 AM | Grade, deadlines met, what cost you, good calls, Doris's comments, replay |

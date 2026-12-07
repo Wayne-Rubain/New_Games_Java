@@ -43,7 +43,7 @@ body{margin:0}
 
     <div style="display: flex; flex-direction: column; gap: 12px; min-height: 0">
       <div style="background: #3a3631; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 14px rgba(0,0,0,0.5)">
-        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #d4d9e1; letter-spacing: 1px">PAGE GARY F. &#183; WHAT DOES THE PAGER SAY?</div>
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #d4d9e1; letter-spacing: 1px">PAGE WALT H. &#183; WHAT DOES THE PAGER SAY?</div>
         <div style="background: #9fb08a; border-radius: 6px; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 22px; letter-spacing: 2px; color: #1f2a14; box-shadow: inset 0 2px 6px rgba(0,0,0,0.4)">555-0148 911</div>
         <div style="font-size: 13px; color: #d4d9e1; line-height: 1.4">1983 pagers show a number. The operators' code: the room's number, then 911 = urgent, 411 = call when you can.</div>
         <div style="display: flex; gap: 8px">
@@ -53,11 +53,11 @@ body{margin:0}
       </div>
       <div style="background: #fffdf7; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
         <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">WHILE YOU WAIT</div>
-        <span>Expected call back: <b>about 12:51 AM</b> (Gary: ~10 min)</span>
+        <span>Expected call back: <b>about 12:51 AM</b> (Walt: ~10 min)</span>
         <span>Still running: PACHD030 done, PLNSD020 done, GL waits on posting</span>
         <span style="color: #7a5a10">Branch reports slack left: <b>1:35</b>, dropping</span>
       </div>
-      <div style="background: #fff59d; padding: 10px 12px; transform: rotate(-1.5deg); box-shadow: 1px 3px 5px rgba(0,0,0,0.4); font-family: 'Kalam', cursive; font-size: 16px; line-height: 1.3; color: #1f1f1f">This one's not ours to fix, hon. Posting with bad data is Gary's call. Our job is to page the right person and not make it worse.<span style="display: block; text-align: right">Doris</span></div>
+      <div style="background: #fff59d; padding: 10px 12px; transform: rotate(-1.5deg); box-shadow: 1px 3px 5px rgba(0,0,0,0.4); font-family: 'Kalam', cursive; font-size: 16px; line-height: 1.3; color: #1f1f1f">This one's not ours to fix, hon. Posting with bad data is Walt's call. Our job is to page the right person and not make it worse.<span style="display: block; text-align: right">Doris</span></div>
     </div>
   </div>
 </div>
@@ -67,7 +67,7 @@ class Component extends DCLogic {
   renderVals() {
     const tag = (c, b) => `font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; color: ${c}; background: ${b}; border-radius: 4px; padding: 3px 8px; white-space: nowrap; align-self: center`;
     const P = [
-      ['GF', 'Gary F.', 'Deposits + Checks (DDA, CHK jobs)', 'Answers in ~10 min · good fixes · grumpy before midnight', 'RIGHT PERSON', '#ffffff', '#2e6b2f', 1],
+      ['WH', 'Walt H.', 'Deposits + Checks (DDA, CHK jobs)', 'Answers in ~10 min · good fixes · grumpy before midnight', 'RIGHT PERSON', '#ffffff', '#2e6b2f', 1],
       ['LW', 'Lena W.', 'ACH + Loans (ACH, LN jobs)', 'Answers in ~3 min · will tell you it isn’t hers (~15 min lost)', 'NOT HER JOBS', '#7a5a10', '#fdf3dc', 0],
       ['AD', 'Al D.', 'Systems programmer', 'Answers in ~20 min · system problems only, not bad data', 'NOT A SYSTEM PROBLEM', '#7a5a10', '#fdf3dc', 0]
     ];

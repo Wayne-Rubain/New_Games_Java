@@ -291,11 +291,11 @@ Same shape as the truck game's screen list; most are a reskin of a truck screen.
 |           restore (posts twice).                                         |
 | Feeds: ACH030 -> ACH to Fed 1:30A (slack now 0:21), ATM file, CICS up    |
 |--------------------------------------------------------------------------|
-| ON CALL  Deposits   Gary F.  until 2A  skill B  answers ~10 min  paged 2x |
+| ON CALL  Deposits   Walt H.  until 2A  skill B  answers ~10 min  paged 2x |
 |                     Lena W.  after 2A  skill A  answers ~3 min           |
 |          DB2        (you can call the DBA too, costs a call-out)         |
 |--------------------------------------------------------------------------|
-| [Page Gary]  [Wake Lena early]  [Hold successors]  [Bypass + notify]     |
+| [Page Walt]  [Wake Lena early]  [Hold successors]  [Bypass + notify]     |
 +--------------------------------------------------------------------------+
 ```
 
@@ -303,7 +303,7 @@ Same shape as the truck game's screen list; most are a reskin of a truck screen.
 
 ```
 WHAT COST YOU TONIGHT
- 12:14A DDA030 S0C7 -> Gary's first fix failed (bad restart point)
+ 12:14A DDA030 S0C7 -> Walt's first fix failed (bad restart point)
         -> second fix 1:02A -> ACH030 started 0:48 late
         -> ACH to Fed sent 1:44A, 14 min LATE (minor)          -6
  Par plan held CRD010 until the file landed; you released it at 9P:

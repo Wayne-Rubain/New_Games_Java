@@ -52,7 +52,7 @@ Night 2 teaches two new things:
   from Transit has letters in the amount field.
   - Run book: "S0C7 in PDDAD030: page Deposits on-call. Do NOT rerun from the top. After the fix,
     RESTART AT STEP POST2."
-  - Gary F. answers in ~10 minutes, fixes the bad record in ~25 minutes, says "restart at POST2."
+  - Walt H. answers in ~10 minutes, fixes the bad record in ~25 minutes, says "restart at POST2."
   - Restart at POST2: the rest of posting takes ~55 minutes. Posting ends about 2:10 AM.
   - **The trap:** the restart screen offers RERUN FROM TOP too. On Night 2 Doris stops the player
     once ("Hon. Stop. Read me the restart rule again."). From Night 3 on, nobody stops you: a
@@ -72,7 +72,7 @@ Night 2 teaches two new things:
 | 10:45-11:20 PM | Fed tape, PACHD010/020 |
 | 11:20 PM-12:00 AM | PDDAD020 sort |
 | 12:00-12:40 AM | PDDAD030 posting, then the S0C7 |
-| 12:40-1:15 AM | Page, Gary fixes it |
+| 12:40-1:15 AM | Page, Walt fixes it |
 | 1:15-2:10 AM | PDDAD030 restarted at POST2 |
 | 2:10-2:40 AM | PDDAD040 interest, PATMD010/020, PDDAD050 overdraft list |
 | 2:40-3:30 AM | PDDAD060 branch reports, PDDAD090 online file, PDDAD080 backup, GL |

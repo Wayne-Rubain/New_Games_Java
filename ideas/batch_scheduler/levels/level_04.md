@@ -16,7 +16,7 @@ them. Job list: data/night_04_jobs.csv. Mock-ups: canvas page "Night 4 screens".
 | Night | Wednesday, March 9, 1983 | Thursday, March 10, 1983 |
 | Hints | 3 free | 3, **1 point each** |
 | Tape drives | 4 | **Drive 3 fails at ~8:00 PM.** The IBM CE (customer engineer) comes ~2:00 AM, fixed ~3:00 AM |
-| Deposits on-call | Gary F. | **Phil R.** (Gary's on vacation Thu-Fri): new, answers in ~20 min, unsure |
+| Deposits on-call | Walt H. | **Phil R.** (Walt's on vacation Thu-Fri): new, answers in ~20 min, unsure |
 | Change log | empty | **PDDAD060 (branch reports) new layout**, installed 3:30 PM by Phil R. |
 | Abend | none | **PDDAD060 abends S0C4 ~1:10 AM** (the new version) |
 | Payroll | Ashford Mills | none |
@@ -90,13 +90,13 @@ trial balance ~+3:50, statements ~+2:30 (or the forms decision).
 Reused: everything from Nights 1-3.
 New (mock-ups on the canvas, page "Night 4 screens"):
 1. **Desk with the change log and equipment status**: the change log card, the vacation notice
-   for Gary, Phil on the roster.
+   for Walt, Phil on the roster.
 2. **Abend ticket, changed job**: the ticket flags "CHANGED TODAY", with three choices: back out and
    rerun, page Phil, rerun as is.
 3. **Supplies decision**: statement forms out, three choices with cost and timing.
 
 ## Claude decisions Wayne can change
-- Phil R. is the backup on-call while Gary's away (new, slow, means well).
+- Phil R. is the backup on-call while Walt's away (new, slow, means well).
 - The S0C4 is in the CHANGED job, always on Night 4. Later, changed-job abends are random (more
   likely on nights with several changes).
 - The tape drive failure is scripted for Night 4; random hardware failures start Night 6.
