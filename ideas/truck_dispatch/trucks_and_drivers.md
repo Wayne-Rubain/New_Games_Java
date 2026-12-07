@@ -139,8 +139,8 @@
   Pops would have picked, so Monday's choice visibly matters.
 - [decided] One replacement driver: when a driver calls in midweek, the replacement starts 2 hours
   after the missing driver's start, with a full clock (8 hours guaranteed, full driving hours).
-- [built 12/6, Claude's picks, to review] The relief driver is **Curtis J. (D19)**, on the roster
-  only on a call-in night. The missing driver's runs move to Curtis with their times taken off
+- [built 12/6, Claude's picks, to review] The relief driver is **Otis M. (D19)**, on the roster
+  only on a call-in night. The missing driver's runs move to Otis with their times taken off
   (he starts 2 hours later, so the old times rarely fit); the next night they go back. Lonnie's
   Monday call-in (Night 1) has no relief, as Night 1 was tuned that way, and Lonnie is back
   Tuesday with the start time from the sign-in sheet (8:10P). Call-in odds a night, Tuesday to
