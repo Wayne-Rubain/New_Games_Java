@@ -82,6 +82,12 @@
 - [built 12/6] A Normal / Expert switch on the Week schedule tab (Monday only): expert = orders
   swing up to 30% a night, one heavy night (+25%), about twice the call-ins. The roster and
   trainer stay the same for now (the expert trainer, Dale P., is not in the game yet).
+- [built 12/6, Wayne OK'd] On an expert week **Dale P.** replaces Pops on every sticky note (plan tips,
+  radio calls, after-shift, week review) and the button says "Ask Dale". Dale gives one short tip
+  that says what's wrong, not how to fix it; asked again he says "Figure it out. That's what they're
+  paying you for." He never reminds you about the C102 late order (the one thing that matters), and
+  on a road delay he won't recommend a swap ("Your call."). The house target keeps the name
+  "Pops' plan" on every level. Marge K. (normal) is not in the game yet: normal weeks still get Pops.
 
 ## The three trainers (Claude suggestion, Wayne approved 2026-12-03)
 
