@@ -1,0 +1,30 @@
+job,stream,what_it_does,init,tape_drives,avg_min,low_min,high_min,needs,hold_until,feeds_deadline,print_min,forms,restart_rule,deferrable
+PDDAD005,Deposits,Back up the DDA master before posting,T,1,50,40,65,ONLINES DOWN,,Restore point for PDDAD030,0,,Rerun from top OK,No
+PCHKD010,Checks,Read the day's check capture tapes from Transit,T,1,20,15,30,TRANSIT RELEASE,~11:30P out of balance (11:00P-12:30A) FRIDAY,,0,,Rerun from top OK,No
+PCHKD020,Checks,Merge keypunched reject cards and balance to Transit's totals,A,0,15,10,30,PCHKD010,,,5,plain,Rerun from top OK,No
+PDDAD010,Deposits,Pull the day's teller and online transactions,A,0,15,12,22,ONLINES DOWN,,,0,,Rerun from top OK,No
+PDDAD015,Deposits,Edit and balance transactions against branch totals,A,0,10,8,15,PDDAD010,,,5,plain,Rerun from top OK,No
+PDDAD020,Deposits,Sort checks + deposits + inbound ACH by account,A,0,40,30,55,PDDAD015 + PCHKD020 + PACHD020,,,0,,Rerun from top OK,No
+PDDAD030,Deposits,Post the day to the DDA master,A,0,90,75,135,PDDAD020 + PDDAD005,,ATM / branch reports / onlines up,0,,Restart at the failing step. NEVER rerun from top without restoring PDDAD005 (posts the day twice),No
+PDDAD040,Deposits,Accrue interest,A,0,30,25,40,PDDAD030,,,0,,Restart at the failing step. Rerun from top needs restore,No
+PDDAD050,Deposits,Overdraft list for officers' pay/return decisions + NSF notices,A,0,15,12,20,PDDAD030,,Officers (Saturday duty) 9:00A,20,notice forms,Rerun from top OK (report only),No
+PDDAD060,Deposits,Branch reports (balances and activity by branch),A,0,25,20,35,PDDAD040,,Branch courier 5:30A,60,plain,Rerun from top OK (report only),No
+PDDAD070,Deposits,Statement cycle (Friday group of accounts),A,0,55,45,70,PDDAD040,,Mail room MONDAY 8:00A,80,statement forms,Rerun from top OK (report only),No
+PDDAD090,Deposits,Rebuild the online (memo) balance file for tomorrow,A,0,25,20,35,PDDAD040 + PLNSD010,,Onlines up 7:00A (Saturday),0,,Rerun from top OK,No
+PDDAW100,Deposits,Weekly branch summary (Fridays),A,0,20,15,25,PDDAD040,,Branch Ops MONDAY 8:00A,30,plain,Rerun from top OK (report only),Yes (Saturday day shift)
+PDDAD080,Deposits,Back up the DDA master after posting,T,1,50,40,65,PDDAD040 + PLNSD010,,Onlines up 7:00A (Saturday),0,,Rerun from top OK,No
+PACHD010,ACH,Read the inbound ACH tape from the Fed,T,1,10,8,15,ACH TAPE ARRIVES,~9:00P (8:30P-10:00P),,0,,Rerun from top OK,No
+PACHD020,ACH,Edit and sort inbound ACH entries (Friday file),A,0,35,28,45,PACHD010,,,5,plain,Rerun from top OK,No
+PACHD030,ACH,Build outbound ACH from customer originations,A,0,15,12,20,PDDAD015,,,0,,Rerun from top OK,No
+PACHD040,ACH,Write the outbound ACH tape and control totals,T,1,15,12,20,PACHD030,,Fed courier 1:30A,5,plain,Rerun from top OK,No
+PATMD010,ATM,Build the ATM balance file,A,0,20,15,30,PDDAD030,,ATM network 5:30A,0,,Rerun from top OK,No
+PATMD020,ATM,Send the balance file to the ATM network,A,0,10,8,20,PATMD010,,ATM network 5:30A,0,,Rerun from top OK (resend),No
+PLNSD010,Loans,Post loan payments,A,0,20,15,30,PDDAD015,,,0,,Restart at the failing step. Call on-call before any rerun,No
+PLNSD020,Loans,Past-due notices,A,0,10,8,15,PLNSD010,,Mail room MONDAY 8:00A,15,notice forms,Rerun from top OK (report only),No
+PGLDD010,GL,Collect GL entries from deposits loans and ACH,A,0,10,8,15,PDDAD040 + PLNSD010 + PACHD020,,,0,,Rerun from top OK,No
+PGLDD020,GL,Post the general ledger,A,0,15,12,22,PGLDD010,,,0,,Restart at the failing step. Rerun from top needs restore,No
+PGLDD030,GL,Trial balance report,A,0,10,8,15,PGLDD020,,Accounting MONDAY 7:00A,15,plain,Rerun from top OK (report only),No
+PHKPW010,Housekeeping,Purge closed-account history,A,0,25,20,35,PDDAD080,,,0,,Rerun from top OK,MUST RUN TONIGHT if not run this week
+PHKPD020,Housekeeping,Reorganize the DDA master file,T,1,75,60,95,PDDAD080,,Must end before onlines up 7:00A (Saturday),0,,Restart from top after restoring PDDAD080 backup,Yes (skip 3+ nights and PDDAD030 runs slower)
+PHKPW030,Housekeeping,Weekly full-volume dump of disk pack PACK03,T,2,90,75,110,ONLINES DOWN,,,0,,Rerun from top OK,MUST RUN TONIGHT if not run this week
+CICSUP,Onlines,Bring the onlines back up (operator),-,0,10,5,15,PDDAD080 + PDDAD090 + PHKPD020 if run,,Onlines up 7:00A (Saturday),0,,-,No

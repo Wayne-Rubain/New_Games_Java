@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 1 report</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;family=Libre+Caslon+Text:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #f3efe4; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Week 1 report &#183; Level 1 complete</h1>
+    <div style="font-size: 14px; color: #d4d9e1">Saturday, March 12, 1983 &#183; 7:00 AM</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="flex: 1; display: grid; grid-template-columns: 300px minmax(0, 1fr) 360px; gap: 16px; padding: 16px 24px 18px 24px; min-height: 0">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">THE WEEK</div>
+        <sc-for list="{{ nights }}" as="n" hint-placeholder-count="5">
+          <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 40px; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid #eeebe4; font-size: 14px"><span style="font-family: 'Courier Prime', monospace; font-weight: 700">{{ n.d }}</span><span style="color: #3c4553">{{ n.t }}</span><span style="{{ n.gs }}">{{ n.g }}</span></div>
+        </sc-for>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid #1d2430; padding-top: 8px; margin-top: 4px"><span style="font-weight: 700">Week average</span><span style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #2e6b2f">B+</span></div>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #3c4553">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">PROMOTION RULE</div>
+        Week average B- or better, and never posted the day twice.
+      </div>
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+      <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">WHAT YOU LEARNED THIS WEEK</div>
+      <sc-for list="{{ skills }}" as="s" hint-placeholder-count="10">
+        <div style="{{ s.row }}"><span style="{{ s.box }}">{{ s.mark }}</span><span>{{ s.t }}</span><span style="font-family: 'Courier Prime', monospace; font-size: 12px; color: #5b6472">{{ s.n }}</span></div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px; position: relative">
+      <div style="background: #fffdf7; box-shadow: 0 4px 10px rgba(0,0,0,0.25); transform: rotate(0.6deg); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+        <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; letter-spacing: 1px; border-bottom: 1px solid #1d2430; padding-bottom: 4px">FOR THE PERSONNEL FILE &#183; D. M.</div>
+        <div style="font-family: 'Kalam', cursive; font-size: 17px; line-height: 1.4; color: #1f3a78">This one reads the run book before reaching for the phone, which is more than I can say for most. Restarted posting at the step on a bad night and didn't flinch. Still forgets to stage tapes. Ordered the statement forms Monday when nobody else did. I'd put them on the console by themselves.<br><span style="display: block; text-align: right">Doris M.</span></div>
+      </div>
+      <div style="align-self: center; font-family: 'Courier Prime', monospace; font-size: 32px; font-weight: 700; color: #2e6b2f; border: 4px solid #2e6b2f; border-radius: 6px; padding: 0 14px; transform: rotate(-6deg); letter-spacing: 2px">PROMOTED</div>
+      <div style="background: #1d2430; color: #ffffff; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 14px; color: #d4d9e1">You are now an</div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Operator</div>
+        <div style="font-size: 13px; color: #d4d9e1; line-height: 1.4">Level 2 starts Monday, March 14, 1983. Doris moves to days. You have the console.</div>
+      </div>
+      <button style="font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; background: #a8201a; color: #ffffff; border: none; border-radius: 8px; min-height: 48px">ON TO LEVEL 2 &#8594;</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const gc = (g) => `font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; text-align: right; color: ${g[0] === 'A' ? '#2e6b2f' : g[0] === 'B' ? '#1f6f78' : '#b07a12'}`;
+    const nights = [['MON', 'SB37 on the sort, first night', 'A-'], ['TUE', 'Fog, S0C7 in posting', 'B+'], ['WED', 'Payroll hold, printer jam', 'A'], ['THU', 'Changed job, dead drive', 'B'], ['FRI', 'Out of balance, solo', 'B+']].map((n) => ({ d: n[0], t: n[1], g: n[2], gs: gc(n[2]) }));
+    const S = [
+      ['Read the run book before paging', 'Mon', 1], ['Fixed a safe abend yourself', 'Mon', 1], ['Used the waiting time', 'Tue', 1], ['Paged the right person', 'Tue', 1],
+      ['Restarted at the step, not the top', 'Tue', 1], ['Set a hold with a cutoff', 'Wed', 1], ['Backed out a changed job', 'Thu', 0], ['Handled the supply shortage', 'Thu', 1],
+      ['Read the Friday deadline sheet', 'Fri', 1], ['Out of balance: got approval first', 'Fri', 1], ['Staged every tape before 11 PM', 'all week', 0]
+    ];
+    const skills = S.map((s) => ({ t: s[0], n: s[1], mark: s[2] ? '✓' : '', row: `display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid #eeebe4; font-size: 15px; color: ${s[2] ? '#1d2430' : '#8a8f98'}`,
+      box: `width: 22px; height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 700; ${s[2] ? 'background: #2e6b2f; color: #ffffff;' : 'border: 2px solid #cfc9bd; color: transparent;'}` }));
+    return { nights, skills };
+  }
+}
+</script>
+</body>
+</html>

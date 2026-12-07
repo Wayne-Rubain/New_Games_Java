@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Out of balance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Courier+Prime:wght@400;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #2a2622; font-family: 'Inter', sans-serif; color: #1d2430; display: flex; flex-direction: column">
+  <div style="background: #1d2430; color: #ffffff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Transit is out of balance</h1>
+      <span style="font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; color: #ff8f80; border: 2px solid #ff8f80; padding: 1px 8px; transform: rotate(-3deg)">$1,212.40 OUT</span>
+    </div>
+    <div style="font-size: 14px; color: #d4d9e1">Friday &#183; 11:30 PM &#183; Doris went home at 11</div>
+  </div>
+  <div style="display: flex; flex-direction: column"><div style="height: 5px; background: #e8a33d"></div><div style="height: 5px; background: #d9622b"></div><div style="height: 5px; background: #7a3416"></div></div>
+
+  <div style="flex: 1; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; padding: 18px 24px; min-height: 0">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="background: #fffdf7; box-shadow: 0 4px 10px rgba(0,0,0,0.45); transform: rotate(-0.5deg); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 14px; letter-spacing: 1px; border-bottom: 1px solid #1d2430; padding-bottom: 4px">PHONE &#183; WANDA J., TRANSIT</div>
+        <div style="font-family: 'Kalam', cursive; font-size: 18px; line-height: 1.35; color: #1f3a78">"We're out $1,212.40 and I can't find it. Could be another 45 minutes. You want it now, out of balance?"</div>
+      </div>
+      <div style="background: #fdfcf6; box-shadow: 0 4px 10px rgba(0,0,0,0.45); padding: 12px 16px; font-family: 'Courier Prime', monospace; font-size: 14px; line-height: 1.6">
+        <b>RUN BOOK &#183; TRANSIT PAGE</b><br>Posting may start out of balance <span style="background: #fff3a8">up to $5,000 with the night manager's approval.</span> Transit corrects the difference next business day.
+      </div>
+      <div style="background: #ffffff; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+        <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">NIGHT MANAGER</div>
+        <span><b>Hal M.</b> &#183; home 555-0177 &#183; answers in ~5 min</span>
+        <span style="color: #5b6472">Grumbles. Approves if it's under the limit and you can tell him why.</span>
+      </div>
+      <button style="margin-top: auto; font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; background: #ffffff; color: #1d2430; border: 2px solid #e8a33d; border-radius: 8px; min-height: 48px">CALL DORIS AT HOME (-2) &#183; 3 LEFT</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; min-width: 0">
+      <sc-for list="{{ choices }}" as="c" hint-placeholder-count="3">
+        <div style="{{ c.box }}">
+          <div style="{{ c.title }}">{{ c.t }}</div>
+          <div style="font-size: 14px; line-height: 1.5">{{ c.d }}</div>
+          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 5px; border-top: 1px solid #eeebe4; padding-top: 8px">
+            <sc-for list="{{ c.facts }}" as="f" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span>{{ f.k }}</span><b style="{{ f.s }}">{{ f.v }}</b></div></sc-for>
+          </div>
+          <button style="{{ c.btn }}">{{ c.b }}</button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const G = "font-family: 'JetBrains Mono', monospace; color: #2e6b2f; text-align: right", Y = "font-family: 'JetBrains Mono', monospace; color: #7a5a10; text-align: right", R = "font-family: 'JetBrains Mono', monospace; color: #a8201a; text-align: right";
+    const C = [
+      ['Call Hal, then release', 'Five minutes on the phone: "Branch reports courier, Hal." He approves. Wanda releases the tapes and posting starts about 12:10.', [['Posting starts', '~12:10 AM', G], ['Branch reports', '4:20 AM, +0:40', G], ['Procedures', 'by the book', G]], 'CALL HAL M.', 2],
+      ['Release without calling', 'Same timing. But the run book says the night manager approves, and Monday morning Hal finds out you didn’t ask.', [['Posting starts', '~12:05 AM', G], ['Branch reports', '4:15 AM, +0:45', G], ['Procedures', '-3, Monday memo', R]], 'TELL WANDA: SEND IT', 0],
+      ['Wait for Transit to balance', 'Wanda thinks 12:15. Posting starts about 12:55. With the usual print order the branch reports finish about 5:05 AM. Print them before the overdraft list (due 9:00 tonight) and they make it.', [['Posting starts', '~12:55 AM', Y], ['Branch reports', '5:05 AM, -0:05', R], ['If reordered', '4:35 AM, +0:25', Y]], 'WAIT FOR WANDA', 1]
+    ];
+    const choices = C.map((c) => ({ t: c[0], d: c[1], b: c[3], facts: c[2].map((f) => ({ k: f[0], v: f[1], s: f[2] })),
+      box: `background: #ffffff; border: 3px solid ${c[4] === 2 ? '#2e6b2f' : '#cfc9bd'}; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px`,
+      title: `font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: ${c[4] === 2 ? '#2e6b2f' : '#1d2430'}`,
+      btn: `font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 14px; border-radius: 8px; min-height: 48px; ${c[4] === 2 ? 'background: #2e6b2f; color: #ffffff; border: none;' : 'background: #ffffff; color: #1d2430; border: 2px solid #8a8f98;'}` }));
+    return { choices };
+  }
+}
+</script>
+</body>
+</html>
