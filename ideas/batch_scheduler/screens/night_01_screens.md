@@ -18,20 +18,20 @@ All choices below are Claude's; Wayne can change any of them.
 - Night 1 is turn-like before START BATCH and real-time (pause/1x/2x/4x) after, like the truck game.
 
 ## The scripted abend
-- **DDA020 (the sort) abends SB37 at about 10:24 PM**: out of space on the sorted output file.
+- **PDDAD020 (the sort) abends SB37 at about 10:24 PM**: out of space on the sorted output file.
   Transit sent a heavier Monday than usual, so the output outgrew its space.
 - It's on the critical path (posting waits on it), but it's safe: the sort only reads and writes
   work files, so a rerun from the top can't hurt anything.
-- The run book (page DDA020) says: operator may restart with the larger space allocation
+- The run book (page PDDAD020) says: operator may restart with the larger space allocation
   (the "BIG" option) without paging; page Deposits on-call only if it fails a second time.
 - **Doris walks the player through it in 4 steps**, and the game waits for each:
   1. Read the console message (she points at it).
   2. Open the ticket and the run book page.
   3. Decide: fix it yourself (the run book allows it) or page Gary F. Paging works too, but Gary
      answers in ~10 minutes, says "the run book covers that," and it costs a call-out.
-  4. Restart DDA020 with BIG space, then watch it finish. She explains why a sort is safe to rerun
-     and a posting job is not ("never DDA030 from the top without the restore").
-- Mock-up timeline: abend 10:24 PM, restarted 10:29 PM, DDA020 ends ~11:08 PM, so posting starts
+  4. Restart PDDAD020 with BIG space, then watch it finish. She explains why a sort is safe to rerun
+     and a posting job is not ("never PDDAD030 from the top without the restore").
+- Mock-up timeline: abend 10:24 PM, restarted 10:29 PM, PDDAD020 ends ~11:08 PM, so posting starts
   after the 11:00 PM shift change and Sal R. inherits it (Linda's turnover log warns him).
 - Scoring on Night 1: the abend can't cost more than a few points; the lesson is the point.
   Fixed per the run book in under 15 minutes = a GOOD CALL bonus on the morning report.
@@ -47,7 +47,7 @@ All choices below are Claude's; Wayne can change any of them.
 | 04 | Job network | Blend | Planning | Sees who feeds whom and the critical path; taps a job for its card |
 | 05 | Planning: Doris's plan + your choices | Blend | Planning | Night 1's 3 light choices: print order, housekeeping tonight or later, tape staging. Then START BATCH |
 | 06 | Console | Green screen + paper | Run phase | Watches queues and the log, answers mounts, opens tickets; speed control |
-| 07 | Abend ticket + walkthrough | Paper ticket + run book, Doris steps | 10:24 PM | Follows Doris's 4 steps; restarts DDA020 or pages Gary |
+| 07 | Abend ticket + walkthrough | Paper ticket + run book, Doris steps | 10:24 PM | Follows Doris's 4 steps; restarts PDDAD020 or pages Gary |
 | 08 | Shift change | Paper turnover log | 11:00 PM | Reads Linda's handoff notes, meets Sal and Joyce |
 | 09 | Print room | Blend | When reports are ready (~midnight on) | Orders the print queue, schedules forms changes |
 | 10 | Morning report | Blend + green-bar | 7:00 AM | Grade, deadlines met, what cost you, good calls, Doris's comments, replay |
@@ -91,7 +91,7 @@ on-call schedule, change control, budget, the In box as its own screen (on the d
 
 ### 07 Abend ticket + walkthrough
 - Left: the ticket (number, job, step, code in plain words, time, what it feeds, slack).
-- Middle: run book page DDA020 with the allowed fix highlighted.
+- Middle: run book page PDDAD020 with the allowed fix highlighted.
 - Right: Doris's 4 steps as a checklist, current step highlighted; actions at the bottom.
 
 ### 08 Shift change

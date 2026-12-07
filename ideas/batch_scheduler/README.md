@@ -28,6 +28,7 @@ Put one tag at the start of each idea:
 | screens/night_01_screens.md | Night 1 screen spec; mock-ups in screens/canvas/ and on the design canvas |
 | levels/level_03.md + data/night_03_jobs.csv | Night 3 (Wednesday): player sets holds; Ashford Mills payroll tape + cutoff; printer jam |
 | levels/level_04.md + data/night_04_jobs.csv | Night 4 (Thursday): change log + backout, tape drive down, backup on-call, forms run out |
+| job_names.md | 8-character job name pattern (PDDAD030) and the old-to-new table |
 | levels.md | Starting role, career ladder, what unlocks when |
 | research_2026-12-05_deep_dive.md | Claude's deep dive: similar games, structure, objective, what the player schedules, info needed, screens, UI/engine reuse from the truck game (suggestions, not approved) |
 

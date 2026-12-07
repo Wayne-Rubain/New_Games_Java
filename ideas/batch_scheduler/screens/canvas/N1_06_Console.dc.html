@@ -25,7 +25,7 @@ body{margin:0}
         <sc-for list="{{ waiting }}" as="r" hint-placeholder-count="5"><span>{{ r }}</span></sc-for>
       </div>
       <div style="display: flex; flex-direction: column"><span style="color: #9dffb4">DONE  (11 OF 27)</span>
-        <span>BKP010 DDA010 DDA015</span><span>ACH010 ACH020 ACH030</span><span>ACH040 LN010  LN020</span><span>CHK010 CHK020</span>
+        <span>PDDAD005 PDDAD010</span><span>PDDAD015 PCHKD010</span><span>PCHKD020 PACHD010</span><span>PACHD020 PACHD030</span><span>PACHD040 PLNSD010</span><span>PLNSD020</span>
       </div>
     </div>
     <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden">
@@ -38,7 +38,7 @@ body{margin:0}
   <div style="display: flex; flex-direction: column; gap: 12px; min-height: 0">
     <div style="background: #fffdf7; border-radius: 6px; padding: 10px 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 6px; border-top: 6px solid #a8201a">
       <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 14px; color: #a8201a; letter-spacing: 1px">ABEND &#183; NEW TICKET</div>
-      <div style="font-size: 15px"><b>DDA020</b> sort &#183; step SORT1 &#183; <b>SB37</b></div>
+      <div style="font-size: 15px"><b>PDDAD020</b> sort &#183; step SORT1 &#183; <b>SB37</b></div>
       <div style="font-size: 14px; color: #3c4553; line-height: 1.4">Ran out of room on the sorted output file. Posting can't start until it's fixed.</div>
       <button style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 14px; background: #a8201a; color: #ffffff; border: none; border-radius: 6px; min-height: 44px">OPEN TICKET (PF5)</button>
     </div>
@@ -48,7 +48,7 @@ body{margin:0}
     </div>
     <div style="background: #fffdf7; border-radius: 6px; padding: 10px 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 4px; font-size: 13px">
       <div style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; color: #5b6472; letter-spacing: 1px">TAPES &#183; PRINTER</div>
-      <span>Drive 1 BKP010 tape (keep for restore)</span><span>Drive 2 free &#183; Drive 3 free &#183; Drive 4 free</span><span>Printer: plain paper, idle</span>
+      <span>Drive 1 PDDAD005 tape (keep for restore)</span><span>Drive 2 free &#183; Drive 3 free &#183; Drive 4 free</span><span>Printer: plain paper, idle</span>
     </div>
     <div style="display: flex; gap: 6px; align-items: center; background: #3a3631; border-radius: 8px; padding: 6px">
       <sc-for list="{{ speeds }}" as="s" hint-placeholder-count="4"><button style="{{ s.s }}">{{ s.t }}</button></sc-for>
@@ -61,14 +61,14 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const G = 'color: #4dff7a', R = 'color: #ff5a4d; text-shadow: 0 0 5px rgba(255,90,77,0.6)', Y = 'color: #ffd84d', D = 'color: #2fbf57';
-    const running = [['A1  DDA020  ABENDED', R], ['A2  (idle)', D], ['A3  (idle)', D], ['T1  (idle)', D], ['T2  (idle)', D]].map((r) => ({ t: r[0], s: r[1] }));
-    const waiting = ['DDA030  ON DDA020', 'DDA040  ON DDA030', 'ATM010  ON DDA030', 'GL020   ON GL010', 'HK010-030  LATER'];
+    const running = [['A1  PDDAD020  ABENDED', R], ['A2  (idle)', D], ['A3  (idle)', D], ['T1  (idle)', D], ['T2  (idle)', D]].map((r) => ({ t: r[0], s: r[1] }));
+    const waiting = ['PDDAD030  ON PDDAD020', 'PDDAD040  ON PDDAD030', 'PATMD010  ON PDDAD030', 'PGLDD020   ON PGLDD010', 'PHKPW010-030  LATER'];
     const log = [
-      ['21:02 IEF403I ACH010   STARTED  T2', G], ['21:03 IEF233A M 482,ACH183,,ACH010', Y], ['21:05 ACH TAPE MOUNTED BY MARV K.', D], ['21:13 IEF404I ACH010   ENDED  CC 0000', G],
-      ['21:13 IEF403I ACH020   STARTED  A2', G], ['21:38 IEF404I ACH020   ENDED  CC 0000', G], ['21:44 TRANSIT RELEASE RECEIVED (WANDA J.)', Y],
-      ['21:45 IEF403I CHK010   STARTED  T1', G], ['22:03 IEF404I CHK010   ENDED  CC 0000', G], ['22:03 IEF403I CHK020   STARTED  A3', G],
-      ['22:14 IEF404I CHK020   ENDED  CC 0000  ITEMS 184,206', G], ['22:14 IEF403I DDA020   STARTED  A1', G],
-      ['22:24 IEC031I B37-04,IFG0554P,DDA020,SORT1,SORTOUT', R], ['22:24 IEF450I DDA020 SORT1 - ABEND=SB37 U0000', R], ['22:24 *** BATCH PAUSED BY TRAINER ***', Y]
+      ['21:02 IEF403I PACHD010   STARTED  T2', G], ['21:03 IEF233A M 482,ACH183,,PACHD010', Y], ['21:05 ACH TAPE MOUNTED BY MARV K.', D], ['21:13 IEF404I PACHD010   ENDED  CC 0000', G],
+      ['21:13 IEF403I PACHD020   STARTED  A2', G], ['21:38 IEF404I PACHD020   ENDED  CC 0000', G], ['21:44 TRANSIT RELEASE RECEIVED (WANDA J.)', Y],
+      ['21:45 IEF403I PCHKD010   STARTED  T1', G], ['22:03 IEF404I PCHKD010   ENDED  CC 0000', G], ['22:03 IEF403I PCHKD020   STARTED  A3', G],
+      ['22:14 IEF404I PCHKD020   ENDED  CC 0000  ITEMS 184,206', G], ['22:14 IEF403I PDDAD020   STARTED  A1', G],
+      ['22:24 IEC031I B37-04,IFG0554P,PDDAD020,SORT1,SORTOUT', R], ['22:24 IEF450I PDDAD020 SORT1 - ABEND=SB37 U0000', R], ['22:24 *** BATCH PAUSED BY TRAINER ***', Y]
     ].map((l) => ({ t: l[0], s: l[1] }));
     const dl = [['Fed courier 1:30A', 'SENT', 0], ['Courier 5:30A', '+2:55', 1], ['ATMs 5:30A', '+4:00', 0], ['Onlines 6:00A', '+2:10', 1], ['Officers 8:00A', '+6:30', 0]].map((d) => ({ t: d[0], v: d[1],
       s: `display: flex; justify-content: space-between; font-size: 13px; padding: 2px 6px; border-radius: 4px; background: ${d[2] ? '#fdf3dc' : '#eef3ee'}; color: ${d[2] ? '#7a5a10' : '#2e6b2f'}` }));

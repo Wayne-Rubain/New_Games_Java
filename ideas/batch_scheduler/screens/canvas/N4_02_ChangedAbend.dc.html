@@ -63,9 +63,9 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
 class Component extends DCLogic {
   renderVals() {
-    const fields = [['JOB','DDA060 branch rpts'], ['STEP','RPT1'], ['CODE','S0C4'], ['TIME','1:10 AM'], ['FEEDS','Branch courier 5:30A'], ['RERUN','Safe (report only)'], ['CHANGED','TODAY 3:30 PM']].map((f) => ({ k: f[0], v: f[1] }));
+    const fields = [['JOB','PDDAD060 branch rpts'], ['STEP','RPT1'], ['CODE','S0C4'], ['TIME','1:10 AM'], ['FEEDS','Branch courier 5:30A'], ['RERUN','Safe (report only)'], ['CHANGED','TODAY 3:30 PM']].map((f) => ({ k: f[0], v: f[1] }));
     const C = [
-      ['Back out and rerun', 'Rerun DDA060 with the prior version (STEPLIB=PROD.PRIOR.LOADLIB), as the run book says. Branch reports come out in the old layout tonight.', '2:45 AM', '+2:15', 'BACK OUT + RERUN', 2],
+      ['Back out and rerun', 'Rerun PDDAD060 with the prior version (STEPLIB=PROD.PRIOR.LOADLIB), as the run book says. Branch reports come out in the old layout tonight.', '2:45 AM', '+2:15', 'BACK OUT + RERUN', 2],
       ['Page Phil R.', 'Phil answers in about 20 minutes and takes another 25 to decide to back out his own change. Same fix, 45 minutes later.', '3:30 AM', '+1:30', 'PAGE PHIL', 1],
       ['Rerun as is', 'Same program, same data: it abends again at the same spot. Ten minutes gone, and you still have to choose.', 'Abends again', '-0:10 lost', 'RERUN AS IS', 0]
     ];

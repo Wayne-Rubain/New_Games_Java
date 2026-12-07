@@ -49,9 +49,9 @@ body{margin:0}
     <div style="display: flex; flex-direction: column; gap: 14px">
       <div style="background: #fffdf7; border: 1px solid #e2ded5; border-top: 5px solid #1f6f78; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
         <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">JOB CARD</div>
-        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">DDA030 &#183; Post the day</div>
-        <div style="font-size: 14px; line-height: 1.5">Runs <b>1:30</b> (1:15 to 2:15)<br>Needs DDA020 + BKP010<br>Feeds ATM, branch reports, onlines</div>
-        <div style="font-size: 13px; line-height: 1.4; background: #fbe9e4; color: #7a1d16; border-radius: 6px; padding: 6px 8px"><b>Restart rule:</b> restart at the failing step. NEVER rerun from the top without restoring BKP010. It would post the day twice.</div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">PDDAD030 &#183; Post the day</div>
+        <div style="font-size: 14px; line-height: 1.5">Runs <b>1:30</b> (1:15 to 2:15)<br>Needs PDDAD020 + PDDAD005<br>Feeds ATM, branch reports, onlines</div>
+        <div style="font-size: 13px; line-height: 1.4; background: #fbe9e4; color: #7a1d16; border-radius: 6px; padding: 6px 8px"><b>Restart rule:</b> restart at the failing step. NEVER rerun from the top without restoring PDDAD005. It would post the day twice.</div>
       </div>
       <div style="background: #fffdf7; border: 1px solid #e2ded5; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
         <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">LEGEND</div>
@@ -71,28 +71,28 @@ class Component extends DCLogic {
     const C = { CHK:'#5b6472', DDA:'#1f6f78', BKP:'#6b2d12', ACH:'#b5461a', ATM:'#b07a12', LN:'#6b2d12', GL:'#4a5260', HK:'#a8201a', CICS:'#2e6b2f' };
     // x,y = top-left; node 92x40
     const N = [
-      ['CHK010','check tapes',150,30,'CHK'], ['CHK020','balance',260,30,'CHK'],
-      ['ACH010','Fed tape',150,110,'ACH'], ['ACH020','edit, sort',260,110,'ACH'],
-      ['DDA010','pull work',40,190,'DDA'], ['DDA015','edit',150,190,'DDA'],
-      ['DDA020','sort',380,110,'DDA'], ['BKP010','backup',260,270,'BKP'],
-      ['DDA030','POST',500,110,'DDA'], ['DDA040','interest',620,110,'DDA'],
-      ['ATM010','ATM file',620,30,'ATM'], ['ATM020','send',740,30,'ATM'],
-      ['DDA050','overdrafts',500,30,'DDA'], ['DDA060','branch rpts',740,110,'DDA'],
-      ['DDA070','statements',740,190,'DDA'], ['DDA090','online file',620,270,'DDA'],
-      ['DDA080','backup',740,270,'BKP'], ['CICSUP','onlines up',740,360,'CICS'],
-      ['ACH030','build out',260,360,'ACH'], ['ACH040','out tape',380,360,'ACH'],
-      ['LN010','loan post',260,440,'LN'], ['LN020','past-due',380,440,'LN'],
-      ['GL010','collect',500,440,'GL'], ['GL020','post GL',620,440,'GL'], ['GL030','trial bal',740,440,'GL'],
-      ['HK010','purge',500,540,'HK'], ['HK020','reorg',620,540,'HK'], ['HK030','pack dump',740,540,'HK']
+      ['PCHKD010','check tapes',150,30,'CHK'], ['PCHKD020','balance',260,30,'CHK'],
+      ['PACHD010','Fed tape',150,110,'ACH'], ['PACHD020','edit, sort',260,110,'ACH'],
+      ['PDDAD010','pull work',40,190,'DDA'], ['PDDAD015','edit',150,190,'DDA'],
+      ['PDDAD020','sort',380,110,'DDA'], ['PDDAD005','backup',260,270,'BKP'],
+      ['PDDAD030','POST',500,110,'DDA'], ['PDDAD040','interest',620,110,'DDA'],
+      ['PATMD010','ATM file',620,30,'ATM'], ['PATMD020','send',740,30,'ATM'],
+      ['PDDAD050','overdrafts',500,30,'DDA'], ['PDDAD060','branch rpts',740,110,'DDA'],
+      ['PDDAD070','statements',740,190,'DDA'], ['PDDAD090','online file',620,270,'DDA'],
+      ['PDDAD080','backup',740,270,'BKP'], ['CICSUP','onlines up',740,360,'CICS'],
+      ['PACHD030','build out',260,360,'ACH'], ['PACHD040','out tape',380,360,'ACH'],
+      ['PLNSD010','loan post',260,440,'LN'], ['PLNSD020','past-due',380,440,'LN'],
+      ['PGLDD010','collect',500,440,'GL'], ['PGLDD020','post GL',620,440,'GL'], ['PGLDD030','trial bal',740,440,'GL'],
+      ['PHKPW010','purge',500,540,'HK'], ['PHKPD020','reorg',620,540,'HK'], ['PHKPW030','pack dump',740,540,'HK']
     ];
-    const crit = new Set(['CHK010','CHK020','DDA020','DDA030','DDA040','DDA060']);
+    const crit = new Set(['PCHKD010','PCHKD020','PDDAD020','PDDAD030','PDDAD040','PDDAD060']);
     const P = {}; N.forEach((n) => { P[n[0]] = n; });
     const nodes = N.map((n) => {
-      const hk = n[4] === 'HK', ext = n[0] === 'CHK010' || n[0] === 'ACH010';
+      const hk = n[4] === 'HK', ext = n[0] === 'PCHKD010' || n[0] === 'PACHD010';
       const border = ext ? 'border: 2px dashed #a8201a;' : hk ? 'border: 1px dashed #8a8f98;' : crit.has(n[0]) ? 'border: 2px solid #d9622b;' : 'border: 1px solid #cfc9bd;';
       return { id: n[0], d: n[1], style: `position: absolute; left: ${n[2]}px; top: ${n[3]}px; width: 92px; height: 40px; box-sizing: border-box; ${border} border-left: 5px solid ${C[n[4]]}; border-radius: 6px; background: ${hk ? '#f3efe4' : '#fffdf7'}; display: flex; flex-direction: column; justify-content: center; padding: 0 6px; line-height: 1.15` };
     });
-    const E = [['CHK010','CHK020'],['CHK020','DDA020'],['ACH010','ACH020'],['ACH020','DDA020'],['DDA010','DDA015'],['DDA015','DDA020'],['BKP010','DDA030'],['DDA020','DDA030'],['DDA030','DDA040'],['DDA030','ATM010'],['ATM010','ATM020'],['DDA030','DDA050'],['DDA040','DDA060'],['DDA040','DDA070'],['DDA040','DDA090'],['DDA040','DDA080'],['DDA080','CICSUP'],['DDA090','CICSUP'],['DDA015','ACH030'],['ACH030','ACH040'],['DDA015','LN010'],['LN010','LN020'],['LN010','GL010'],['GL010','GL020'],['GL020','GL030']];
+    const E = [['PCHKD010','PCHKD020'],['PCHKD020','PDDAD020'],['PACHD010','PACHD020'],['PACHD020','PDDAD020'],['PDDAD010','PDDAD015'],['PDDAD015','PDDAD020'],['PDDAD005','PDDAD030'],['PDDAD020','PDDAD030'],['PDDAD030','PDDAD040'],['PDDAD030','PATMD010'],['PATMD010','PATMD020'],['PDDAD030','PDDAD050'],['PDDAD040','PDDAD060'],['PDDAD040','PDDAD070'],['PDDAD040','PDDAD090'],['PDDAD040','PDDAD080'],['PDDAD080','CICSUP'],['PDDAD090','CICSUP'],['PDDAD015','PACHD030'],['PACHD030','PACHD040'],['PDDAD015','PLNSD010'],['PLNSD010','PLNSD020'],['PLNSD010','PGLDD010'],['PGLDD010','PGLDD020'],['PGLDD020','PGLDD030']];
     const edges = E.map((e) => {
       const a = P[e[0]], b = P[e[1]];
       let x1 = a[2] + 92, y1 = a[3] + 20, x2 = b[2], y2 = b[3] + 20;

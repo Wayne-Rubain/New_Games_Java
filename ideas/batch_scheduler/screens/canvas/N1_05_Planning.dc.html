@@ -59,20 +59,20 @@ body{margin:0}
       <div style="background: #fffdf7; border: 1px solid #e2ded5; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px">
         <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">CALL 1 &#183; PRINT ORDER (DRAG)</div>
         <sc-for list="{{ prints }}" as="p" hint-placeholder-count="5">
-          <div style="display: grid; grid-template-columns: 16px 64px minmax(0, 1fr) 40px; gap: 4px; align-items: center; font-size: 13px; background: #ffffff; border: 1px solid #cfc9bd; border-radius: 6px; padding: 4px 6px"><span style="color: #8a8f98">&#8942;&#8942;</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">{{ p.j }}</span><span>{{ p.d }}</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right; color: #5b6472">{{ p.m }}</span></div>
+          <div style="display: grid; grid-template-columns: 16px 74px minmax(0, 1fr) 40px; gap: 4px; align-items: center; font-size: 13px; background: #ffffff; border: 1px solid #cfc9bd; border-radius: 6px; padding: 4px 6px"><span style="color: #8a8f98">&#8942;&#8942;</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">{{ p.j }}</span><span>{{ p.d }}</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right; color: #5b6472">{{ p.m }}</span></div>
         </sc-for>
         <div style="font-size: 12px; color: #5b6472">2 forms changes, about 20 min</div>
       </div>
       <div style="background: #fffdf7; border: 1px solid #e2ded5; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
         <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">CALL 2 &#183; HOUSEKEEPING TONIGHT?</div>
-        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>HK020 reorg (1:15)</span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #2e6b2f; color: #ffffff; border-radius: 12px; padding: 2px 10px">TONIGHT</span></div>
-        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>HK030 pack dump (1:30)</span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #e2ded5; color: #3c4553; border-radius: 12px; padding: 2px 10px">LATER THIS WEEK</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>PHKPD020 reorg (1:15)</span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #2e6b2f; color: #ffffff; border-radius: 12px; padding: 2px 10px">TONIGHT</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>PHKPW030 pack dump (1:30)</span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #e2ded5; color: #3c4553; border-radius: 12px; padding: 2px 10px">LATER THIS WEEK</span></div>
       </div>
       <div style="background: #fffdf7; border: 1px solid #e2ded5; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
         <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">CALL 3 &#183; STAGE TAPES (MARV, BEFORE 11P)</div>
-        <div style="font-size: 14px">&#9745; BKP010 scratch tape</div>
-        <div style="font-size: 14px">&#9745; ACH040 outbound tape</div>
-        <div style="font-size: 14px">&#9744; DDA080 scratch tape</div>
+        <div style="font-size: 14px">&#9745; PDDAD005 scratch tape</div>
+        <div style="font-size: 14px">&#9745; PACHD040 outbound tape</div>
+        <div style="font-size: 14px">&#9744; PDDAD080 scratch tape</div>
       </div>
       <div style="background: #fff59d; padding: 8px 12px; transform: rotate(-1deg); box-shadow: 1px 3px 5px rgba(0,0,0,0.25); font-family: 'Kalam', cursive; font-size: 15px; line-height: 1.3; color: #1f1f1f">Overdrafts and branch reports first, hon. Statements can finish while the mail room drinks coffee.<span style="display: block; text-align: right">Doris</span></div>
       <button style="margin-top: auto; font-family: 'Courier Prime', monospace; font-size: 16px; font-weight: 700; letter-spacing: 1px; background: #a8201a; color: #ffffff; border: none; border-radius: 8px; padding: 10px 16px; min-height: 48px">START BATCH &#9654;</button>
@@ -88,17 +88,19 @@ class Component extends DCLogic {
     const W = 830;
     const bar = (s, e, label, c, dark) => {
       const left = (s - t0) / span * 100, width = (e - s) / span * 100, px = width / 100 * W;
-      const show = label.length * 8 + 12 <= px;
-      return { label: show ? label : '', style: `position: absolute; top: 0; left: ${left}%; width: calc(${width}% - 2px); height: 26px; background: ${c}; color: ${dark ? '#1d2430' : '#ffffff'}; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; display: flex; align-items: center; padding-left: 6px; box-sizing: border-box; border-radius: 4px; overflow: hidden; white-space: nowrap` };
+      const shortL = label.replace(/\bP([A-Z]{3})[DWMQY](\d{3})/g, '$1$2');
+      const fits = (x) => x.length * 8 + 12 <= px;
+      const shown = fits(label) ? label : fits(shortL) ? shortL : '';
+      return { label: shown, style: `position: absolute; top: 0; left: ${left}%; width: calc(${width}% - 2px); height: 26px; background: ${c}; color: ${dark ? '#1d2430' : '#ffffff'}; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; display: flex; align-items: center; padding-left: 6px; box-sizing: border-box; border-radius: 4px; overflow: hidden; white-space: nowrap` };
     };
     const hold = (s, e) => ({ label: '', style: `position: absolute; top: 0; left: ${(s - t0) / span * 100}%; width: ${(e - s) / span * 100}%; height: 26px; background: #e4ddcc; border-radius: 4px` });
     const pm = (h, m) => (h + 12) * 60 + m, am = (h, m) => 24 * 60 + h * 60 + m;
     const rows = [
-      { name: 'A1', bars: [bar(pm(7,0), pm(7,25), 'DDA010/015', C.dda), hold(pm(7,25), pm(10,0)), bar(pm(10,0), pm(10,40), 'DDA020', C.dda), bar(pm(10,40), am(0,10), 'DDA030 POST', C.dda), bar(am(0,10), am(0,40), 'DDA040', C.dda), bar(am(0,40), am(1,5), 'DDA060', C.dda), bar(am(1,5), am(2,5), 'DDA070', C.dda)] },
-      { name: 'A2', bars: [bar(pm(7,25), pm(7,40), 'ACH030', C.ach), bar(pm(9,10), pm(9,35), 'ACH020', C.ach), bar(am(0,10), am(0,30), 'ATM010', C.atm, true), bar(am(0,30), am(0,40), '', C.atm), bar(am(0,40), am(1,5), 'DDA090', C.dda), bar(am(1,5), am(1,40), 'GL', C.gl)] },
-      { name: 'A3', bars: [bar(pm(7,25), pm(7,45), 'LN010', C.bkp), bar(pm(7,45), pm(7,55), '', C.bkp), bar(pm(9,45), pm(10,0), 'CHK020', C.chk), bar(am(0,10), am(0,25), 'DDA050', C.dda), bar(am(1,40), am(2,5), 'HK010', C.hk)] },
-      { name: 'T1', bars: [bar(pm(7,0), pm(7,50), 'BKP010', C.bkp), bar(pm(9,45) - 20, pm(9,45), '', C.chk), bar(am(1,5), am(1,55), 'DDA080', C.bkp)] },
-      { name: 'T2', bars: [bar(pm(7,40), pm(7,55), 'ACH040', C.ach), bar(pm(9,0), pm(9,10), '', C.ach), bar(am(2,5), am(3,20), 'HK020 reorg', C.hk)] },
+      { name: 'A1', bars: [bar(pm(7,0), pm(7,25), 'PDDAD010/015', C.dda), hold(pm(7,25), pm(10,0)), bar(pm(10,0), pm(10,40), 'PDDAD020', C.dda), bar(pm(10,40), am(0,10), 'PDDAD030 POST', C.dda), bar(am(0,10), am(0,40), 'PDDAD040', C.dda), bar(am(0,40), am(1,5), 'PDDAD060', C.dda), bar(am(1,5), am(2,5), 'PDDAD070', C.dda)] },
+      { name: 'A2', bars: [bar(pm(7,25), pm(7,40), 'PACHD030', C.ach), bar(pm(9,10), pm(9,35), 'PACHD020', C.ach), bar(am(0,10), am(0,30), 'PATMD010', C.atm, true), bar(am(0,30), am(0,40), '', C.atm), bar(am(0,40), am(1,5), 'PDDAD090', C.dda), bar(am(1,5), am(1,40), 'GL', C.gl)] },
+      { name: 'A3', bars: [bar(pm(7,25), pm(7,45), 'PLNSD010', C.bkp), bar(pm(7,45), pm(7,55), '', C.bkp), bar(pm(9,45), pm(10,0), 'PCHKD020', C.chk), bar(am(0,10), am(0,25), 'PDDAD050', C.dda), bar(am(1,40), am(2,5), 'PHKPW010', C.hk)] },
+      { name: 'T1', bars: [bar(pm(7,0), pm(7,50), 'PDDAD005', C.bkp), bar(pm(9,45) - 20, pm(9,45), '', C.chk), bar(am(1,5), am(1,55), 'PDDAD080', C.bkp)] },
+      { name: 'T2', bars: [bar(pm(7,40), pm(7,55), 'PACHD040', C.ach), bar(pm(9,0), pm(9,10), '', C.ach), bar(am(2,5), am(3,20), 'PHKPD020 reorg', C.hk)] },
       { name: 'PRINT', bars: [bar(am(0,25), am(0,45), 'Overdrafts', C.prt), bar(am(0,45), am(0,55), '', '#cfc9bd'), bar(am(1,5), am(2,5), 'Branch reports', C.prt), bar(am(2,5), am(2,45), 'Plain', C.prt), bar(am(2,45), am(2,55), '', '#cfc9bd'), bar(am(2,55), am(4,25), 'Statements', C.prt)] },
       { name: 'ONLINE', bars: [bar(am(3,20), am(3,30), '', '#2e6b2f'), hold(am(3,30), am(6,0)), bar(am(6,0), am(6,40), 'UP 6A', '#2e6b2f')] }
     ];
@@ -106,7 +108,7 @@ class Component extends DCLogic {
     const legend = [['Deposits', C.dda], ['ACH', C.ach], ['ATM', C.atm], ['Checks', C.chk], ['Backups/Loans', C.bkp], ['GL', C.gl], ['Housekeeping', C.hk], ['Printing', C.prt], ['Forms change', '#cfc9bd'], ['Held (waiting)', '#e4ddcc']].map((l) => ({ t: l[0], sw: sw(l[1]) }));
     const sl = (t, v, ok) => ({ t, v, style: `display: flex; justify-content: space-between; font-size: 13px; padding: 5px 8px; border-radius: 6px; background: ${ok === 2 ? '#eef3ee' : ok === 1 ? '#fdf3dc' : '#fbe9e4'}; color: ${ok === 2 ? '#2e6b2f' : ok === 1 ? '#7a5a10' : '#7a1d16'}` });
     const slack = [sl('Fed courier 1:30A', '+5:35', 2), sl('Branch courier 5:30A', '+3:25', 2), sl('ATMs 5:30A', '+4:50', 2), sl('Onlines up 6:00A', '+2:40', 2), sl('Officers 8:00A', '+7:15', 2), sl('Statements 8:00A', '+3:35', 2)];
-    const prints = [['DDA050','Overdrafts','0:20'], ['DDA060','Branch reports','1:00'], ['GL030','Trial balance','0:15'], ['LN020','Past-due notices','0:15'], ['DDA070','Statements','1:30']].map((p) => ({ j: p[0], d: p[1], m: p[2] }));
+    const prints = [['PDDAD050','Overdrafts','0:20'], ['PDDAD060','Branch reports','1:00'], ['PGLDD030','Trial balance','0:15'], ['PLNSD020','Past-due notices','0:15'], ['PDDAD070','Statements','1:30']].map((p) => ({ j: p[0], d: p[1], m: p[2] }));
     return { rows, legend, slack, prints };
   }
 }

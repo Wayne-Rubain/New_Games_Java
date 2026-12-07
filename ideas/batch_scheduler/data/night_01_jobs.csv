@@ -1,29 +1,29 @@
 job,stream,what_it_does,init,tape_drives,avg_min,low_min,high_min,needs,hold_until,feeds_deadline,print_min,forms,restart_rule,deferrable
-BKP010,Deposits,Back up the DDA master before posting,T,1,50,40,65,ONLINES DOWN,,Restore point for DDA030,0,,Rerun from top OK,No
-CHK010,Checks,Read the day's check capture tapes from Transit,T,1,20,15,30,TRANSIT RELEASE,~9:30P (8:30P-11:00P),,0,,Rerun from top OK,No
-CHK020,Checks,Merge keypunched reject cards and balance to Transit's totals,A,0,15,10,30,CHK010,,,5,plain,Rerun from top OK,No
-DDA010,Deposits,Pull the day's teller and online transactions,A,0,15,12,22,ONLINES DOWN,,,0,,Rerun from top OK,No
-DDA015,Deposits,Edit and balance transactions against branch totals,A,0,10,8,15,DDA010,,,5,plain,Rerun from top OK,No
-DDA020,Deposits,Sort checks + deposits + inbound ACH by account,A,0,40,30,55,DDA015 + CHK020 + ACH020,,,0,,Rerun from top OK,No
-DDA030,Deposits,Post the day to the DDA master,A,0,90,75,135,DDA020 + BKP010,,ATM / branch reports / onlines up,0,,Restart at the failing step. NEVER rerun from top without restoring BKP010 (posts the day twice),No
-DDA040,Deposits,Accrue interest,A,0,30,25,40,DDA030,,,0,,Restart at the failing step. Rerun from top needs restore,No
-DDA050,Deposits,Overdraft list for officers' pay/return decisions + NSF notices,A,0,15,12,20,DDA030,,Officers 8:00A,20,notice forms,Rerun from top OK (report only),No
-DDA060,Deposits,Branch reports (balances and activity by branch),A,0,25,20,35,DDA040,,Branch courier 5:30A,60,plain,Rerun from top OK (report only),No
-DDA070,Deposits,Statement cycle (Monday group of accounts),A,0,60,50,80,DDA040,,Mail room 8:00A,90,statement forms,Rerun from top OK (report only),No
-DDA090,Deposits,Rebuild the online (memo) balance file for tomorrow,A,0,25,20,35,DDA040 + LN010,,Onlines up 6:00A,0,,Rerun from top OK,No
-DDA080,Deposits,Back up the DDA master after posting,T,1,50,40,65,DDA040 + LN010,,Onlines up 6:00A,0,,Rerun from top OK,No
-ACH010,ACH,Read the inbound ACH tape from the Fed,T,1,10,8,15,ACH TAPE ARRIVES,~9:00P (8:30P-10:00P),,0,,Rerun from top OK,No
-ACH020,ACH,Edit and sort inbound ACH entries,A,0,25,20,35,ACH010,,,5,plain,Rerun from top OK,No
-ACH030,ACH,Build outbound ACH from customer originations,A,0,15,12,20,DDA015,,,0,,Rerun from top OK,No
-ACH040,ACH,Write the outbound ACH tape and control totals,T,1,15,12,20,ACH030,,Fed courier 1:30A,5,plain,Rerun from top OK,No
-ATM010,ATM,Build the ATM balance file,A,0,20,15,30,DDA030,,ATM network 5:30A,0,,Rerun from top OK,No
-ATM020,ATM,Send the balance file to the ATM network,A,0,10,8,20,ATM010,,ATM network 5:30A,0,,Rerun from top OK (resend),No
-LN010,Loans,Post loan payments,A,0,20,15,30,DDA015,,,0,,Restart at the failing step. Call on-call before any rerun,No
-LN020,Loans,Past-due notices,A,0,10,8,15,LN010,,Mail room 8:00A,15,notice forms,Rerun from top OK (report only),No
-GL010,GL,Collect GL entries from deposits loans and ACH,A,0,10,8,15,DDA040 + LN010 + ACH020,,,0,,Rerun from top OK,No
-GL020,GL,Post the general ledger,A,0,15,12,22,GL010,,,0,,Restart at the failing step. Rerun from top needs restore,No
-GL030,GL,Trial balance report,A,0,10,8,15,GL020,,Accounting 7:00A,15,plain,Rerun from top OK (report only),No
-HK010,Housekeeping,Purge closed-account history,A,0,25,20,35,DDA080,,,0,,Rerun from top OK,Yes (any night this week)
-HK020,Housekeeping,Reorganize the DDA master file,T,1,75,60,95,DDA080,,Must end before onlines up 6:00A,0,,Restart from top after restoring DDA080 backup,Yes (skip 3+ nights and DDA030 runs slower)
-HK030,Housekeeping,Weekly full-volume dump of disk pack PACK03,T,2,90,75,110,ONLINES DOWN,,,0,,Rerun from top OK,Yes (must run one night Mon-Fri)
-CICSUP,Onlines,Bring the onlines back up (operator),-,0,10,5,15,DDA080 + DDA090 + HK020 if run,,Onlines up 6:00A,0,,-,No
+PDDAD005,Deposits,Back up the DDA master before posting,T,1,50,40,65,ONLINES DOWN,,Restore point for PDDAD030,0,,Rerun from top OK,No
+PCHKD010,Checks,Read the day's check capture tapes from Transit,T,1,20,15,30,TRANSIT RELEASE,~9:30P (8:30P-11:00P),,0,,Rerun from top OK,No
+PCHKD020,Checks,Merge keypunched reject cards and balance to Transit's totals,A,0,15,10,30,PCHKD010,,,5,plain,Rerun from top OK,No
+PDDAD010,Deposits,Pull the day's teller and online transactions,A,0,15,12,22,ONLINES DOWN,,,0,,Rerun from top OK,No
+PDDAD015,Deposits,Edit and balance transactions against branch totals,A,0,10,8,15,PDDAD010,,,5,plain,Rerun from top OK,No
+PDDAD020,Deposits,Sort checks + deposits + inbound ACH by account,A,0,40,30,55,PDDAD015 + PCHKD020 + PACHD020,,,0,,Rerun from top OK,No
+PDDAD030,Deposits,Post the day to the DDA master,A,0,90,75,135,PDDAD020 + PDDAD005,,ATM / branch reports / onlines up,0,,Restart at the failing step. NEVER rerun from top without restoring PDDAD005 (posts the day twice),No
+PDDAD040,Deposits,Accrue interest,A,0,30,25,40,PDDAD030,,,0,,Restart at the failing step. Rerun from top needs restore,No
+PDDAD050,Deposits,Overdraft list for officers' pay/return decisions + NSF notices,A,0,15,12,20,PDDAD030,,Officers 8:00A,20,notice forms,Rerun from top OK (report only),No
+PDDAD060,Deposits,Branch reports (balances and activity by branch),A,0,25,20,35,PDDAD040,,Branch courier 5:30A,60,plain,Rerun from top OK (report only),No
+PDDAD070,Deposits,Statement cycle (Monday group of accounts),A,0,60,50,80,PDDAD040,,Mail room 8:00A,90,statement forms,Rerun from top OK (report only),No
+PDDAD090,Deposits,Rebuild the online (memo) balance file for tomorrow,A,0,25,20,35,PDDAD040 + PLNSD010,,Onlines up 6:00A,0,,Rerun from top OK,No
+PDDAD080,Deposits,Back up the DDA master after posting,T,1,50,40,65,PDDAD040 + PLNSD010,,Onlines up 6:00A,0,,Rerun from top OK,No
+PACHD010,ACH,Read the inbound ACH tape from the Fed,T,1,10,8,15,ACH TAPE ARRIVES,~9:00P (8:30P-10:00P),,0,,Rerun from top OK,No
+PACHD020,ACH,Edit and sort inbound ACH entries,A,0,25,20,35,PACHD010,,,5,plain,Rerun from top OK,No
+PACHD030,ACH,Build outbound ACH from customer originations,A,0,15,12,20,PDDAD015,,,0,,Rerun from top OK,No
+PACHD040,ACH,Write the outbound ACH tape and control totals,T,1,15,12,20,PACHD030,,Fed courier 1:30A,5,plain,Rerun from top OK,No
+PATMD010,ATM,Build the ATM balance file,A,0,20,15,30,PDDAD030,,ATM network 5:30A,0,,Rerun from top OK,No
+PATMD020,ATM,Send the balance file to the ATM network,A,0,10,8,20,PATMD010,,ATM network 5:30A,0,,Rerun from top OK (resend),No
+PLNSD010,Loans,Post loan payments,A,0,20,15,30,PDDAD015,,,0,,Restart at the failing step. Call on-call before any rerun,No
+PLNSD020,Loans,Past-due notices,A,0,10,8,15,PLNSD010,,Mail room 8:00A,15,notice forms,Rerun from top OK (report only),No
+PGLDD010,GL,Collect GL entries from deposits loans and ACH,A,0,10,8,15,PDDAD040 + PLNSD010 + PACHD020,,,0,,Rerun from top OK,No
+PGLDD020,GL,Post the general ledger,A,0,15,12,22,PGLDD010,,,0,,Restart at the failing step. Rerun from top needs restore,No
+PGLDD030,GL,Trial balance report,A,0,10,8,15,PGLDD020,,Accounting 7:00A,15,plain,Rerun from top OK (report only),No
+PHKPW010,Housekeeping,Purge closed-account history,A,0,25,20,35,PDDAD080,,,0,,Rerun from top OK,Yes (any night this week)
+PHKPD020,Housekeeping,Reorganize the DDA master file,T,1,75,60,95,PDDAD080,,Must end before onlines up 6:00A,0,,Restart from top after restoring PDDAD080 backup,Yes (skip 3+ nights and PDDAD030 runs slower)
+PHKPW030,Housekeeping,Weekly full-volume dump of disk pack PACK03,T,2,90,75,110,ONLINES DOWN,,,0,,Rerun from top OK,Yes (must run one night Mon-Fri)
+CICSUP,Onlines,Bring the onlines back up (operator),-,0,10,5,15,PDDAD080 + PDDAD090 + PHKPD020 if run,,Onlines up 6:00A,0,,-,No

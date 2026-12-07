@@ -9,7 +9,7 @@ Night 1 taught: read the console, read the run book, fix what the run book lets 
 Night 2 teaches two new things:
 1. **Use the waiting time.** The Fed's ACH tape is late. Posting can't start without it, so the
    player decides what to run while they wait.
-2. **The dangerous abend.** Posting (DDA030) abends with an S0C7 (bad data). The run book says page
+2. **The dangerous abend.** Posting (PDDAD030) abends with an S0C7 (bad data). The run book says page
    Deposits on-call, then restart AT THE STEP. Rerunning from the top would post Tuesday twice.
 
 ## What changes from Night 1
@@ -26,9 +26,9 @@ Night 2 teaches two new things:
 | Abend | Scripted SB37 on the sort (safe) | Scripted S0C7 in posting (dangerous) |
 
 ## Carry-over from Night 1
-- **Weekly pack dump (HK030):** if the player skipped it Monday, it still has to run one night
+- **Weekly pack dump (PHKPW030):** if the player skipped it Monday, it still has to run one night
   this week. Tonight's ACH wait is the best spot of the week for it (see below).
-- **Reorg (HK020):** if skipped Monday, that's 1 night; 3+ nights skipped and DDA030 runs slower.
+- **Reorg (PHKPD020):** if skipped Monday, that's 1 night; 3+ nights skipped and PDDAD030 runs slower.
 - **Statement forms:** if the player read the day shift's turnover log on Night 1 (forms down to
   2 boxes), an order went in and a new box arrives Tuesday. If not: 1 box left, still enough
   tonight, and the In box has a sharp memo from the mail room supervisor.
@@ -40,23 +40,23 @@ Night 2 teaches two new things:
 - **7:00 PM planning.** The player sets priorities for the disk work (A1-A3). Doris's suggested plan
   is shown in light gray next to the player's.
 - **The wait (about 9:20 to 10:45 PM).** Checks are in and sorted, the ACH tape isn't. What runs:
-  - **Good use:** the weekly pack dump (HK030, 1:30, 2 drives) from about 9:00 PM. It ends ~10:30,
+  - **Good use:** the weekly pack dump (PHKPW030, 1:30, 2 drives) from about 9:00 PM. It ends ~10:30,
     before the tape lands. The tape drives are free and nothing else wants them.
-  - **Also fine:** loans, the outbound ACH tape, and the purge (HK010) if its backup is done
-    (it isn't tonight: HK010 needs DDA080, so it can't run early. Doris points this out if asked).
-  - **Bad use:** nothing. The dump then runs after posting, fights DDA080 and the reorg for the tape
+  - **Also fine:** loans, the outbound ACH tape, and the purge (PHKPW010) if its backup is done
+    (it isn't tonight: PHKPW010 needs PDDAD080, so it can't run early. Doris points this out if asked).
+  - **Bad use:** nothing. The dump then runs after posting, fights PDDAD080 and the reorg for the tape
     initiators, and the onlines come up late.
-- **10:45 PM** the Fed tape arrives. ACH010, ACH020, then DDA020 sort (about 11:20 PM to midnight).
+- **10:45 PM** the Fed tape arrives. PACHD010, PACHD020, then PDDAD020 sort (about 11:20 PM to midnight).
 - **11:00 PM** shift change: Linda S. and Marv K. hand off to Sal R. and Joyce W.
-- **About 12:40 AM: DDA030 abends S0C7** in step POST2, about 45% through. A keypunched reject card
+- **About 12:40 AM: PDDAD030 abends S0C7** in step POST2, about 45% through. A keypunched reject card
   from Transit has letters in the amount field.
-  - Run book: "S0C7 in DDA030: page Deposits on-call. Do NOT rerun from the top. After the fix,
+  - Run book: "S0C7 in PDDAD030: page Deposits on-call. Do NOT rerun from the top. After the fix,
     RESTART AT STEP POST2."
   - Gary F. answers in ~10 minutes, fixes the bad record in ~25 minutes, says "restart at POST2."
   - Restart at POST2: the rest of posting takes ~55 minutes. Posting ends about 2:10 AM.
   - **The trap:** the restart screen offers RERUN FROM TOP too. On Night 2 Doris stops the player
     once ("Hon. Stop. Read me the restart rule again."). From Night 3 on, nobody stops you: a
-    rerun without the BKP010 restore posts the day twice (the worst outcome in the game: Data bucket
+    rerun without the PDDAD005 restore posts the day twice (the worst outcome in the game: Data bucket
     zero, a call from the VP of Operations, a replay of what happened).
   - **Paging the wrong person** (Lena or Al) costs ~15 minutes and a grumpy call-back.
 - **After posting:** about 2:10 AM. Printing runs about 2:25 to 6:00 AM: overdrafts, a forms
@@ -66,17 +66,17 @@ Night 2 teaches two new things:
 ## Average Night 2 with good play (hand-checked)
 | Time | What |
 |---|---|
-| 7:00-7:55 PM | BKP010, DDA010/015, ACH030/040 outbound tape, LN010/020 |
-| 9:00-10:30 PM | HK030 weekly dump (if the player chose it) |
-| 9:20-9:45 PM | Transit releases, CHK010/020 |
-| 10:45-11:20 PM | Fed tape, ACH010/020 |
-| 11:20 PM-12:00 AM | DDA020 sort |
-| 12:00-12:40 AM | DDA030 posting, then the S0C7 |
+| 7:00-7:55 PM | PDDAD005, PDDAD010/015, PACHD030/040 outbound tape, PLNSD010/020 |
+| 9:00-10:30 PM | PHKPW030 weekly dump (if the player chose it) |
+| 9:20-9:45 PM | Transit releases, PCHKD010/020 |
+| 10:45-11:20 PM | Fed tape, PACHD010/020 |
+| 11:20 PM-12:00 AM | PDDAD020 sort |
+| 12:00-12:40 AM | PDDAD030 posting, then the S0C7 |
 | 12:40-1:15 AM | Page, Gary fixes it |
-| 1:15-2:10 AM | DDA030 restarted at POST2 |
-| 2:10-2:40 AM | DDA040 interest, ATM010/020, DDA050 overdraft list |
-| 2:40-3:30 AM | DDA060 branch reports, DDA090 online file, DDA080 backup, GL |
-| 3:30-4:45 AM | HK020 reorg (if run) |
+| 1:15-2:10 AM | PDDAD030 restarted at POST2 |
+| 2:10-2:40 AM | PDDAD040 interest, PATMD010/020, PDDAD050 overdraft list |
+| 2:40-3:30 AM | PDDAD060 branch reports, PDDAD090 online file, PDDAD080 backup, GL |
+| 3:30-4:45 AM | PHKPD020 reorg (if run) |
 | 6:00 AM | Onlines up |
 
 Deadline margins with good play: ACH courier +5:35 (sent at 7:55 PM, before the fog matters),

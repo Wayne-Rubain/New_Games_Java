@@ -27,9 +27,9 @@ body{margin:0}
   <div style="flex: 1; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; padding: 14px 24px 16px 24px; min-height: 0">
     <div style="display: flex; flex-direction: column; gap: 10px; min-height: 0">
       <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
-        <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr) 86px 60px; gap: 6px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; color: #5b6472; padding-bottom: 4px; border-bottom: 1px solid #e2ded5"><span>JOB</span><span>WHAT</span><span>YOUR PRI</span><span>DORIS</span></div>
+        <div style="display: grid; grid-template-columns: 84px minmax(0, 1fr) 86px 60px; gap: 6px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; color: #5b6472; padding-bottom: 4px; border-bottom: 1px solid #e2ded5"><span>JOB</span><span>WHAT</span><span>YOUR PRI</span><span>DORIS</span></div>
         <sc-for list="{{ pri }}" as="p" hint-placeholder-count="10">
-          <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr) 86px 60px; gap: 6px; align-items: center; font-size: 13px; padding: 3px 0; border-bottom: 1px solid #f1eee7">
+          <div style="display: grid; grid-template-columns: 84px minmax(0, 1fr) 86px 60px; gap: 6px; align-items: center; font-size: 13px; padding: 3px 0; border-bottom: 1px solid #f1eee7">
             <span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">{{ p.j }}</span><span style="color: #3c4553">{{ p.d }}</span>
             <span style="display: flex; gap: 2px"><sc-for list="{{ p.opts }}" as="o" hint-placeholder-count="3"><span style="{{ o.s }}">{{ o.t }}</span></sc-for></span>
             <span style="font-family: 'JetBrains Mono', monospace; color: #a39d92">{{ p.doris }}</span>
@@ -39,8 +39,8 @@ body{margin:0}
       </div>
       <div style="background: #ffffff; border: 1px solid #e2ded5; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
         <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">HOUSEKEEPING</div>
-        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>HK030 pack dump <span style="color: #a8201a; font-weight: 600">(skipped Mon)</span></span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #2e6b2f; color: #ffffff; border-radius: 12px; padding: 2px 10px">9:00 PM</span></div>
-        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>HK020 reorg</span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #2e6b2f; color: #ffffff; border-radius: 12px; padding: 2px 10px">TONIGHT</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>PHKPW030 pack dump <span style="color: #a8201a; font-weight: 600">(skipped Mon)</span></span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #2e6b2f; color: #ffffff; border-radius: 12px; padding: 2px 10px">9:00 PM</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>PHKPD020 reorg</span><span style="font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 13px; background: #2e6b2f; color: #ffffff; border-radius: 12px; padding: 2px 10px">TONIGHT</span></div>
       </div>
       <div style="display: flex; gap: 8px; margin-top: auto">
         <button style="flex: 1; font-family: 'Courier Prime', monospace; font-size: 14px; font-weight: 700; background: #ffffff; color: #1d2430; border: 2px solid #e8a33d; border-radius: 8px; min-height: 48px">ASK DORIS (3 LEFT)</button>
@@ -78,21 +78,22 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const chip = (t, on) => ({ t, s: `font-family: 'Courier Prime', monospace; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 1px 4px; ${on ? 'background: #1d2430; color: #ffffff;' : 'background: #eeebe4; color: #8a8f98;'}` });
-    const P = [['DDA020','sort','HI','HI'], ['DDA030','POST','HI','HI'], ['DDA040','interest','HI','HI'], ['DDA050','overdrafts','MED','MED'], ['DDA060','branch rpts','HI','HI'], ['ATM010','ATM file','MED','HI'], ['DDA090','online file','MED','MED'], ['GL010-030','ledger','LO','MED'], ['DDA070','statements','LO','LO'], ['LN010','loans','MED','MED']];
+    const P = [['PDDAD020','sort','HI','HI'], ['PDDAD030','POST','HI','HI'], ['PDDAD040','interest','HI','HI'], ['PDDAD050','overdrafts','MED','MED'], ['PDDAD060','branch rpts','HI','HI'], ['PATMD010','ATM file','MED','HI'], ['PDDAD090','online file','MED','MED'], ['PGLDD0xx','ledger (3)','LO','MED'], ['PDDAD070','statements','LO','LO'], ['PLNSD010','loans','MED','MED']];
     const pri = P.map((p) => ({ j: p[0], d: p[1], doris: p[3], opts: ['HI', 'MED', 'LO'].map((o) => chip(o, o === p[2])) }));
     const C = { dda:'#1f6f78', ach:'#b5461a', atm:'#f0b850', gl:'#4a5260', bkp:'#6b2d12', chk:'#5b6472', hk:'#a8201a', prt:'#2e6b2f' };
     const t0 = 19 * 60, span = 12 * 60, W = 780;
     const pm = (h, m) => (h + 12) * 60 + m, am = (h, m) => 24 * 60 + h * 60 + m;
     const bar = (s, e, label, c, dark) => {
       const w = (e - s) / span * 100, px = w / 100 * W;
-      return { label: label.length * 8 + 12 <= px ? label : '', style: `position: absolute; top: 0; left: ${(s - t0) / span * 100}%; width: calc(${w}% - 2px); height: 26px; background: ${c}; color: ${dark ? '#1d2430' : '#ffffff'}; font-size: 13px; font-weight: 700; display: flex; align-items: center; padding-left: 6px; box-sizing: border-box; border-radius: 4px; overflow: hidden; white-space: nowrap` };
+      const shortL = label.replace(/\bP([A-Z]{3})[DWMQY](\d{3})/g, '$1$2'), fits = (x) => x.length * 8 + 12 <= px;
+      return { label: fits(label) ? label : fits(shortL) ? shortL : '', style: `position: absolute; top: 0; left: ${(s - t0) / span * 100}%; width: calc(${w}% - 2px); height: 26px; background: ${c}; color: ${dark ? '#1d2430' : '#ffffff'}; font-size: 13px; font-weight: 700; display: flex; align-items: center; padding-left: 6px; box-sizing: border-box; border-radius: 4px; overflow: hidden; white-space: nowrap` };
     };
     const rows = [
-      { name: 'A1', bars: [bar(pm(7,0), pm(7,25), 'DDA010/015', C.dda), bar(pm(11,20), am(0,0), 'DDA020', C.dda), bar(am(0,0), am(1,30), 'DDA030 POST', C.dda), bar(am(1,30), am(2,0), 'DDA040', C.dda), bar(am(2,0), am(2,25), 'DDA060', C.dda), bar(am(2,25), am(3,15), 'DDA070', C.dda)] },
-      { name: 'A2', bars: [bar(pm(7,25), pm(7,40), 'ACH030', C.ach), bar(pm(10,55), pm(11,20), 'ACH020', C.ach), bar(am(1,30), am(2,0), 'ATM', C.atm, true), bar(am(2,0), am(2,25), 'DDA090', C.dda)] },
-      { name: 'A3', bars: [bar(pm(7,25), pm(7,55), 'LN010/020', C.bkp), bar(pm(9,35), pm(9,50), 'CHK020', C.chk), bar(am(1,30), am(1,45), 'DDA050', C.dda), bar(am(2,25), am(3,0), 'GL', C.gl)] },
-      { name: 'T1', bars: [bar(pm(7,0), pm(7,50), 'BKP010', C.bkp), bar(pm(9,20), pm(9,35), '', C.chk), bar(am(2,0), am(2,50), 'DDA080', C.bkp)] },
-      { name: 'T2', bars: [bar(pm(7,40), pm(7,55), 'ACH040', C.ach), bar(pm(9,0), pm(10,30), 'HK030 dump', C.hk), bar(pm(10,45), pm(10,55), '', C.ach), bar(am(2,50), am(4,5), 'HK020 reorg', C.hk)] },
+      { name: 'A1', bars: [bar(pm(7,0), pm(7,25), 'PDDAD010/015', C.dda), bar(pm(11,20), am(0,0), 'PDDAD020', C.dda), bar(am(0,0), am(1,30), 'PDDAD030 POST', C.dda), bar(am(1,30), am(2,0), 'PDDAD040', C.dda), bar(am(2,0), am(2,25), 'PDDAD060', C.dda), bar(am(2,25), am(3,15), 'PDDAD070', C.dda)] },
+      { name: 'A2', bars: [bar(pm(7,25), pm(7,40), 'PACHD030', C.ach), bar(pm(10,55), pm(11,20), 'PACHD020', C.ach), bar(am(1,30), am(2,0), 'ATM', C.atm, true), bar(am(2,0), am(2,25), 'PDDAD090', C.dda)] },
+      { name: 'A3', bars: [bar(pm(7,25), pm(7,55), 'PLNSD010/020', C.bkp), bar(pm(9,35), pm(9,50), 'PCHKD020', C.chk), bar(am(1,30), am(1,45), 'PDDAD050', C.dda), bar(am(2,25), am(3,0), 'GL', C.gl)] },
+      { name: 'T1', bars: [bar(pm(7,0), pm(7,50), 'PDDAD005', C.bkp), bar(pm(9,20), pm(9,35), '', C.chk), bar(am(2,0), am(2,50), 'PDDAD080', C.bkp)] },
+      { name: 'T2', bars: [bar(pm(7,40), pm(7,55), 'PACHD040', C.ach), bar(pm(9,0), pm(10,30), 'PHKPW030 dump', C.hk), bar(pm(10,45), pm(10,55), '', C.ach), bar(am(2,50), am(4,5), 'PHKPD020 reorg', C.hk)] },
       { name: 'PRINT', bars: [bar(am(1,45), am(2,5), 'Overdrafts', C.prt), bar(am(2,5), am(2,15), '', '#cfc9bd'), bar(am(2,25), am(3,25), 'Branch rpts', C.prt), bar(am(3,25), am(4,0), 'Plain', C.prt), bar(am(4,10), am(5,20), 'Statements', C.prt)] }
     ];
     const sw = (c) => `width: 14px; height: 14px; border-radius: 3px; background: ${c}`;

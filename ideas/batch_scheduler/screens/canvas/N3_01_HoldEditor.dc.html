@@ -39,19 +39,19 @@ body{margin:0}
     </div>
 
     <div style="background: #ffffff; border: 2px solid #1d2430; border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
-      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">New hold: ACH030</span><span style="font-size: 14px; color: #5b6472">Build outbound ACH &#183; normally runs ~7:25 PM</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">New hold: PACHD030</span><span style="font-size: 14px; color: #5b6472">Build outbound ACH &#183; normally runs ~7:25 PM</span></div>
       <div style="display: flex; flex-direction: column; gap: 6px">
         <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">1 &#183; HOLD UNTIL</div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap">
           <sc-for list="{{ untilOpts }}" as="o" hint-placeholder-count="3"><span style="{{ o.s }}">{{ o.t }}</span></sc-for>
         </div>
-        <div style="font-size: 14px; background: #f6f3ec; border-radius: 6px; padding: 8px 10px">Job <b style="font-family: 'JetBrains Mono', monospace">ACH025</b> ends OK &#183; it reads the Ashford Mills payroll tape, ETA ~11:30 PM</div>
+        <div style="font-size: 14px; background: #f6f3ec; border-radius: 6px; padding: 8px 10px">Job <b style="font-family: 'JetBrains Mono', monospace">PACHD025</b> ends OK &#183; it reads the Ashford Mills payroll tape, ETA ~11:30 PM</div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 6px">
         <div style="font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; color: #5b6472; letter-spacing: 1px">2 &#183; CUTOFF: STOP WAITING AT</div>
         <div style="display: flex; align-items: center; gap: 10px">
           <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600; border: 2px solid #1d2430; border-radius: 6px; padding: 4px 12px">12:45 AM</span>
-          <span style="font-size: 14px; color: #3c4553">Counted back from the Fed courier (1:30 AM): ACH025 0:10 + ACH030 0:15 + ACH040 0:15 + mounts ~0:05 = 0:45</span>
+          <span style="font-size: 14px; color: #3c4553">Counted back from the Fed courier (1:30 AM): PACHD025 0:10 + PACHD030 0:15 + PACHD040 0:15 + mounts ~0:05 = 0:45</span>
         </div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 6px">
@@ -82,14 +82,14 @@ class Component extends DCLogic {
   renderVals() {
     const tag = (c, b) => `font-family: 'Courier Prime', monospace; font-size: 11px; font-weight: 700; color: ${c}; background: ${b}; border-radius: 4px; padding: 2px 6px; white-space: nowrap`;
     const H = [
-      ['CHK010', 'Transit releases the check tapes', 'no cutoff (posting needs them)', 'DORIS', 0],
-      ['ACH010', 'The Fed ACH tape arrives', 'no cutoff', 'DORIS', 0],
-      ['DDA070', 'DDA060 ends (branch reports first)', 'no cutoff', 'DORIS', 0],
-      ['HK020', 'DDA080 backup ends', 'cutoff 4:30 AM: skip tonight', 'DORIS', 0],
-      ['ACH030', 'ACH025 ends (payroll tape)', 'cutoff 12:45 AM: ask me', 'YOURS', 1]
+      ['PCHKD010', 'Transit releases the check tapes', 'no cutoff (posting needs them)', 'DORIS', 0],
+      ['PACHD010', 'The Fed ACH tape arrives', 'no cutoff', 'DORIS', 0],
+      ['PDDAD070', 'PDDAD060 ends (branch reports first)', 'no cutoff', 'DORIS', 0],
+      ['PHKPD020', 'PDDAD080 backup ends', 'cutoff 4:30 AM: skip tonight', 'DORIS', 0],
+      ['PACHD030', 'PACHD025 ends (payroll tape)', 'cutoff 12:45 AM: ask me', 'YOURS', 1]
     ];
     const holds = H.map((h) => ({ job: h[0], until: h[1], cut: h[2], who: h[3], tag: h[4] ? tag('#ffffff', '#d9622b') : tag('#5b6472', '#eeebe4'),
-      box: `display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 9px; border-radius: 8px; ${h[4] ? 'background: #fdf3dc; border: 2px solid #e8a33d;' : 'background: #ffffff; border: 1px solid #e2ded5;'}` }));
+      box: `display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 9px; border-radius: 8px; ${h[4] ? 'background: #fdf3dc; border: 2px solid #e8a33d;' : 'background: #ffffff; border: 1px solid #e2ded5;'}` }));
     const opt = (t, on) => ({ t, s: `font-size: 14px; font-weight: 600; border-radius: 18px; padding: 6px 14px; ${on ? 'background: #1d2430; color: #ffffff;' : 'background: #eeebe4; color: #3c4553;'}` });
     const untilOpts = [opt('A job ends', 1), opt('A tape or file arrives', 0), opt('A clock time', 0)];
     const atOpts = [opt('Release it (run without)', 0), opt('Ask me (pause the night)', 1), opt('Keep holding', 0)];

@@ -74,11 +74,11 @@ class Component extends DCLogic {
     const tag = (c, b) => `font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; color: ${c}; background: ${b}; border-radius: 4px; padding: 2px 6px; white-space: nowrap`;
     const box = (k) => `display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; border: 1px solid ${k === 2 ? '#a8201a' : '#cfc9bd'}; background: ${k === 2 ? '#fbe9e4' : '#ffffff'}`;
     const q = [
-      ['DDA050 Overdraft list', 'notice forms · officers 8A', 'DONE', '#5b6472', '#eeebe4', 0],
-      ['DDA060 Branch reports', 'plain · courier 5:30A', 'JAMMED', '#ffffff', '#a8201a', 2],
-      ['GL030 Trial balance', 'plain · accounting 7A', 'WAITING', '#7a5a10', '#fdf3dc', 0],
-      ['LN020 Past-due notices', 'notice forms · mail 8A', 'WAITING', '#7a5a10', '#fdf3dc', 0],
-      ['DDA070 Statements', 'statement forms · mail 8A', 'WAITING', '#7a5a10', '#fdf3dc', 0]
+      ['PDDAD050 Overdraft list', 'notice forms · officers 8A', 'DONE', '#5b6472', '#eeebe4', 0],
+      ['PDDAD060 Branch reports', 'plain · courier 5:30A', 'JAMMED', '#ffffff', '#a8201a', 2],
+      ['PGLDD030 Trial balance', 'plain · accounting 7A', 'WAITING', '#7a5a10', '#fdf3dc', 0],
+      ['PLNSD020 Past-due notices', 'notice forms · mail 8A', 'WAITING', '#7a5a10', '#fdf3dc', 0],
+      ['PDDAD070 Statements', 'statement forms · mail 8A', 'WAITING', '#7a5a10', '#fdf3dc', 0]
     ];
     const queue = q.map((x) => ({ name: x[0], sub: x[1], state: x[2], tag: tag(x[3], x[4]), box: box(x[5]), grip: x[2] === 'DONE' ? '' : '⋮⋮' }));
     const span = 8 * 60, pct = (m) => m / span * 100;
