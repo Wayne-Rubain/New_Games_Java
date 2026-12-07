@@ -81,6 +81,12 @@
 - [decided] Load order matters: the rear zone comes off first, so the last stop's frozen sits in
   the nose.
 
+## Trainer nickname to replace "Pops" (Wayne, 2026-12-05; not picked yet)
+- [maybe] Wayne wants to rename Pops: "Pops" points at age (ageism). He wants a name showing
+  experience and trust. **Shortlist: Coach, Doc, Skip, Wheels** (Wayne liked) **+ Clutch,
+  Highball, Gears** (Claude's picks from the truck/transportation batch). Avoid: Chief, Sarge,
+  Radar, Boss. When he picks, rename everywhere (code, screens, reports, notes, "Pops' plan").
+
 ## Driver nicknames: list saved for later (Claude, 2026-12-03; Wayne will come back to it)
 - [maybe] For now no driver has a nickname (only the trainer Pops). Positive nicknames only.
 - Fast drivers: Hotshot, Lightning, Road Runner, Jet, Wheels
