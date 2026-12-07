@@ -54,3 +54,6 @@ the game's current model and a recommendation. Nothing here is decided yet.
 - https://www.mdpi.com/2076-3417/10/22/8050 (wave planning)
 - https://help.vtex.com/en/docs/tutorials/logistics-in-the-grocery-segment-supermarkets
 - https://ageconsearch.umn.edu/record/312121/files/mrr1113.pdf (USDA order assembly study)
+
+## Decision (Wayne, 2026-12-06)
+- [decided for now] Option 1: the warehouse stays as it is (loads always ready; the board shows doors and the yard). Revisit after more play. Claude's pick for later was option 2: behind-the-scenes surprises handled like road delays, manager names as flavor, no stop-order reminders. The full picking model is shelved: fun and ease of play over realism.
