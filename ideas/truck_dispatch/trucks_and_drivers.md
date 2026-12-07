@@ -139,9 +139,14 @@
   Pops would have picked, so Monday's choice visibly matters.
 - [decided] One replacement driver: when a driver calls in midweek, the replacement starts 2 hours
   after the missing driver's start, with a full clock (8 hours guaranteed, full driving hours).
-- [built 12/6, Claude's picks, to review] The relief driver is **Otis M. (D19)**, on the roster
-  only on a call-in night. The missing driver's runs move to Otis with their times taken off
-  (he starts 2 hours later, so the old times rarely fit); the next night they go back. Lonnie's
+- [Wayne 12/6] Calling the relief in is the **planner's choice**, not automatic. A call-in night opens
+  one short (the missing driver's runs go back on the pile); the CALL-IN banner offers "Call Otis in"
+  or "Run short". Pops' target is the cheaper of the two. Why: Pops' plan both ways for week 1
+  (CLI `relief`) found one short clean on every night, and Otis (8 hours paid at least, 2 hours late)
+  usually cost 4-8 more paid hours, so automatic relief took the decision away.
+- [built 12/6] The relief driver is **Otis M. (D19)**, on the roster only when called in. Runs the
+  missing driver had move to Otis with their times taken off (he starts 2 hours later, so the old
+  times rarely fit); the next night they go back. Lonnie's
   Monday call-in (Night 1) has no relief, as Night 1 was tuned that way, and Lonnie is back
   Tuesday with the start time from the sign-in sheet (8:10P). Call-in odds a night, Tuesday to
   Saturday: shaky driver 10%, average 4%, solid 1.5% (at most one a night); expert doubles them.
