@@ -62,6 +62,34 @@ Where these came from: David Ahl's *BASIC Computer Games* (Creative Computing), 
 
 ---
 
+## Part 2b: archive.org dig (12/9)
+
+Read in full from archive.org scans:
+- David Ahl, *BASIC Computer Games* (1978);
+- David Ahl, *More BASIC Computer Games* (1979);
+- *The A to Z Book of Computer Games* (1979);
+- *Big Computer Games* (1984).
+
+What they confirmed or added:
+
+| # | Old idea (book) | What it showed us / our twist | Fit | Effort |
+|---|---|---|---|---|
+| D1 | **Life For Two** (Ahl) | Two-player Life was already a classic in 1978, so **L2 Colony Wars** stands on a known, free variant. | Excellent | M |
+| D2 | **Even Wins** (Ahl): "the computer starts out only knowing the rules... gradually learns to play from its mistakes until it plays a very good game" after about 20 games | Proof the **C1 learning opponent** hook delighted players then. A modern version can show its "notebook" of what it has learned about you. | Excellent | S-M |
+| D3 | **Hotshot** (A to Z): you shoot at a hidden target on a grid, and "the computer tries to escape your shot pattern" | Hide-and-seek against an AI that studies your habits. A second small game for the same learning-AI engine. | Excellent | S |
+| D4 | **Not One** (More BASIC): a two-dice push-your-luck game (the "Pig" family) | **Push-your-luck dice with personality AIs**: each lunch-table character has a risk style (the cautious one, the gambler, the one who gets greedy when behind). Small, very phone-friendly, and reuses the Hearts personality idea. | Excellent | S |
+| D5 | **Reverse** (Ahl): sort a row of numbers by flipping the first N | A **diner pancake puzzle**: flip stacks with a spatula to sort orders before the rush. The math is "pancake sorting." Daily puzzle, tiny scope. | Excellent | S |
+| D6 | **Man-Eating Rabbit** and **Minotaur** (More BASIC): survive a multi-hop chaser; caves with traps that drop you down a level | Add to **C9 chase puzzles** and **C7 cave deduction**: a comic monster and a cave that goes down floor by floor. | Excellent | S |
+| D7 | **Doors** (More BASIC): 4 doors, 11 keys, 14 tries, some keys open more than one door; plus **Abstract**, **Bagels**, **Verboten** (number deduction) | Folds into **C8 code-breaking**: a "locksmith" week of key-and-door puzzles. | Excellent | S |
+| D8 | **Quantal** (A to Z): hidden on/off switches; get them all alike first | A two-player switch-flipping race, or a solo lights puzzle. A small mode, not a whole game. | Good | S |
+| D9 | **Condot** (dots and boxes), **Bridge-it**-style connection game, Nim (Ahl) | More pieces for **C10 thinking-games collection**. Use generic names: "Bridge-it" was a toy company product name. | Excellent | S |
+| D10 | **Elevate** (A to Z; the scan was too rough to read, but the title points to an elevator program) | **Our own idea: Elevator Dispatcher.** Run a building's elevators through the morning rush, lunch and a fire drill. It's your truck-dispatch skill in a phone-sized package: short shifts, clear scores. | Excellent | S-M |
+| D11 | **Fur Trader**, **Hammurabi**, **King** (Ahl) | Confirm **C6 kingdom manager** and **C11 trading routes**; nothing new. | n/a | n/a |
+
+Skipped as too thin or too crowded today: shooting and artillery games, sports simulations, casino games, quizzes.
+
+---
+
 ## Part 3: Ideas from your own life (strongest hooks)
 
 | # | Idea | Why it's ours |
@@ -93,3 +121,6 @@ Photograph the page and send it to me; I'll write up the idea underneath and how
 2. **C1 Learning-machine opponent**: a strong hook, reuses the Hearts AI thinking.
 3. **C7 Cave deduction / C9 Chase robots**: small daily-puzzle games for quick releases.
 4. **C3 Ecosystem**: bigger, cozy, sells well.
+5. **D4 Push-your-luck dice with personality AIs**: small, and reuses the Hearts characters.
+6. **D10 Elevator Dispatcher**: your dispatch strength, sized for a phone.
+7. **D5 Pancake puzzle**: tiny daily puzzle, good first release to learn the stores.
