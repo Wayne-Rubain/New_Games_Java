@@ -54,7 +54,7 @@ Risk levels:
 | C9 | Chase robots that collide | Low | Old public mechanic; own art and name. |
 | C10 | Thinking-games collection | Low-Medium | Rules free: Nim, Sprouts, dots and boxes, Hex-style connection, Alquerque. Names to avoid: **"Othello"** (trademark, Bandai Namco's MegaHouse; use "Reversi" or our own name), **"Bridg-It"** (a toy product name), **"Lights Out"** (Tiger Electronics filed a trademark in 1994). "Hex" was a Parker Brothers product name in 1952; safer to give ours our own name too. |
 | C11 | Trading routes | Low | Our own world. |
-| C12 | Laser/mirror puzzles | **Watch** | **Khet** (sold by ThinkFun as "Laser Chess") had a patent that won a $1.6M jury verdict in 2012. It was filed in 2005, so it should expire around 2025; the attorney confirms. Its claims cover a board game with lasers and pieces, not solo mirror puzzles. Stay puzzle-only, and never use "Laser Chess" or "Khet." |
+| C12 | Laser/mirror games (now the #1 TOP PICK) | Low | **Khet** patent US 7,264,242 (the $1.6M verdict in 2012) **expired Feb 13, 2026**: Google Patents shows "Expired - Lifetime." Its claims covered a physical board with laser emitters anyway. No other active laser-game patents found. Never use "Laser Chess" or "Khet," and avoid Khet's Egyptian look. See `laser_game_deep_dive_2026-12-09.md`. |
 
 ### archive.org dig (D1-D11)
 
@@ -93,7 +93,7 @@ Risk levels:
 3. **Our own names.** No existing game's name in a title, icon, store listing or ads. Run each final name through the **USPTO trademark search** (tmsearch.uspto.gov), plus App Store, Google Play and Steam searches.
 4. **Describe, don't borrow.** In store text, say what the game *is* ("a two-board strategy duel"), not "like [famous game]."
 5. **Patent glance for modern lookalikes.** If an idea resembles a product from the last 20 years, do a Google Patents check first.
-6. **Attorney before the first paid launch** to clear names and store pages, and to answer the C1 (Nemesis) and C12 (Khet) questions.
+6. **Attorney before the first paid launch** to clear names and store pages, and to answer the C1 (Nemesis) question and reconfirm the expired Khet patent.
 7. **Keep our records.** Our design notes and git history show we built each game ourselves, which helps if anyone ever claims we copied.
 
 ---
