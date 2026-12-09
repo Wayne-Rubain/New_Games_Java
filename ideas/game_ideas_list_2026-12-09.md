@@ -90,6 +90,36 @@ Skipped as too thin or too crowded today: shooting and artillery games, sports s
 
 ---
 
+## Part 2c: Compute! and Compute!'s Gazette dig (12/9)
+
+What I read:
+- **Compute!:** all 168 issues (1979-1994), using the Classic Computer Magazine Archive index (about 5,900 article titles). I read the openings of about 140 type-in games.
+- **Compute!'s Gazette:** 85 issues (1983-1990), full text from archive.org, searched for strategy and puzzle games. Its scans are rougher, so fewer clear finds.
+
+Most type-ins were arcade shooters and dodgers, which we skip. The thinking games are where the gold is:
+
+| # | Old game (where) | The idea underneath | Our twist | Fit | Effort |
+|---|---|---|---|---|---|
+| E1 | **Double Take** (Gazette, Oct 1988) | Two 5x5 boards with the numbers scrambled differently. A piece placed on square 13 of one board also lands on square 13 of the other. Five in a row on *either* board wins. | A two-board duel against personality AIs, plus a daily solo puzzle ("win on both boards in 6 moves"). Very simple to learn, very deep, and nothing like it on phones that I know of. | Excellent | S |
+| E2 | **Switchbox** (Compute!, Mar 1986) | Drop balls into a box of two-way switches. A ball that hits a trigger flips it and keeps falling, which can set off a cascade. | **Cascade**: a turn-based marble-drop duel; you score the marbles your drop sets free. Satisfying chain reactions on a phone screen. | Excellent | S-M |
+| E3 | **Give 'N' Take** (Gazette, Aug 1987) | Place a piece and every adjacent piece turns your color. "Take" mode: most pieces wins. "Give" mode: *fewest* wins. | The upside-down "Give" mode is the hook. A natural mode for **L2 Colony Wars** too ("infect the fewest"). | Excellent | S |
+| E4 | **Closeout!** (Compute!, Mar 1983): testers aged 5 to 55 said they liked it "even more than popular commercial games" | Grab bargains in a department store sale while rival shoppers chase you. | A comic **Black Friday** chase: a turn-based or light-action store sweep with a shopping list, carts and rival shoppers with personalities. A funny theme that fits **C9 chase puzzles**. | Good | S-M |
+| E5 | **Turnabout** (Gazette, Oct 1985) | Trap each enemy by closing doors on all four sides; trapping two together doesn't count. | A trap-the-runaway puzzle level pack (runaway pets, loose chickens). Joins **C9**. | Excellent | S |
+| E6 | **Mosaic** (Gazette, Feb 1988) | 64 numbered tiles, 10 dealt to each player, build number runs; 2 to 4 players with computer players. | A tile game for the card-table AIs: Hearts characters at a different table. | Excellent | S-M |
+| E7 | **Deflector** (Compute!, May 1983) | Drop slashes in a bouncing ball's path to steer it into targets, with the fewest slashes. | A calm, turn-based version for **C12 reflection puzzles**. | Excellent | S |
+| E8 | **Caves of Ice** (Compute!, Sep 1983; won a BYTE contest as "QuintiMaze") | A 5-floor ice building, 5x5 rooms per floor, doors in all six directions, one way out. | A floor-by-floor escape for **C7 cave deduction**. | Good | S |
+| E9 | **The Witching Hour** (Compute!, Oct 1985) | Alquerque, an ancient board game, dressed up as witches vs ghosts. | Old public-domain board games with fun themed skins, for **C10 thinking games**. | Excellent | S |
+| E10 | **Blueberries** (Compute!, Jul 1984) | Plant berries, then pick them before they turn red or rot. | Timing and farming; could become a mini-game inside **C3 ecosystem**. | Good | S |
+
+Also seen and already covered:
+- **Chain Reaction** (Compute!, Jan 1987, the "critical mass" game). It's already cloned widely on phones, so it's crowded.
+- **Beehive** and **Hex War** (Hex-style connection games): in C10.
+- **Nim** (Jim Butterfield): in C10.
+- **Circuits** (Gazette, Dec 1989, pulses flowing through a circuit board): in C4.
+- **Paratrooper** and **Webster Dines Out**: one-tap timing games, a crowded genre today.
+
+---
+
 ## Part 3: Ideas from your own life (strongest hooks)
 
 | # | Idea | Why it's ours |
@@ -124,3 +154,5 @@ Photograph the page and send it to me; I'll write up the idea underneath and how
 5. **D4 Push-your-luck dice with personality AIs**: small, and reuses the Hearts characters.
 6. **D10 Elevator Dispatcher**: your dispatch strength, sized for a phone.
 7. **D5 Pancake puzzle**: tiny daily puzzle, good first release to learn the stores.
+8. **E1 Double Take**: two linked boards; tiny to build, fresh, deep.
+9. **E2 Cascade**: marble-drop chain reactions, a strong phone feel.
