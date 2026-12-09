@@ -63,7 +63,10 @@ Bottom line: **we can make a laser-reflection strategy game.** The idea is free,
 - Nothing in the Khet or Duppong line plays on hexes. It makes our game clearly *ours*, visually and legally.
 - Fallback: an 8x10 square board with our own piece set, if hex play-testing shows it's too hard to read on a phone.
 
-### Theme (pick one later)
+### Theme: SCI-FI (Wayne, 12/9: "I'm into sci-fi, star wars, star trek, etc.")
+An original universe only: no Star Wars or Star Trek names, terms or ship looks. Setting still to pick.
+
+Earlier options, before Wayne chose sci-fi:
 - **Lighthouse keepers:** rival lighthouses on a rocky coast; mirrors and lenses; the "king" is each side's lamp.
 - **Solar farm rivals:** sunlight beams, collectors, mirrors; bright and friendly.
 - **Space salvage:** mining lasers, reflector drones, and a core to protect.
