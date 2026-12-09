@@ -1,5 +1,7 @@
 # Game Ideas List (started 12/9/2026)
 
+**Rights check:** see `rights_check_2026-12-09.md` (copyright, trademark, patent and store rules for every idea).
+
 Goal: a running list of game ideas we could make and sell on PC, phone and tablet. Every idea must be an original game: we can borrow a mechanic or a math idea, but never a specific game's name, characters, art, levels or look.
 
 Ratings:
