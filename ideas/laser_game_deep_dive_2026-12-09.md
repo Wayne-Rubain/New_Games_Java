@@ -64,7 +64,10 @@ Bottom line: **we can make a laser-reflection strategy game.** The idea is free,
 - Fallback: an 8x10 square board with our own piece set, if hex play-testing shows it's too hard to read on a phone.
 
 ### Theme: SCI-FI (Wayne, 12/9: "I'm into sci-fi, star wars, star trek, etc.")
-An original universe only: no Star Wars or Star Trek names, terms or ship looks. Setting still to pick.
+An original universe only: no Star Wars or Star Trek names, terms or ship looks. **DECIDED 12/9 (Wayne):**
+- Setting: **Fleet Command** (rival star fleets in a nebula; the flagship is the king; ships are the pieces) for the main game, with **Station Siege** (break into a space station, hit its reactor core) as the puzzle campaign.
+- Sides: **humans vs aliens.**
+- AI opponents: rival fleet admirals with personalities.
 
 Earlier options, before Wayne chose sci-fi:
 - **Lighthouse keepers:** rival lighthouses on a rocky coast; mirrors and lenses; the "king" is each side's lamp.

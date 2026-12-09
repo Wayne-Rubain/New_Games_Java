@@ -8,6 +8,7 @@ Inspired by **Laser Chess** (Mike Duppong, COMPUTE! 1987), the game Wayne has lo
 - Our version: an original theme and pieces (no Egyptian Khet look), possibly a **hex board** with 60-degree mirrors.
 - Modes: AI opponents with personalities, a puzzle campaign, a daily puzzle, pass-and-play.
 - Rights: the Khet patent **expired Feb 2026**; never use the names "Laser Chess" or "Khet."
+- **Decided 12/9:** sci-fi, Fleet Command (main game) + Station Siege (puzzle campaign), humans vs aliens.
 - Full deep dive: `laser_game_deep_dive_2026-12-09.md`.
 
 Goal: a running list of game ideas we could make and sell on PC, phone and tablet. Every idea must be an original game: we can borrow a mechanic or a math idea, but never a specific game's name, characters, art, levels or look.
