@@ -16,7 +16,7 @@ change, print order, printer jams.
 
 ## What the first run found (2026-12-12)
 
-The hand-made timelines mostly hold up: 34 of 44 checks are within 15 minutes. The differences:
+The hand-made timelines mostly hold up: 28 of 38 checks are within 15 minutes. The differences:
 
 | Night | Finding | Suggested fix (to decide together) |
 |---|---|---|
