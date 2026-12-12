@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night shift: the fog night</title>
+<meta name="claude:search" content="A playable prototype of a 1983 bank data center night shift game. You run the overnight batch: mount tapes on spinning drives, answer console messages and phone calls, handle an abend in the posting job, and get a morning report with stars. Looks like a retro machine room with a green-screen console and paper run book; a job-sim and time-management game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=VT323&family=Courier+Prime:wght@400;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--room:#20252c;--panel:#2b323b;--edge:#3d4651;--ink:#eef1f4;--dim:#aab3bf;--paper:#f6f1e3;--pink:#1d2430;--amber:#e8a33d;--orange:#d9622b;--rust:#7a3416;--green:#7dff9a;--crt:#06140b;--red:#ff7b6b;--ok:#79d98b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--room);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:8px;border:2px solid var(--edge);background:var(--panel);color:var(--ink);padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--amber)}button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button.go{background:var(--amber);color:#1d1407;border-color:var(--amber)}
+button.on{background:var(--amber);color:#1d1407;border-color:var(--amber)}
+button:disabled{opacity:.5;cursor:default}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 18px;background:#151a20;border-bottom:4px solid var(--amber);box-shadow:0 4px 0 var(--orange),0 8px 0 var(--rust);margin-bottom:8px}
+header h1{font:700 22px/1.1 'Space Grotesk',sans-serif;margin:0;margin-right:auto}
+#clock{font:40px/1 VT323,monospace;color:var(--green);background:var(--crt);padding:2px 12px;border-radius:6px;min-width:110px;text-align:center}
+.speeds{display:flex;gap:6px;flex-wrap:wrap}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;padding:14px 18px 24px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px 14px}
+.card h2{font:700 16px 'Space Grotesk',sans-serif;margin:0 0 8px;color:var(--dim)}
+#room svg{width:100%;height:auto;display:block}
+.reel{transform-box:fill-box;transform-origin:center}
+.spin .reel{animation:spin 1.1s linear infinite}.spin .reel.b{animation-duration:.8s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drive{cursor:default}.drive.req{cursor:pointer}
+.drive.req .frame{stroke:var(--amber);stroke-width:5;animation:blink .6s steps(2) infinite}
+@keyframes blink{50%{stroke:#5a3c10}}
+.paper{animation:feed .5s linear infinite}
+@keyframes feed{to{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.spin .reel,.paper,.drive.req .frame{animation:none}}
+#inits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.init{background:var(--crt);border-radius:6px;padding:4px 6px;font:20px/1.1 VT323,monospace;color:var(--green)}
+.init b{display:block;color:#3fa25a;font-weight:400}
+#console{background:var(--crt);color:var(--green);font:20px/1.2 VT323,monospace;height:250px;overflow-y:auto;border-radius:8px;padding:8px 10px;box-shadow:inset 0 0 30px #000}
+#console .hot{color:#fff36b}#console .bad{color:#ff8f80}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) 54px 96px;gap:6px;padding:6px 0;border-top:1px solid var(--edge);font-size:14px;align-items:center}
+.dl .st{font:600 13px Inter;text-align:right;white-space:nowrap}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.person{background:#232a32;border-radius:8px;padding:6px 8px;font-size:14px}
+.face{font:700 13px Inter;padding:1px 6px;border-radius:10px;display:inline-block;margin-top:2px}
+.sticky{background:#fff59d;color:#1f1f1f;font:17px/1.3 Kalam,cursive;padding:10px 12px;transform:rotate(-1deg);box-shadow:2px 4px 8px #0008;min-height:70px}
+#overlay{position:fixed;inset:0;background:#0b0e12cc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#overlay.show{display:flex}
+.modal{color-scheme:light;background:var(--paper);color:#1d2430;max-width:640px;width:100%;border-radius:10px;padding:18px 20px;box-shadow:0 10px 40px #000;max-height:92vh;overflow-y:auto}
+.modal h3{font:700 24px/1.1 'Space Grotesk',sans-serif;margin:0 0 6px}
+.modal .from{font:700 13px 'Courier Prime',monospace;color:#5b6472;margin-bottom:8px}
+.modal p{margin:6px 0}
+.modal .runbook{background:#fdfcf6;border:1px solid #d8d1bd;font:15px/1.5 'Courier Prime',monospace;padding:8px 10px;margin:8px 0}
+.modal .runbook mark{background:#fff3a8}
+.modal .choices{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.modal button{background:#fff;color:#1d2430;border-color:#8a8f98;text-align:left;padding:8px 12px}
+.modal button:hover{border-color:var(--orange)}
+.modal button.go{background:#1d2430;color:#fff;border-color:#1d2430}
+.modal .doris{background:#fff59d;font:17px/1.3 Kalam,cursive;padding:8px 10px;margin-top:10px;transform:rotate(-.6deg)}
+.stars{font-size:52px;letter-spacing:6px;color:var(--amber);text-align:center;line-height:1}
+.stamp{display:inline-block;font:700 26px 'Courier Prime',monospace;color:#2e6b2f;border:4px solid #2e6b2f;border-radius:6px;padding:0 12px;transform:rotate(-6deg)}
+.buckets div{display:grid;grid-template-columns:minmax(0,1fr) 70px;border-top:1px solid #e2ded5;padding:3px 0}
+.war{background:#1d2430;color:#f6f1e3;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px}
+.war b{font-family:'Space Grotesk';color:var(--amber)}
+small{color:var(--dim)}
+.plan label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:2px solid #d8d1bd;border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+.plan input{margin-top:5px;width:18px;height:18px}
+.plan label:has(input:checked){border-color:var(--orange)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ashford County Bank · Night 2: the fog night</h1>
+  <div id="clock">6:45P</div>
+  <div class="speeds" role="group" aria-label="Game speed">
+    <button id="sp0" data-s="0">Pause</button><button id="sp1" data-s="1">1x</button><button id="sp2" data-s="2">2x</button><button id="sp4" data-s="4">4x</button>
+    <button id="skip">Skip to the next thing</button>
+    <button id="mute" aria-pressed="false">Sound on</button>
+  </div>
+</header>
+<main>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <section class="card" id="room">
+      <h2>Machine room · tap a blinking drive to mount its tape</h2>
+      <svg id="floor" viewBox="0 0 660 270" role="img" aria-label="Four tape drives and the line printer"></svg>
+      <div id="inits"></div>
+    </section>
+    <section class="card">
+      <h2>Console</h2>
+      <div id="console" aria-live="polite"></div>
+    </section>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <section class="card"><h2>Doris says</h2><div class="sticky" id="doris">Fog at the airport, hon. The Fed tape's going to be late tonight.</div></section>
+    <section class="card"><h2>Tonight's deadlines</h2><div id="deadlines"></div></section>
+    <section class="card"><h2>On call and crew</h2><div class="people" id="people"></div></section>
+    <section class="card"><h2>How this prototype works</h2><small>A throwaway test of the fun ideas: the machine room, tap-to-mount, small calls from an event deck, sound, the S0C7, and stars. Every night draws different calls and run times. Sample game data, 1983, fictional bank.</small></section>
+  </div>
+</main>
+<div id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+
+<script src="./batchsim.js"></script>
+<script src="./nights.js"></script>
+<script>
+{
+const S = window.BatchSim, N = window.BatchNights;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let JOBS = null, G = null;
+
+// ---------------- sound (synthesized, no files) ----------------
+const snd = {
+  ctx: null, on: true, whir: null, whirGain: null, printTimer: null,
+  init() {
+    if (this.ctx) return;
+    try {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const len = this.ctx.sampleRate * 2, buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      this.noise = buf;
+      const src = this.ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = 1.4;
+      this.whirGain = this.ctx.createGain(); this.whirGain.gain.value = 0;
+      src.connect(bp).connect(this.whirGain).connect(this.ctx.destination); src.start();
+    } catch (e) { this.ctx = null; }
+  },
+  tone(f, dur, type, vol, when) {
+    if (!this.ctx || !this.on) return;
+    const t = this.ctx.currentTime + (when || 0), o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type || 'square'; o.frequency.value = f; g.gain.setValueAtTime(vol || 0.06, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(this.ctx.destination); o.start(t); o.stop(t + dur + 0.02);
+  },
+  click(vol, when) {
+    if (!this.ctx || !this.on) return;
+    const t = this.ctx.currentTime + (when || 0), s = this.ctx.createBufferSource(), hp = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
+    s.buffer = this.noise; hp.type = 'highpass'; hp.frequency.value = 2500; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    s.connect(hp).connect(g).connect(this.ctx.destination); s.start(t, Math.random()); s.stop(t + 0.04);
+  },
+  beep() { this.tone(880, 0.12, 'square', 0.05); this.tone(660, 0.12, 'square', 0.05, 0.14); },
+  alarm() { for (let i = 0; i < 3; i++) { this.tone(990, 0.15, 'square', 0.07, i * 0.3); this.tone(740, 0.15, 'square', 0.07, i * 0.3 + 0.15); } },
+  pager() { for (let i = 0; i < 3; i++) this.tone(2100, 0.09, 'sine', 0.06, i * 0.16); },
+  ring() {
+    if (!this.ctx || !this.on) return;
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 16; i++) { this.tone(440, 0.03, 'sine', 0.05, r * 1.4 + i * 0.05); this.tone(480, 0.03, 'sine', 0.05, r * 1.4 + i * 0.05); }
+  },
+  thump() { this.tone(110, 0.25, 'sine', 0.25); this.click(0.2); },
+  setWhir(n) { if (this.whirGain) this.whirGain.gain.setTargetAtTime(this.on ? Math.min(0.12, n * 0.035) : 0, this.ctx.currentTime, 0.2); },
+  setPrinting(on) {
+    if (on && !this.printTimer) this.printTimer = setInterval(() => { for (let i = 0; i < 7; i++) this.click(0.05 + Math.random() * 0.04, i * 0.035); }, 330);
+    if (!on && this.printTimer) { clearInterval(this.printTimer); this.printTimer = null; }
+  },
+};
+
+// ---------------- the floor (SVG) ----------------
+function drawFloor() {
+  const drives = [0, 1, 2, 3].map((i) => {
+    const x = 14 + i * 98;
+    return `<g class="drive" id="drv${i}" data-i="${i}" role="button" aria-label="Tape drive ${i + 1}">
+      <rect class="frame" x="${x}" y="10" width="86" height="238" rx="6" fill="#c9cfd6" stroke="#8b939c" stroke-width="2"/>
+      <rect x="${x + 6}" y="18" width="74" height="98" rx="4" fill="#1d2430"/>
+      <g class="reel"><circle cx="${x + 25}" cy="45" r="17" fill="#2e3742" stroke="#9aa5b1" stroke-width="3"/><circle cx="${x + 25}" cy="45" r="4" fill="#9aa5b1"/>
+        <path d="M${x + 25} 30v9M${x + 25} 51v9M${x + 10} 45h9M${x + 31} 45h9" stroke="#9aa5b1" stroke-width="3"/></g>
+      <g class="reel b"><circle cx="${x + 61}" cy="45" r="17" fill="#2e3742" stroke="#9aa5b1" stroke-width="3"/><circle cx="${x + 61}" cy="45" r="4" fill="#9aa5b1"/>
+        <path d="M${x + 61} 30v9M${x + 61} 51v9M${x + 46} 45h9M${x + 67} 45h9" stroke="#9aa5b1" stroke-width="3"/></g>
+      <rect x="${x + 14}" y="70" width="22" height="40" fill="#0d1116"/><rect x="${x + 50}" y="70" width="22" height="40" fill="#0d1116"/>
+      <circle id="lt${i}" cx="${x + 43}" cy="132" r="6" fill="#3a4049"/>
+      <text x="${x + 43}" y="160" text-anchor="middle" font-family="Inter" font-weight="700" font-size="13" fill="#1d2430">DRIVE ${i + 1}</text>
+      <text id="dj${i}" x="${x + 43}" y="186" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="13" fill="#1d2430"></text>
+      <text id="dm${i}" x="${x + 43}" y="210" text-anchor="middle" font-family="Inter" font-weight="700" font-size="13" fill="#a8201a"></text>
+    </g>`;
+  }).join('');
+  const printer = `<g id="printer">
+      <rect x="418" y="96" width="226" height="152" rx="8" fill="#c9cfd6" stroke="#8b939c" stroke-width="2"/>
+      <rect x="430" y="106" width="202" height="40" rx="4" fill="#1d2430"/>
+      <text x="442" y="131" font-family="Inter" font-weight="700" font-size="13" fill="#f6f1e3">LINE PRINTER</text>
+      <circle id="plt" cx="618" cy="126" r="6" fill="#3a4049"/>
+      <clipPath id="pc"><rect x="440" y="0" width="182" height="98"/></clipPath>
+      <g clip-path="url(#pc)"><g id="paperfeed"><rect x="470" y="0" width="122" height="120" fill="#f6f1e3"/>
+        ${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((k) => `<rect x="470" y="${k * 16}" width="122" height="8" fill="#d6ebd3"/>`).join('')}</g></g>
+      <rect id="pile" x="452" y="240" width="158" height="0" fill="#f6f1e3" stroke="#c9c2ad"/>
+      <text id="pjob" x="531" y="172" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="14" fill="#1d2430">idle</text>
+      <text id="pforms" x="531" y="192" text-anchor="middle" font-family="Inter" font-size="12" fill="#3c4553">forms: plain</text>
+    </g>`;
+  $('#floor').innerHTML = drives + printer;
+  for (let i = 0; i < 4; i++) {
+    const g = $('#drv' + i);
+    g.addEventListener('click', () => tapDrive(i));
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapDrive(i); } });
+  }
+}
+
+// ---------------- game state ----------------
+const DEADLINES = N.WEEKDAY;
+const WEIGHT = { PACHD040: 8, PATMD020: 6, PDDAD060: 8, CICSUP: 8, PGLDD030: 4, PDDAD050: 3, PDDAD070: 2, PLNSD020: 1 };
+const VOL = () => String(100000 + Math.floor(Math.random() * 899999)).slice(0, 6);
+
+const DECK = [
+  { id: 'wtor', from: 'CONSOLE', title: 'The console wants a reply', when: (g) => g.tapeRunning(),
+    text: (g, c) => `<p style="font-family:VT323,monospace;font-size:22px;background:#06140b;color:#7dff9a;padding:6px 10px">*07 IEC507D E 283,SCR${c.v},${c.job}<br>EXPIRATION DATE NOT REACHED, REPLY 'U' OR 'M'</p><p>Joyce, over her shoulder: "That's a scratch tape. The date on it's just old."</p>`,
+    choices: [{ label: "Reply U (use it)", good: true, fx: (g) => g.say('R 07,U', 'hot') },
+      { label: "Reply M (mount a different tape)", fx: (g, c) => { g.sim.stretch(c.job, 6); g.smooth -= 1; g.cost.push('Asked for a new tape the run didn\'t need (6 min)'); } }] },
+  { id: 'long', from: 'CONSOLE', title: 'A job is running long', when: (g) => g.longCandidate(),
+    text: (g, c) => `<p><b>${c.job}</b> has run ${c.ran} minutes. It usually takes ${c.avg}.</p><p>Its I/O count: <b>${c.loop ? 'stuck at 48,113 for ten minutes' : 'still climbing: 61,020 ... 64,887 ... 69,140'}</b>.</p>`,
+    choices: [{ label: 'Let it run', fx: (g, c) => { if (c.loop) { g.sim.stretch(c.job, 35); g.smooth -= 2; g.cost.push(`${c.job} was looping; you lost 35 min before cancelling it`); } else g.good.push(`Let ${c.job} finish (a big night, not a loop)`); } },
+      { label: 'Cancel it and rerun', fx: (g, c) => { if (c.loop) { g.sim.stretch(c.job, 5); g.good.push(`Cancelled looping ${c.job} early`); } else { g.sim.stretch(c.job, c.ran); g.smooth -= 2; g.cost.push(`Cancelled ${c.job} while it was still working: rerun cost ${c.ran} min`); } } }] },
+  { id: 'test', from: 'PHONE · LENA W., ACH/LOANS', title: 'Can you slip in a test job?', when: (g) => g.t > 60 && g.t < 300, ring: true,
+    text: () => `<p>"I've got a 20-minute test of next week's loan change. Any chance you can run it tonight? Low priority, whenever you've got a disk initiator."</p>`,
+    choices: [{ label: 'Sure, low priority', fx: (g) => { g.sim.addJob({ name: 'LWTEST01', init: 'A', avg: 20, low: 20, high: 20, what: "Lena's test job", stream: 'Test', pri: 300 }); g.mood.Lena += 1; g.good.push('Ran Lena\'s test job (she owes you)'); } },
+      { label: 'Not tonight, the fog has us tight', fx: (g) => { g.mood.Lena -= 1; } }] },
+  { id: 'courier', from: 'PHONE · SECURITY DESK', title: 'Someone at the loading dock', when: (g) => !g.sim.flags.ACHTAPE && g.t > 160, ring: true,
+    text: () => `<p>"Fella here from the Fed courier, says the plane got in early. Got a tape for you. He wants somebody to sign."</p>`,
+    choices: [{ label: 'Send Marv down right now', fx: (g) => { g.sim.arrive.ACHTAPE = g.sim.t; g.good.push('Got the Fed tape signed for the moment it arrived'); } },
+      { label: 'Ask him to wait until the shift change', fx: (g) => { g.sim.arrive.ACHTAPE = Math.max(g.sim.arrive.ACHTAPE, 245); g.cost.push('Fed tape sat at the dock until 11:05'); g.smooth -= 2; } }] },
+  { id: 'ribbon', from: 'PRINT ROOM · JOYCE W.', title: 'The ribbon is fading', when: (g) => !!g.sim.printer.cur,
+    text: (g) => `<p>"Printer ribbon's getting light on ${esc(g.sim.printer.cur.job)}. I can change it now, five minutes. Or I let it run and hope."</p>`,
+    choices: [{ label: 'Change it now (5 min)', good: true, fx: (g) => { if (g.sim.printer.cur) g.sim.printer.endAt += 5; } },
+      { label: 'Let it run', fx: (g) => { if (Math.random() < 0.4 && g.sim.printer.cur) { g.sim.printer.endAt += 14; g.smooth -= 2; g.cost.push('Faded pages had to be reprinted (14 min)'); g.say('PRINT ROOM: REPRINTING FADED PAGES', 'bad'); } } }] },
+  { id: 'al', from: 'PHONE · AL D., SYSTEMS', title: 'Al wants ten minutes of the system', when: (g) => g.t > 240 && g.t < 420, ring: true,
+    text: () => `<p>"The vendor sent a fix for the tape error we saw last week. I need to stop everything for ten minutes to put it on. Now's good for me."</p>`,
+    choices: [{ label: 'Go ahead, now', fx: (g) => { g.pauseAll(10); g.cost.push('Stopped the system 10 min for Al\'s fix'); } },
+      { label: 'After the onlines come up, please', good: true, fx: (g) => { g.good.push('Moved Al\'s fix to the morning'); } },
+      { label: 'Not tonight', fx: (g) => { g.mood.Al -= 1; } }] },
+  { id: 'marv', from: 'CONSOLE ROOM · MARV K.', title: 'Marv needs to go', when: (g) => g.t > 150 && g.t < 230,
+    text: () => `<p>"My boy's running a fever and my wife's car won't start. Can I take off now? It's only an hour till the shift change."</p>`,
+    choices: [{ label: 'Go, we\'ll manage', fx: (g) => { g.crewShort = true; g.mood.Crew += 1; g.say('MARV K. GONE: MOUNTS SLOWER UNTIL 11:00', 'hot'); } },
+      { label: 'I need you until eleven', fx: (g) => { g.mood.Crew -= 1; } }] },
+  { id: 'branch', from: 'PHONE · ELM STREET BRANCH', title: 'A branch manager can\'t sleep', when: (g) => g.t > 380 && g.t < 560, ring: true,
+    text: () => `<p>"This is Ruth at Elm Street. I'm doing my books at home and I can't sleep. Are my branch reports going to be on the courier? Last time they weren't."</p>`,
+    choices: [{ label: '"They\'re ahead of the statements in the print line"', fx: (g) => { g.mood.Branches += 1; } },
+      { label: '"Call the day shift in the morning"', fx: (g) => { g.mood.Branches -= 1; } }] },
+  { id: 'coffee', from: 'CONSOLE ROOM · SAL R.', title: 'Sal made coffee', when: (g) => g.t > 250,
+    text: () => `<p>Sal holds out a mug. It smells like a tire fire. "Fresh pot."</p>`,
+    choices: [{ label: 'Drink it like a professional', fx: (g) => { g.mood.Crew += 1; g.say('COFFEE: TERRIBLE', ''); } }, { label: '"I\'m good, thanks"', fx: () => {} }] },
+];
+
+function newGame(plan) {
+  const sc = { arrivals: { TRANSIT: '9:20P', ACHTAPE: '10:45P' }, skip: ['PHKPW010'], priority: N.PRI, printOrder: N.PRINT, deadlines: DEADLINES,
+    abends: [{ job: 'PDDAD030', atFrac: 0.3 + Math.random() * 0.3, code: 'S0C7', step: 'POST2' }] };
+  if (plan.dump === 'wait') sc.notBefore = { PHKPW030: '9:00P' }; else if (plan.dump === 'after') sc.notBefore = { PHKPW030: '2:00A' }; else sc.skip.push('PHKPW030');
+  if (plan.branchFirst) sc.printAfter = { PDDAD050: 'PDDAD060' };
+  const seed = Math.floor(Math.random() * 1e9);
+  const sim = new S.Sim(JOBS, sc, { random: true, seed, interactive: true, autoMountMin: 7 });
+  const g = {
+    sim, plan, t: -15, speed: 1, acc: 0, skipping: false, blocked: false, over: false,
+    slots: [null, null, null, null], mounts: { player: 0, crew: 0 }, crewShort: false,
+    smooth: 15, costPts: 15, proc: 10, good: [], cost: [], mood: { Walt: 2, Lena: 2, Al: 2, Crew: 0, Branches: 0 },
+    dorisStopped: false, wrongPage: false, restartedRight: false, doublePosted: false, printedMin: 0,
+    tapeRunning() { const j = Object.values(sim.jobs).find((x) => x.state === 'run' && x.drives > 0); return j ? { job: j.name } : null; },
+    longCandidate() { const j = Object.values(sim.jobs).find((x) => x.state === 'run' && x.init === 'A' && x.name !== 'PDDAD030' && x.avg >= 15 && sim.t - x.runStart > x.avg * 0.7); return j ? { job: j.name } : null; },
+    say, pauseAll(min) { for (const j of Object.values(sim.jobs)) if (j.state === 'run') j.endAt += min; if (sim.printer.cur) sim.printer.endAt += min; say(`SYSTEM STOPPED ${min} MIN FOR MAINTENANCE`, 'bad'); },
+  };
+  // deck: 6 cards, spread over the night
+  const pool = DECK.slice().sort(() => Math.random() - 0.5).slice(0, 6);
+  const times = []; let at = 40 + Math.floor(Math.random() * 30);
+  for (let i = 0; i < pool.length; i++) { times.push(at); at += 55 + Math.floor(Math.random() * 45); }
+  g.cards = pool.map((c, i) => ({ c, at: times[i], tries: 0, done: false }));
+  return g;
+}
+
+// ---------------- UI helpers ----------------
+function say(msg, cls) {
+  const el = $('#console'), line = document.createElement('div');
+  line.textContent = `${S.fmt(G ? G.sim.t : 0).padStart(6)} ${msg}`; if (cls) line.className = cls;
+  el.appendChild(line); while (el.children.length > 120) el.firstChild.remove(); el.scrollTop = el.scrollHeight;
+}
+const doris = (s) => { $('#doris').textContent = s; };
+function modal(html, onReady) { $('#modal').innerHTML = html; $('#overlay').classList.add('show'); if (onReady) onReady($('#modal')); const b = $('#modal button'); if (b) b.focus(); }
+function closeModal() { $('#overlay').classList.remove('show'); }
+function setSpeed(s) { if (!G) return; G.speed = s; G.skipping = false; for (const b of document.querySelectorAll('.speeds [data-s]')) b.classList.toggle('on', +b.dataset.s === s); }
+
+// ---------------- intro and plan ----------------
+function intro() {
+  modal(`<h3>Tuesday, March 8, 1983</h3><div class="from">ASHFORD COUNTY BANK · DATA CENTER · 6:45 PM</div>
+    <p>Your second night as an operator trainee. The bank's whole day has to be posted, printed and back online by morning.</p>
+    <p><b>Tonight:</b> fog at the airport. The Fed's ACH tape is stuck on a plane, ETA about 10:45 PM. Posting can't start without it.</p>
+    <p><b>What you do:</b> tap blinking tape drives to mount tapes fast (or the crew does it a few minutes later), answer the calls that come in, and handle whatever breaks.</p>
+    <div class="doris">Make two choices before we start, hon. Then just keep the tapes moving.</div>
+    <div class="choices"><button class="go" id="toPlan" ${JOBS ? '' : 'disabled'}>${JOBS ? 'Make my plan' : 'Loading the job list...'}</button></div>`);
+  const b = $('#toPlan'); if (b) b.onclick = () => { snd.init(); plan(); };
+}
+function plan() {
+  modal(`<h3>Your plan for tonight</h3><div class="from">TWO CHOICES · DORIS SET THE REST</div>
+    <form class="plan" id="pf"><b>1. The weekly pack dump (90 min, 2 tape drives, must run one night this week)</b>
+      <label><input type="radio" name="dump" value="wait" checked><span>Run it at 9:00, during the wait for the Fed tape<br><small style="color:#5b6472">Drives are free then.</small></span></label>
+      <label><input type="radio" name="dump" value="after"><span>Run it after posting, about 2:00 AM</span></label>
+      <label><input type="radio" name="dump" value="skip"><span>Not tonight; three nights left</span></label>
+      <b>2. The print line</b>
+      <label><input type="checkbox" name="bf"><span>Hold the overdraft list until the branch reports have printed<br><small style="color:#5b6472">Branch reports: courier at 5:00 AM. Overdraft list: officers at 8:00 AM.</small></span></label>
+      <div class="choices"><button class="go" type="submit">Start the batch</button></div></form>`);
+  $('#pf').onsubmit = (e) => { e.preventDefault(); const f = new FormData(e.target); start({ dump: f.get('dump'), branchFirst: !!f.get('bf') }); };
+}
+function start(p) {
+  closeModal(); $('#console').innerHTML = '';
+  G = newGame(p); setSpeed(1);
+  say('ASHFORD COUNTY BANK  NIGHT BATCH  TUESDAY 03/08/83'); say('ONLINES COMING DOWN AT 7:00P');
+  doris(p.dump === 'wait' ? 'Good thinking on the dump. Drives sit idle while we wait on that plane.' : 'Your call on the dump, hon. Watch those drives.');
+  render();
+}
+
+// ---------------- drive slots and taps ----------------
+function tapDrive(i) {
+  if (!G || G.blocked) return;
+  const s = G.slots[i]; if (!s || s.state !== 'req') return;
+  G.sim.resolveMount(s.req, 'player'); G.mounts.player++; s.state = 'loaded';
+  snd.click(0.25); snd.tone(180, 0.15, 'sine', 0.12, 0.03);
+  say(`IEF233A M ${283 + i},${s.vol},${s.job} MOUNTED`, '');
+  render();
+}
+function onEvent(e) {
+  const sim = G.sim;
+  switch (e.type) {
+    case 'arrive':
+      if (e.what === 'TRANSIT') { say('TRANSIT: CHECK CAPTURE TAPES RELEASED'); doris('Transit\'s tapes are in. Checks run now.'); }
+      if (e.what === 'ACHTAPE') { say('FED COURIER: INBOUND ACH TAPE RECEIVED', 'hot'); snd.beep(); doris('There\'s our Fed tape. Posting\'s next once it\'s read and sorted.'); G.stopSkip = true; }
+      break;
+    case 'mount': {
+      const i = G.slots.findIndex((x) => !x); const vol = VOL();
+      if (i >= 0) G.slots[i] = { job: e.job, req: e.id, state: 'req', vol };
+      if (G.crewShort && sim.t < 240) { const m = sim.mounts.find((x) => x.id === e.id); if (m) m.autoAt += 3; }
+      say(`IEF233A M ${283 + Math.max(0, i)},${vol},${e.job} MOUNT TAPE`, 'hot'); snd.beep(); G.stopSkip = true; break;
+    }
+    case 'mounted': if (e.by === 'operator') { G.mounts.crew++; const s = G.slots.find((x) => x && x.req === e.id); if (s) s.state = 'loaded'; say(`${e.job} TAPE MOUNTED BY ${sim.t < 240 ? 'MARV' : 'JOYCE'}`); } break;
+    case 'start': if (e.job === 'PHKPW030') doris(sim.t < 240 ? 'Dump\'s rolling. That\'s using the wait.' : 'Dump\'s running now. Hope nobody needs those drives.');
+      if (e.job === 'PDDAD030' && !G.postStarted) { G.postStarted = true; say('PDDAD030 POSTING STARTED', 'hot'); doris('Posting\'s running. Never, ever rerun this one from the top.'); } break;
+    case 'end': G.slots = G.slots.map((x) => (x && x.job === e.job ? null : x)); say(`${e.job} ENDED CC 0000`); break;
+    case 'abend': G.slots = G.slots.map((x) => (x && x.job === e.job ? null : x)); say(`${e.job} ABEND ${e.code} STEP ${e.step}`, 'bad'); snd.alarm(); G.pendingAbend = e.job; break;
+    case 'printStart': say(`PRINTING ${e.job}${e.change ? ' (FORMS CHANGE)' : ''}`); break;
+    case 'printEnd': G.printedMin += (sim.jobs[e.job] ? sim.jobs[e.job].printMin : 5); say(`${e.job} PRINTED`); break;
+    case 'double': say('PDDAD030 POSTED TUESDAY A SECOND TIME', 'bad'); break;
+  }
+}
+
+// ---------------- the S0C7 ----------------
+function abendTicket(name) {
+  G.blocked = true;
+  const runbook = `<div class="runbook"><b>RUN BOOK · PDDAD030</b><br>S0C7 (bad number in the data): <mark>page Deposits on-call.</mark> <mark>Do NOT rerun from the top</mark> (posts the day twice). After the fix, <mark>RESTART AT THE FAILING STEP.</mark></div>`;
+  const ask = (note) => modal(`<h3>PDDAD030 abended: S0C7 in step POST2</h3><div class="from">TICKET 0412 · POSTING · FEEDS THE ATM FILE, BRANCH REPORTS, ONLINES</div>
+    <p>A bad number in the data: some record has letters where the amount should be.</p>${runbook}${note || ''}
+    <div class="choices"><button id="pw">Page Walt H. (Deposits / Checks)</button><button id="pl">Page Lena W. (ACH / Loans)</button><button id="pa">Page Al D. (Systems)</button><button id="rt">Rerun PDDAD030 from the top now</button></div>`, () => {
+    $('#pw').onclick = () => paged(0); $('#pl').onclick = () => paged(15, 'Lena'); $('#pa').onclick = () => paged(15, 'Al');
+    $('#rt').onclick = () => { if (!G.dorisStopped) { G.dorisStopped = true; G.proc -= 3; snd.thump(); ask('<div class="doris">Hon. Stop. Read me that run book again. Out loud.</div>'); } else restart('top', 0); };
+  });
+  const paged = (extra, wrong) => {
+    snd.pager();
+    if (wrong) { G.wrongPage = true; G.mood[wrong] -= 1; G.proc -= 2; G.costPts -= 3; G.cost.push(`Paged ${wrong} for a Deposits abend (15 min)`); }
+    else G.good.push('Paged the right person for the S0C7');
+    modal(`<h3>${wrong ? `${wrong} calls back` : 'Walt calls back'}</h3><div class="from">${S.fmt(G.sim.t + 10 + extra)} · PHONE</div>
+      ${wrong ? `<p>"This is a Deposits job. You want Walt." Click. You page Walt.</p>` : ''}
+      <p>Walt, sleepy: "Got it. Bad reject card from Transit, letters in the amount. Give me twenty-five minutes." ... "Fixed. Restart it at POST2. Not from the top."</p>
+      <div class="choices"><button id="rs">Restart at step POST2</button><button id="rt2">Rerun from the top</button></div>`, () => {
+      $('#rs').onclick = () => restart('step', 35 + extra); $('#rt2').onclick = () => { if (!G.dorisStopped) { G.dorisStopped = true; G.proc -= 3; snd.thump(); doris('Hon. He said POST2. Restart at the step.'); restart('step', 35 + extra); } else restart('top', 35 + extra); };
+    });
+    snd.ring();
+  };
+  const restart = (mode, fix) => {
+    G.sim.resolveAbend(name, mode === 'step' ? { mode: 'step', fixMin: fix } : { mode: 'top', fixMin: fix });
+    if (mode === 'step') { G.restartedRight = true; G.good.push('Restarted posting at the step'); doris('That\'s it. Restart at the step. You just saved the bank a very bad morning.'); }
+    else { G.doublePosted = true; doris('Oh, hon. Tuesday just posted twice. The VP is going to call.'); }
+    G.blocked = false; closeModal(); render();
+  };
+  ask();
+}
+
+// ---------------- event deck ----------------
+function checkCards() {
+  for (const k of G.cards) {
+    if (k.done || G.sim.t < k.at) continue;
+    const ctx = k.c.when(G);
+    if (!ctx) { k.at += 10; if (++k.tries > 30) k.done = true; continue; }
+    k.done = true; showCard(k.c, typeof ctx === 'object' ? ctx : {}); return true;
+  }
+  return false;
+}
+function showCard(c, ctx) {
+  G.blocked = true;
+  if (c.id === 'long') { const j = G.sim.jobs[ctx.job]; ctx.ran = G.sim.t - j.runStart; ctx.avg = j.avg; ctx.loop = Math.random() < 0.35; }
+  if (c.id === 'wtor') ctx.v = String(Math.floor(Math.random() * 900 + 100));
+  if (c.ring) snd.ring(); else snd.beep();
+  modal(`<h3>${esc(c.title)}</h3><div class="from">${esc(c.from)} · ${S.fmt(G.sim.t)}</div>${c.text(G, ctx)}
+    <div class="choices">${c.choices.map((ch, i) => `<button data-i="${i}">${esc(ch.label)}</button>`).join('')}</div>`, (m) => {
+    for (const b of m.querySelectorAll('[data-i]')) b.onclick = () => { c.choices[+b.dataset.i].fx(G, ctx); G.blocked = false; closeModal(); render(); };
+  });
+}
+
+// ---------------- loop ----------------
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.25, (now - last) / 1000); last = now;
+  if (G && !G.over && !G.blocked) {
+    const rate = G.skipping ? 40 : G.speed;
+    G.acc += dt * rate;
+    while (G.acc >= 1 && !G.blocked && !G.over) {
+      G.acc -= 1;
+      if (G.t < 0) { G.t++; continue; }
+      G.stopSkip = false;
+      const evs = G.sim.step(); G.t = G.sim.t;
+      for (const e of evs) onEvent(e);
+      if (G.pendingAbend) { const a = G.pendingAbend; G.pendingAbend = null; abendTicket(a); break; }
+      if (!G.blocked && checkCards()) break;
+      if (G.stopSkip && G.skipping) { G.skipping = false; setSpeed(G.speed || 1); G.acc = 0; }
+      if (G.sim.allDone() || G.sim.t > 800) { endNight(); break; }
+    }
+    render();
+  }
+  requestAnimationFrame(frame);
+}
+
+function render() {
+  if (!G) return;
+  const sim = G.sim;
+  $('#clock').textContent = S.fmt(Math.max(-15, G.t));
+  let spinning = 0;
+  for (let i = 0; i < 4; i++) {
+    const s = G.slots[i], g = $('#drv' + i);
+    const run = s && sim.jobs[s.job] && sim.jobs[s.job].state === 'run' && s.state === 'loaded';
+    g.classList.toggle('spin', !!run); g.classList.toggle('req', !!(s && s.state === 'req'));
+    g.setAttribute('tabindex', s && s.state === 'req' ? '0' : '-1');
+    $('#lt' + i).setAttribute('fill', run ? '#7dff9a' : s && s.state === 'req' ? '#e8a33d' : '#3a4049');
+    $('#dj' + i).textContent = s ? s.job : '';
+    $('#dm' + i).textContent = s && s.state === 'req' ? 'TAP HERE' : s ? 'VOL ' + s.vol : '';
+    if (run) spinning++;
+  }
+  snd.setWhir(spinning);
+  const p = sim.printer;
+  $('#pjob').textContent = p.cur ? p.cur.job : 'idle'; $('#pforms').textContent = 'forms: ' + p.forms;
+  $('#plt').setAttribute('fill', p.cur ? '#7dff9a' : '#3a4049');
+  $('#paperfeed').classList.toggle('paper', !!p.cur);
+  snd.setPrinting(!!p.cur && !G.blocked && G.speed > 0);
+  const h = Math.min(60, G.printedMin / 6); $('#pile').setAttribute('y', 240 - h); $('#pile').setAttribute('height', h);
+  // initiators
+  const busy = { A: [], T: [] };
+  for (const j of Object.values(sim.jobs)) if ((j.state === 'run' || j.state === 'mount') && busy[j.init]) busy[j.init].push(j.name);
+  $('#inits').innerHTML = ['A1', 'A2', 'A3', 'T1', 'T2'].map((n, i) => { const list = busy[n[0]]; const job = list[+n[1] - 1] || ''; return `<div class="init"><b>${n}</b>${job || '·'}</div>`; }).join('');
+  // deadlines
+  $('#deadlines').innerHTML = DEADLINES.map((d) => {
+    const j = sim.jobs[d.job], at = S.clock(d.at), fin = d.kind === 'print' ? j.printEnd : j.end;
+    let st, col;
+    if (fin != null) { st = (fin <= at ? 'done ' : 'LATE ') + S.fmtMargin(at - fin); col = fin <= at ? 'var(--ok)' : 'var(--red)'; }
+    else if (sim.t > at) { st = 'LATE'; col = 'var(--red)'; } else { st = 'waiting'; col = 'var(--dim)'; }
+    return `<div class="dl"><span>${esc(d.name)}</span><span>${esc(d.at)}</span><span class="st" style="color:${col}">${st}</span></div>`;
+  }).join('');
+  const face = (v) => v >= 3 ? ['glad', '#2e6b2f'] : v >= 1 ? ['fine', '#1f6f78'] : v >= 0 ? ['meh', '#7a5a10'] : ['grumpy', '#a8201a'];
+  $('#people').innerHTML = [['Walt H.', 'Deposits', G.mood.Walt], ['Lena W.', 'ACH / Loans', G.mood.Lena], ['Al D.', 'Systems', G.mood.Al]].map((x) => {
+    const [w, c] = face(x[2]); return `<div class="person"><b>${x[0]}</b><br><small>${x[1]}</small><br><span class="face" style="background:${c}">${w}</span></div>`;
+  }).join('');
+}
+
+// ---------------- morning report ----------------
+function endNight() {
+  G.over = true; snd.setWhir(0); snd.setPrinting(false);
+  const sim = G.sim, res = sim.results();
+  let dl = 0; const rows = [];
+  for (const d of res.deadlines) {
+    const w = WEIGHT[d.job] || 0, m = d.margin;
+    const pts = m == null ? 0 : m >= 0 ? w : m >= -15 ? w / 2 : 0; dl += pts;
+    rows.push(`<div><span>${esc(d.name)} <small style="color:#5b6472">${S.fmtMargin(m)}</small></span><b>${m != null && m >= 0 ? 'on time' : 'LATE'}</b></div>`);
+  }
+  const data = G.doublePosted ? 0 : 20;
+  const smooth = Math.max(0, G.smooth - Math.max(0, G.mounts.crew - 3));
+  if (G.mounts.player >= 6) G.good.push(`Mounted ${G.mounts.player} tapes yourself`);
+  const total = Math.round(dl + data + Math.max(0, G.costPts) + smooth + Math.max(0, G.proc));
+  const stars = G.doublePosted ? 0 : total >= 88 ? 3 : total >= 72 ? 2 : total >= 50 ? 1 : 0;
+  const clean = stars === 3 && !G.wrongPage && !G.dorisStopped;
+  let best = 0; try { best = +localStorage.getItem('batchN2best') || 0; if (total > best) localStorage.setItem('batchN2best', total); } catch (e) {}
+  snd.thump();
+  const war = G.restartedRight ? `<div class="war"><b>War story unlocked: "The letter O"</b><br>Doris: "Nineteen seventy-one. A keypunch girl in Transit hit the letter O instead of a zero, and posting blew up at three in the morning. The new fella reran it from the top. Every customer in the county got charged twice. They put his name on the run book page. That's why it says NEVER in capitals."</div>` : '';
+  modal(`<h3>Morning report · Wednesday 7:00 AM</h3><div class="from">NIGHT 2 · THE FOG NIGHT · ${total} POINTS${best ? ` · BEST ${Math.max(best, total)}` : ''}</div>
+    <div class="stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+    ${clean ? '<div style="text-align:center;margin:6px 0"><span class="stamp">CLEAN NIGHT</span></div>' : ''}
+    ${G.doublePosted ? '<p style="color:#a8201a;font-weight:700">Tuesday posted twice. The VP of Operations wants to see you at 8.</p>' : ''}
+    <div class="buckets">${rows.join('')}</div>
+    <div class="buckets" style="margin-top:8px"><div><span>Deadlines</span><b>${Math.round(dl)} / 40</b></div><div><span>Data</span><b>${data} / 20</b></div><div><span>Cost</span><b>${Math.max(0, G.costPts)} / 15</b></div><div><span>Smooth night</span><b>${smooth} / 15</b></div><div><span>Procedures</span><b>${Math.max(0, G.proc)} / 10</b></div></div>
+    ${G.good.length ? `<p><b>Good calls:</b> ${G.good.map(esc).join('; ')}.</p>` : ''}
+    ${G.cost.length ? `<p><b>What cost you:</b> ${G.cost.map(esc).join('; ')}.</p>` : ''}
+    <p><small style="color:#5b6472">Tapes: ${G.mounts.player} mounted by you, ${G.mounts.crew} by the crew.</small></p>
+    <div class="doris">${stars === 3 ? 'That\'s a night, hon. Go home and sleep.' : stars === 2 ? 'Not bad at all. Keep those tapes moving and you\'ll have three.' : stars === 1 ? 'We got through it. Tomorrow we do better.' : 'Well. Some nights are like that. I had a few.'}</div>
+    ${war}
+    <div class="choices"><button class="go" id="again">Play another night (new calls, new run times)</button></div>`, () => { $('#again').onclick = () => plan(); });
+}
+
+// ---------------- wiring ----------------
+for (const b of document.querySelectorAll('.speeds [data-s]')) b.onclick = () => { snd.init(); setSpeed(+b.dataset.s); };
+$('#skip').onclick = () => { if (G && !G.over) { snd.init(); G.skipping = true; } };
+$('#mute').onclick = () => { snd.init(); snd.on = !snd.on; $('#mute').textContent = snd.on ? 'Sound on' : 'Sound off'; $('#mute').setAttribute('aria-pressed', String(!snd.on)); if (!snd.on) { snd.setWhir(0); snd.setPrinting(false); } };
+drawFloor();
+intro();
+fetch('./night_02_jobs.csv').then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((t) => { JOBS = S.buildJobs(S.parseCSV(t)); intro(); })
+  .catch(() => modal('<h3>The job list did not load</h3><p>Reload the page to try again.</p>'));
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
