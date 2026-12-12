@@ -29,6 +29,7 @@ Put one tag at the start of each idea:
 | levels/level_03.md + data/night_03_jobs.csv | Night 3 (Wednesday): player sets holds; Ashford Mills payroll tape + cutoff; printer jam |
 | levels/level_04.md + data/night_04_jobs.csv | Night 4 (Thursday): change log + backout, tape drive down, backup on-call, forms run out |
 | levels/level_05.md + data/night_05_jobs.csv | Night 5 (Friday): Friday deadline sheet, out of balance with approval, weekly jobs due, solo after 11, week report + promotion |
+| review_2026-12-12_fun_and_playability.md | Claude's review after Level 1: where it stands, the "training course, not yet a game" risk, 10 fun ideas (machine room + tape-tap, event deck, dilemmas, sound, on-call goodwill, stars, morning after, war stories, upgrades, famous nights), next steps, 4 questions |
 | job_names.md | 8-character job name pattern (PDDAD030) and the old-to-new table |
 | levels.md | Starting role, career ladder, what unlocks when |
 | research_2026-12-05_deep_dive.md | Claude's deep dive: similar games, structure, objective, what the player schedules, info needed, screens, UI/engine reuse from the truck game (suggestions, not approved) |
